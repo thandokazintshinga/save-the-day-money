@@ -358,7 +358,7 @@ const readOut=t=>{if(speaker&&(aloud||spoke))speaker.speak(spoken(t).slice(0,150
 d.chat.forEach(c=>bubble(c.who,c.text));if(!d.onb)hello();
 $("attach").onclick=()=>say("bot","I can't read photos here yet. For now, say or type what you spent.");$("save1").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="save-the-day-money-copy.json";a.click();$("copyMsg").textContent="Saved. Keep it private: it has your money details."};
 $("load1").onclick=()=>$("copy").click();$("copy").onchange=async()=>{const f=$("copy").files[0];$("copy").value="";if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.spends)||!Array.isArray(x.debts)||!Array.isArray(x.bills))throw 0;localStorage.setItem(KEY,JSON.stringify(x));location.reload()}catch(e){$("copyMsg").textContent="That file isn't a saved copy of this app."}};
-render();voice();talker();
+if(window.claude)$("save1").hidden=$("load1").hidden=true;render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
