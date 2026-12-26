@@ -392,7 +392,8 @@ b.onclick=()=>{if(!vox){noMic();return}if(on){v.stop();return}heard="";if(speake
 let speaker=null,aloud=false,spoke=false;
 function setAloud(on){aloud=on;$("aloud").setAttribute("aria-pressed",String(on));$("aloud").textContent="Read replies aloud: "+(on?"on":"off");if(!on&&speaker&&speaker.stop)speaker.stop()}
 async function talker(){speaker=window.claude?await window.claude.use("tts"):null;if(!speaker)return;$("aloud").hidden=false;$("aloud").onclick=()=>setAloud(!aloud)}
-const readOut=t=>{if(speaker&&(aloud||spoke))speaker.speak(t.slice(0,1500)).catch(()=>{});spoke=false};
+const spoken=t=>t.replace(/\bR\s?(\d+(?:[ \u00a0\u202f,]\d{3})*)([.,]\d{1,2}\b)?/g,(m,n,c)=>n.replace(/\D/g,"")+" rand"+(c&&+c.slice(1)?" "+c.slice(1).padEnd(2,"0")+" cents":"")).replace(/→/g,"to").replace(/−\s?/g,"minus ");
+const readOut=t=>{if(speaker&&(aloud||spoke))speaker.speak(spoken(t).slice(0,1500)).catch(()=>{});spoke=false};
 d.chat.forEach(c=>bubble(c.who,c.text));if(!d.onb)hello();
 render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
