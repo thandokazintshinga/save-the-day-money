@@ -137,6 +137,7 @@ body.wizard #app,body.wizard #head,body.wizard #dock{display:none}body.wizard ma
 <div id="wiz" hidden></div>
 <div id="app">
 <div class="view" id="v-home">
+<h2 id="welcome"></h2>
 <section class="card" id="safeCard"><p class="m">Safe to spend today</p><div class="big" id="daily"></div><p class="m" id="why"></p>
 <details id="calc"><summary>How is this worked out?</summary><div id="math"></div></details></section>
 <section class="card" id="dealCard" hidden><p id="dealText"></p><button type="button" id="dealBtn">Write it for me</button></section>
@@ -193,7 +194,7 @@ function money(){const c=cycle(),out=sum(d.bills,b=>b.amt)+sum(d.debts,x=>x.pay)
 return{c,out,aside,save,spent,left:(d.income||0)-out-aside-save-spent}}
 function row(box,text,...btns){const r=document.createElement("div");r.className="line";const s=document.createElement("span");s.textContent=text;r.append(s,...btns);box.append(r)}
 function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.type="button";b.onclick=fn;return b}
-function render(){const m=money();
+function render(){const m=money();$("welcome").textContent="Welcome"+(d.name?", "+d.name:"")+". It's good to have you here.";
 if(d.income==null){$("daily").textContent="Let's set up";$("daily").classList.add("wait");$("why").textContent="Answer Dawn below and your number appears."}else{$("daily").classList.remove("wait");$("daily").textContent=R(Math.max(0,Math.floor(m.left/m.c.days)));
 $("why").textContent=m.left<0?"You're "+R(-m.left)+" over before payday. Food, home and safe transport come first.":"A day until payday, "+m.c.next.toLocaleDateString("en-ZA",{day:"numeric",month:"long"})+". Based on what you've told me."}
 $("calc").hidden=d.income==null;const mt=$("math");mt.textContent="";
@@ -324,7 +325,7 @@ function choices(box,list,current,pick){const g=el("div",null,"choices");for(con
 let waitT=0;
 function listen(mode,text){const o=$("listen");clearTimeout(waitT);if(!mode){o.hidden=true;return}o.hidden=false;o.dataset.mode=mode;
 $("lTitle").textContent={wait:"Starting the mic…",on:"I'm listening",off:"Use your keyboard's mic"}[mode];
-$("lText").textContent=text||{wait:"Allow the mic if your phone asks.",on:"Speak now.",off:"This app can't record you here. Tap the 🎤 at the bottom right of your keyboard, talk, then tap Send."}[mode];
+$("lText").textContent=text||{wait:"Allow the mic if your phone asks.",on:"Take your time. Tap I'm done when you finish.",off:"This app can't record you here. Tap the 🎤 at the bottom right of your keyboard, talk, then tap Send."}[mode];
 $("lBtn").textContent={wait:"Cancel",on:"I'm done",off:"Got it"}[mode];
 $("lBtn").onclick=()=>{if(vox&&(mode==="on"||mode==="wait"))vox.api.stop();listen(null);if(mode==="off")($("wiz").hidden?$("box"):$("wiz").querySelector('input[type="text"]'))?.focus()};
 if(mode==="wait")waitT=setTimeout(()=>{if(vox)vox.api.stop();listen("off")},8000)}
@@ -372,8 +373,16 @@ if(fin){got=true;pending="";h.f({text:fin})}else if(mid){pending=mid;h.p({text:m
 r.onerror=e=>{failed=e.error};r.onstart=()=>h.s({state:"listening"});
 r.onend=()=>{if(pending){got=true;h.f({text:pending});pending=""}h.s({state:"idle"});if(!got&&failed!=="aborted")h.e&&h.e(failed||"no-speech")};
 r.start();ok()}catch(e){no(e)}})}}
+function keepOpen(v){let want=false,live=false,said=false,quiet=0,state=null;
+const idle=()=>state&&state({state:"idle"}),go=()=>v.start().catch(()=>{if(want){want=false;idle()}});
+const api={onPartial:f=>v.onPartial(x=>{said=true;quiet=0;f(x)}),onFinal:f=>v.onFinal(x=>{said=true;quiet=0;f(x)}),
+onState:f=>{state=f;v.onState(x=>{live=x.state==="listening";if(x.state==="idle"&&want){if(++quiet<=4){setTimeout(()=>want&&go(),150);return}want=false}f(x)})},
+start:()=>{want=true;said=false;quiet=0;return v.start().catch(e=>{want=false;throw e})},
+stop:()=>{want=false;if(live)v.stop();else idle()}};
+if(v.onError)api.onError=f=>v.onError(e=>{if(e==="no-speech"&&(want||said))return;if(want){want=false;idle()}f(e)});
+return api}
 async function voice(){const b=$("mic"),noMic=()=>{vox=null;$("live").textContent="";$("box").focus();listen("off")};
-let v=null;b.onclick=noMic;v=window.claude?await window.claude.use("dictation"):null;if(!v)v=browserMic();if(!v)return;
+let v=null;b.onclick=noMic;v=window.claude?await window.claude.use("dictation"):null;if(!v)v=browserMic();if(!v)return;v=keepOpen(v);
 let on=false,heard="";vox={api:v,on:false,target:null};const mine=vox;
 v.onPartial(({text})=>{$("lText").textContent=(heard+" "+text).trim()});
 v.onFinal(({text})=>{if(mine.target){const t=mine.target,val=(t.input.value+" "+text).trim();t.input.value=val;t.set(val);$("lText").textContent=val;return}heard=(heard+" "+text).trim();$("lText").textContent=heard});
