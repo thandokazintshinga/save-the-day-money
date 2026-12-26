@@ -98,6 +98,9 @@ body.wizard #app,body.wizard #head,body.wizard #dock{display:none}body.wizard ma
 #deal[hidden]{display:none}#deal>div{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 #deal select,#deal input,#deal textarea{font:16px system-ui;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
 #deal textarea{min-height:300px;line-height:1.45}#deal a.btn{text-align:center}
+#listen[data-mode="on"] #lText{font-size:.85rem;line-height:1.4;height:4.2em;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;width:100%}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:.85rem;cursor:pointer}
+.clamp.open{display:block}
 </style>
 </head>
 <body>
@@ -220,7 +223,7 @@ for(const e of up){const a=document.createElement("a");a.className="btn";a.textC
 const s=e.date.replace(/-/g,""),n=new Date(e.date+"T00:00");n.setDate(n.getDate()+1);
 a.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name)+"&dates="+s+"/"+iso(n).replace(/-/g,"");
 row(dt,e.name+" · "+e.date+" · "+R(e.cost)+" · put away "+R(Math.ceil(perPay(e)))+" each payday",a,btn("Remove",()=>{d.events=d.events.filter(y=>y!==e);store();render()}))}}
-function bubble(who,text,extra){const p=document.createElement("div");p.className="msg "+who;p.textContent=text;if(extra)p.append(document.createElement("br"),extra);$("chat").append(p);while($("chat").children.length>12)$("chat").firstChild.remove();requestAnimationFrame(()=>{if(!$("v-chat").hidden)scrollTo(0,document.body.scrollHeight)})}
+function bubble(who,text,extra){const p=document.createElement("div");p.className="msg "+who;if(who==="me"&&text.length>140){const c=document.createElement("span");c.className="clamp";c.textContent=text;c.title="Tap to see all of it";c.onclick=()=>c.classList.toggle("open");p.append(c)}else p.textContent=text;if(extra)p.append(document.createElement("br"),extra);$("chat").append(p);while($("chat").children.length>12)$("chat").firstChild.remove();requestAnimationFrame(()=>{if(!$("v-chat").hidden)scrollTo(0,document.body.scrollHeight)})}
 function say(who,text,extra){d.chat=[...d.chat,{who,text}].slice(-12);bubble(who,text,extra);store()}
 const Q=[["goal","What are you saving for, and how much each payday?"],["income","How much comes in each month?"],["payday","Which day of the month do you get paid?"],["bills","What do you pay every month? For example: rent 2000, wifi 300. Or say none."],["debts","Any debts? Say the name, what you owe and what you pay a month. Or say none."]];
 function nextQ(){const q=Q.find(([k])=>!d.asked[k]);d.q=q?q[0]:null;store();chips();if(q)say("bot",q[1])}
@@ -284,7 +287,7 @@ if(has(/stress|worried|anxious|broke|struggling|no money|scared/))return"That so
 if(has(/\bdebt|owe|loan|credit/))return d.debts.length?status("debts")+" Pay them on payday, before the extras.":"Tap Debts, then Add a debt, and I'll keep track of it.";
 if(has(/sav(e|ing)|goal/))return d.goal?"Your goal: "+d.goal.name+". Move "+R(d.goal.save||0)+" on payday, before you spend.":"Tell me your goal under Plan, and start with an amount that feels small.";
 return"I hear you"+you+". I can't chat about everything yet. I can track spending, show what's safe today and help with debts, dates and goals. Which one?"}
-async function handle(text){text=text.trim();if(!text||busy)return;busy=true;$("send").disabled=true;say("me",text.slice(0,600));$("box").value="";
+async function handle(text){text=text.trim();if(!text||busy)return;busy=true;$("send").disabled=true;say("me",text.slice(0,6000));$("box").value="";
 const before=JSON.stringify(d);let acts,reply="",ask="";
 if(sample){$("live").textContent="Thinking…";try{const r=await within(sample.json(RULES+"\nToday: "+iso(today())+"\nPending question: "+(Q.find(q=>q[0]===d.q)?.[1]||"none")+"\nRecords: "+JSON.stringify({income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events})+"\nRecent chat: "+JSON.stringify(d.chat.slice(-6))+"\nMessage: "+JSON.stringify(text.slice(0,2000))),20000);acts=r.actions;reply=String(r.reply||"").slice(0,300);ask=String(r.ask||"").slice(0,200)}catch(e){}$("live").textContent=""}
 if(!acts)acts=simple(text);
