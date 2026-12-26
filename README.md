@@ -1,4 +1,4 @@
-# Save the Day Money
+# Money Sorted
 
 Talk or type what you spend and see what is safe to spend until payday.
 
