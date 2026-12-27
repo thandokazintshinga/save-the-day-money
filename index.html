@@ -783,8 +783,8 @@ for(const e of up){const a=document.createElement("a");a.className="btn";a.textC
 const s=e.date.replace(/-/g,""),n=new Date(e.date+"T00:00");n.setDate(n.getDate()+1);
 a.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name)+"&dates="+s+"/"+iso(n).replace(/-/g,"");
 row(dt,e.name+" · "+e.date+" · "+R(e.cost)+" · put away "+R(Math.ceil(perPay(e)))+" each payday",a,btn("Remove",()=>{d.events=d.events.filter(y=>y!==e);store();render()}))}}
-function bubble(who,text,extra){const p=document.createElement("div");p.className="msg "+who;if(who==="me"&&text.length>140){const c=document.createElement("span");c.className="clamp";c.textContent=text;c.title="Tap to see all of it";c.onclick=()=>c.classList.toggle("open");p.append(c)}else p.textContent=text;if(extra)p.append(document.createElement("br"),extra);$("chat").append(p);while($("chat").children.length>12)$("chat").firstChild.remove();requestAnimationFrame(()=>{if(!$("v-chat").hidden)scrollTo(0,document.body.scrollHeight)})}
-function say(who,text,extra){d.chat=[...d.chat,{who,text}].slice(-12);bubble(who,text,extra);store()}
+function bubble(who,text,extra){const p=document.createElement("div");p.className="msg "+who;if(who==="me"&&text.length>140){const c=document.createElement("span");c.className="clamp";c.textContent=text;c.title="Tap to see all of it";c.onclick=()=>c.classList.toggle("open");p.append(c)}else p.textContent=text;if(extra)p.append(document.createElement("br"),extra);$("chat").append(p);while($("chat").children.length>40)$("chat").firstChild.remove();requestAnimationFrame(()=>{if(!$("v-chat").hidden)scrollTo(0,document.body.scrollHeight)})}
+function say(who,text,extra){d.chat=[...d.chat,{who,text}].slice(-40);bubble(who,text,extra);store()}
 const Q=[["goal","What are you saving for, and how much each payday?"],["income","How much comes in each month?"],["payday","Which day of the month do you get paid?"],["bills","What do you pay every month? For example: rent 2000, wifi 300. Or say none."],["debts","Any debts? Say the name, what you owe and what you pay a month. Or say none."]];
 function nextQ(){const q=Q.find(([k])=>!d.asked[k]);d.q=q?q[0]:null;store();chips();if(q)say("bot",q[1])}
 function kind(x){const n=x.name.toLowerCase();if(/stud|school|educat|home|bond|house|business/.test(n))return"Can build something. Still worth checking the interest.";if(/card|store|cloth|account|loan|furni|phone|bed|shop/.test(n))return"Likely costly. It adds interest to things that lose value, so check the rate and try not to miss payments.";return"Tell me what it was for and what interest you pay."}
@@ -880,11 +880,11 @@ async function handle(text){text=text.trim();if(!text||busy)return;busy=true;$("
 if(d.q&&/^\s*(never ?mind|cancel|stop)\b/i.test(text)){if(Q.some(q=>q[0]===d.q))d.asked[d.q]=1;d.q=null;say("bot","Okay, cancelled.");chips();store();busy=false;$("send").disabled=false;return}
 const before=JSON.stringify(d);let acts,reply="",ask="";
 if(sample){$("live").textContent="Thinking…";try{const r=await within(sample.json(RULES+"\nToday: "+iso(today())+"\nPending question: "+(Q.find(q=>q[0]===d.q)?.[1]||"none")+"\nRecords: "+JSON.stringify({income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events})+"\nRecent chat: "+JSON.stringify(d.chat.slice(-6))+"\nMessage: "+JSON.stringify(text.slice(0,2000))),20000);acts=r.actions;reply=String(r.reply||"").slice(0,300);ask=String(r.ask||"").slice(0,200)}catch(e){}$("live").textContent=""}
-if(!sample&&aiReady){$("live").textContent="Thinking…";try{const res=await within(fetch(AI_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({vibe:d.vibe,text:text.slice(0,6000),today:iso(today()),pending:Q.find(q=>q[0]===d.q)?.[1]||"none",records:{statement:d.shareStmt?d.stmt:undefined,name:d.name,income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events},chat:d.chat.slice(-7,-1).map(c=>({who:c.who,text:c.text.slice(0,500)}))})}),20000);if(res.ok){const r=await res.json();acts=Array.isArray(r.actions)?r.actions:[];reply=String(r.reply||"").slice(0,600);ask=String(r.ask||"").slice(0,200)}}catch(e){}$("live").textContent=""}
+if(!sample&&aiReady){$("live").textContent="Thinking…";try{const res=await within(fetch(AI_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({vibe:d.vibe,text:text.slice(0,6000),today:iso(today()),pending:Q.find(q=>q[0]===d.q)?.[1]||"none",records:{statement:d.shareStmt?d.stmt:undefined,name:d.name,income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events},chat:d.chat.slice(-15,-1).map(c=>({who:c.who,text:c.text.slice(0,800)}))})}),30000);if(res.ok){const r=await res.json();acts=Array.isArray(r.actions)?r.actions:[];reply=String(r.reply||"").slice(0,600);ask=String(r.ask||"").slice(0,200)}}catch(e){}$("live").textContent=""}
 if(!acts)acts=simple(text);
 const had=d.income!=null,was=had?perDay():0;const done=apply(acts);if(had&&done.length){const e=effect(was);if(e)done.push(e)}if(done.length||reply){const changed=(acts||[]).some(a=>a.type!=="show"&&a.type!=="skip");let u=null;
 if(changed&&done.length){undo=before;$("chat").querySelectorAll(".undo").forEach(b=>b.remove());u=btn("Undo",()=>{if(!undo)return;d=JSON.parse(undo);undo=null;store();$("chat").textContent="";d.chat.forEach(c=>bubble(c.who,c.text));say("bot","Undone.");render()})}
-const out=[reply,...done].filter(Boolean).join("\n");if(u)u.className="undo";say("bot",out,u);readOut([out,ask].filter(Boolean).join(". "))}else{const a=smallTalk(text);say("bot",a,dealFor(text));readOut(a)}
+const out=[reply,...done].filter(Boolean).join("\n");if(u)u.className="undo";say("bot",out,u);readOut([out,ask].filter(Boolean).join(". "))}else{const lost=!sample&&aiReady;const a=lost?"I couldn't reach my brain just now, so I haven't answered properly. Your words are still here.":smallTalk(text);say("bot",a,lost?btn("Try again",()=>{handle(text)}):dealFor(text));readOut(a)}
 render();if(ask)say("bot",ask);else if(d.q==="date"){if(done.length)d.q=null}else if(d.q&&d.asked[d.q]&&done.length)nextQ();store();busy=false;$("send").disabled=false}
 $("f").onsubmit=e=>e.preventDefault();$("send").onclick=()=>handle($("box").value);$("box").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();handle($("box").value)}};
 const prompt=(q,ph,key)=>()=>{show("chat");d.q=key;say("bot",q);chips();$("box").placeholder=ph;$("box").focus()};
@@ -959,14 +959,21 @@ else if(g)out.push("For your goals ("+g.name+"), start small. R100 each payday i
 if(d.debts.length)out.push("Pay your "+R(sum(d.debts,x=>x.pay))+" of debt payments on payday. If you're struggling, a registered debt counsellor can help.");
 out.push("Tonight, tell Dawn one thing you spent. That's the habit.");return out}
 function done(){d.onb=1;store();document.body.classList.remove("wizard");$("wiz").hidden=true;const more=draft.more.trim();$("chat").textContent="";d.chat=[];say("bot",(d.name?"Hi "+d.name+". ":"")+"Tell me what you spend, by typing or talking.");render();show("home");scrollTo(0,0);if(more){show("chat");handle(more)}}
-function browserMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;const h={};let r=null;
-return{onPartial:f=>h.p=f,onFinal:f=>h.f=f,onState:f=>h.s=f,onError:f=>h.e=f,stop:()=>r&&r.stop(),
-start:()=>new Promise((ok,no)=>{try{let pending="",got=false,failed="";r=new SR();r.lang="en-ZA";r.interimResults=true;r.continuous=false;
-r.onresult=e=>{let fin="",mid="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else mid+=x[0].transcript}
-if(fin){got=true;pending="";h.f({text:fin})}else if(mid){pending=mid;h.p({text:mid})}};
-r.onerror=e=>{failed=e.error};r.onstart=()=>h.s({state:"listening"});
-r.onend=()=>{if(pending){got=true;h.f({text:pending});pending=""}h.s({state:"idle"});if(!got&&failed!=="aborted")h.e&&h.e(failed||"no-speech")};
-r.start();ok()}catch(e){no(e)}})}}
+function browserMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;const h={};let r=null,want=false,live=false,open=false,total="",cur="",quiet=0,failed="",timer=0;
+// some phones repeat the earlier words inside each new piece, so a longer piece replaces the shorter one
+const merge=parts=>{const out=[];for(let t of parts){t=t.trim();if(!t)continue;const last=out[out.length-1];if(last&&t.toLowerCase().startsWith(last.toLowerCase()))out[out.length-1]=t;else out.push(t)}return out.join(" ")};
+const join=(x,y)=>[x,y].filter(Boolean).join(" ");
+const finish=()=>{if(!open)return;open=false;want=false;clearTimeout(timer);total=join(total,cur);cur="";if(total)h.f({text:total});h.s({state:"idle"});if(!total&&failed!=="aborted")h.e&&h.e(failed||"no-speech");total=""};
+const begin=()=>{r=new SR();r.lang="en-ZA";r.interimResults=true;r.continuous=true;
+r.onresult=e=>{const now=merge(Array.from(e.results,x=>x[0].transcript));if(now){cur=now;quiet=0;h.p({text:join(total,cur)})}};
+r.onerror=e=>{if(e.error!=="no-speech"&&e.error!=="aborted"){failed=e.error;want=false}};
+r.onstart=()=>{live=true};
+r.onend=()=>{live=false;if(!open)return;if(cur){total=join(total,cur);cur=""}else quiet++;if(want&&quiet<12){setTimeout(()=>{if(!want)return finish();try{begin()}catch(e){finish()}},120);return}finish()};
+r.start()};
+return{persistent:true,onPartial:f=>h.p=f,onFinal:f=>h.f=f,onState:f=>h.s=f,onError:f=>h.e=f,
+stop:()=>{want=false;if(live){r.stop();timer=setTimeout(finish,1500)}else finish()},
+start:()=>new Promise((ok,no)=>{try{want=true;open=true;total=cur=failed="";quiet=0;begin();h.s({state:"listening"});ok()}catch(e){open=false;want=false;no(e)}})}}
+
 function keepOpen(v){let want=false,live=false,said=false,quiet=0,state=null;
 const idle=()=>state&&state({state:"idle"}),go=()=>v.start().catch(()=>{if(want){want=false;idle()}});
 const api={onPartial:f=>v.onPartial(x=>{said=true;quiet=0;f(x)}),onFinal:f=>v.onFinal(x=>{said=true;quiet=0;f(x)}),
@@ -976,7 +983,7 @@ stop:()=>{want=false;if(live)v.stop();else idle()}};
 if(v.onError)api.onError=f=>v.onError(e=>{if(e==="no-speech"&&(want||said))return;if(want){want=false;idle()}f(e)});
 return api}
 async function voice(){const b=$("mic"),noMic=()=>{vox=null;$("live").textContent="";$("box").focus();listen("off")};
-let v=null;b.onclick=noMic;v=window.claude?await window.claude.use("dictation"):null;if(!v)v=browserMic();if(!v)return;v=keepOpen(v);
+let v=null;b.onclick=noMic;v=window.claude?await window.claude.use("dictation"):null;if(!v)v=browserMic();if(!v)return;if(!v.persistent)v=keepOpen(v);
 let on=false,heard="";vox={api:v,on:false,target:null};const mine=vox;
 v.onPartial(({text})=>{$("lText").textContent=(heard+" "+text).trim()});
 v.onFinal(({text})=>{if(mine.target){const t=mine.target,val=(t.input.value+" "+text).trim();t.input.value=val;t.set(val);$("lText").textContent=val;return}heard=(heard+" "+text).trim();$("lText").textContent=heard});
