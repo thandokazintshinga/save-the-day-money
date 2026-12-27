@@ -308,6 +308,9 @@ body.landing main{max-width:none!important;padding:0!important}
 .head-spend h2{font-family:Editorial,"Bodoni 72",Didot,serif!important;font-style:italic;font-weight:400!important;font-size:3.3rem!important;margin:4px 0 0}
 .pic.p-spend{aspect-ratio:27/20;width:100%;min-height:0;padding:20px;margin:0;background:linear-gradient(0deg,rgba(7,11,20,.55),rgba(7,11,20,0) 42%),url(img/joy-wide.jpg) right center/cover!important}
 .p-spend h2{font-size:2.8rem!important}
+.pic.p-spend{aspect-ratio:auto;min-height:310px;background:linear-gradient(0deg,rgba(3,8,18,.85),rgba(3,8,18,0) 38%),linear-gradient(90deg,#042845 30%,transparent 55%),url(img/hands.jpg) right 55%/auto 112% no-repeat,#042845!important}
+#intro .shot.hands2{aspect-ratio:auto;max-width:none;width:100%;margin:0 0 6px!important;border-radius:0;min-height:88vh;min-height:88svh;background:url(img/hands.jpg) center 45%/cover!important}
+.pic.p-spend{background:linear-gradient(0deg,rgba(3,8,18,.82),rgba(3,8,18,0) 40%),url(img/hands-wide.jpg) right 55%/cover!important}
 </style>
 </head>
 <body>
@@ -329,7 +332,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div class="story rv"><h3>No judging.<br>No lending.</h3></div>
 <div class="shot steps rv"><div><span class="tag">One step at a time</span><h3>Rise.</h3><button id="go2" type="button">Start now</button></div></div>
 
-<div class="hands2 rv" role="img" aria-label="An elder's hands holding traditional medicine"></div>
+<div class="shot hands2 rv" role="img" aria-label="An elder's hands holding traditional medicine"></div>
 <p class="fine">Saved on your phone. The mic uses your phone's voice recognition. A tool in testing, not financial or debt advice.</p>
 <details class="privacy fine"><summary>Privacy, in plain words</summary><p>Your records are saved in this browser on this device. We have no accounts, adverts or tracking, and we don't sell your information.</p><p>The mic uses your phone's or browser's voice recognition, which may send your voice to Apple or Google.</p><p>"Speak for Me" opens your own email app. Nothing is sent until you press send. "Add to calendar" sends that date's name and day to Google.</p><p>This website is hosted by GitHub, which may log visitors' internet addresses.</p><p>Delete everything any time with "Delete my data". This is an early test version, and this notice has not yet had a legal review.</p></details>
 </section>
@@ -347,7 +350,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <button type="button" id="storyBtn">Our story in pictures</button>
 </div>
 <div class="view" id="v-chat" hidden><div class="pic p-chat"><div><span class="tag">Dawn is listening</span><h2>Chat</h2></div></div><button type="button" id="aloud" aria-pressed="false" hidden>Read replies aloud: off</button><p class="m" id="step"></p><div id="chat" aria-live="polite"></div></div>
-<div class="view" id="v-spend" hidden><div class="pic p-spend"><div><span class="tag">Small joys count</span><h2>Spending</h2></div></div><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
+<div class="view" id="v-spend" hidden><div class="pic p-spend"><div><span class="tag">Hold what matters</span><h2>Spending</h2></div></div><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
 <div class="view" id="v-debt" hidden><div class="pic p-debt"><div><span class="tag">You're not alone</span><h2>Debts</h2></div></div><p class="m" id="noDebt">No debts added.</p><p id="focus" hidden></p><section class="card" id="debtBox"><div id="debts"></div></section><button type="button" id="addDebt">Add a debt</button>
 <section class="card" id="rights"><h2>Know your rights</h2>
 <details><summary>Got a "Section 129" letter?</summary><p>A lender must send this before taking you to court over a credit agreement. Don't ignore it. You usually have 10 business days to respond, catch up, or take it to a registered debt counsellor.</p></details>
