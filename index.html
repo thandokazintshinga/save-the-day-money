@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#b9dcf5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Talk or type what you spend. See what is safe to spend until payday.">
 <title>Money Sorted</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -125,6 +125,24 @@ body.wizard #app,body.wizard #head,body.wizard #dock{display:none}body.wizard ma
 #challenge progress{width:100%;height:8px;accent-color:#fff}#tc label{display:block;margin-top:8px;font-size:.85rem;color:var(--mute)}#tc input{width:100%;box-sizing:border-box}#tools details{border-top:1px solid var(--line);padding:10px 0}#tools summary{cursor:pointer}#tools p,#tools li{color:var(--mute);font-size:.9rem;margin-top:8px}#tools a{color:var(--ink)}
 #safeCard:not(.open) #daily,#safeCard:not(.open) #why,#safeCard:not(.open) #calc{display:none}
 #lock{position:fixed;inset:0;z-index:60;background:#050505;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#lock[hidden]{display:none}#lock>div{display:flex;flex-direction:column;gap:14px;max-width:340px;width:100%}
+/* sky, cream and peach */
+:root{--bg:#fbf6ec;--card:#fffdf8;--ink:#17233b;--mute:#566079;--line:#e8ddc9;--acc:#17233b;--on:#fffaf0;--soft:#f6ecdb;--ok:#17233b;--bad:#a83228;color-scheme:light}
+body{--mute:#566079;background:linear-gradient(180deg,#b9dcf5 0,#dcecf6 260px,#fbf6ec 620px) no-repeat,#fbf6ec;color:var(--ink)}
+input{border-color:#b9ab90}
+#intro h2 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#17233b}
+#go,#go2,#talkHome,#wiz .primary,#lBtn,#mic{background:#f7b99b;color:#17233b;border:0;box-shadow:none}
+#go,#go2{box-shadow:0 12px 30px rgba(217,128,88,.35)}
+.phone{background:#17233b;box-shadow:0 40px 80px -30px rgba(23,35,59,.45)}
+.screen{background:linear-gradient(180deg,#cfe6f7,#fffaf1 55%)}
+.isle{background:#17233b}.bar{background:#e8ddc9}.bar i{background:#e8906c}
+.screen li{border-bottom-color:#e8ddc9}.say{background:#fde3d4;border-color:#f7cbb3}
+.orb,.orb{background:radial-gradient(circle at 35% 30%,#ffe4d6,#f7b99b 60%,#e8906c);box-shadow:0 0 0 6px rgba(247,185,155,.3),0 8px 22px rgba(232,144,108,.35)}
+.msg.me{background:#fde3d4;color:#17233b}.msg.bot{background:#fffdf8;color:#17233b}
+#listen{background:rgba(251,246,236,.96);color:#17233b}#bars i{background:#e8906c}
+#dock,#tabs{background:#fffaf1}#tabs button[aria-current="page"]{background:#fde3d4;color:#17233b}
+#challenge progress{accent-color:#e8906c}#lock{background:#fbf6ec}
+html{background:#fbf6ec}body{min-height:100vh;min-height:100dvh}
+#challenge progress{-webkit-appearance:none;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#f0e6d3}#challenge progress::-webkit-progress-bar{background:#f0e6d3}#challenge progress::-webkit-progress-value{background:#e8906c}#challenge progress::-moz-progress-bar{background:#e8906c}
 </style>
 </head>
 <body>
