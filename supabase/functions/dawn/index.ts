@@ -2,8 +2,8 @@
 import Anthropic from "npm:@anthropic-ai/sdk";
 
 const SITE = "https://thandokazintshinga.github.io";
-const PER_PERSON = 40, EVERYONE = 300; // messages a day
-const cors = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
+const PER_PERSON = 60, EVERYONE = 300; // messages a day
+const cors = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Headers": "content-type, authorization, apikey", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 const send = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 const SYSTEM = `You are Dawn, the money friend inside Money Sorted, for someone in South Africa who is often in debt, anxious about month end and cannot pay for money help. Amounts are rand; write them like "1550 rand". Warm, plain, South African, a little playful, never shaming. Answer what they actually said, including greetings, feelings and general questions.
