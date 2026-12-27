@@ -107,6 +107,7 @@ body.wizard #app,body.wizard #head,body.wizard #dock{display:none}body.wizard ma
 .privacy{text-align:left}.privacy p{margin-top:8px}#rights details{border-top:1px solid var(--line);padding:10px 0}#rights summary,.privacy summary{cursor:pointer}#rights details p{margin-top:8px;color:var(--mute);font-size:.9rem}#rights a{color:var(--ink)}
 #debts .line{flex-wrap:wrap}#debts .line span{flex:1 0 100%}
 #challenge progress{width:100%;height:8px;accent-color:#fff}#tc label{display:block;margin-top:8px;font-size:.85rem;color:var(--mute)}#tc input{width:100%;box-sizing:border-box}#tools details{border-top:1px solid var(--line);padding:10px 0}#tools summary{cursor:pointer}#tools p,#tools li{color:var(--mute);font-size:.9rem;margin-top:8px}#tools a{color:var(--ink)}
+#safeCard:not(.open) #daily,#safeCard:not(.open) #why,#safeCard:not(.open) #calc{display:none}
 </style>
 </head>
 <body>
@@ -149,11 +150,12 @@ body.wizard #app,body.wizard #head,body.wizard #dock{display:none}body.wizard ma
 <div id="app">
 <div class="view" id="v-home">
 <h2 id="welcome"></h2>
-<section class="card" id="safeCard"><p class="m">Safe to spend today</p><div class="big" id="daily"></div><p class="m" id="why"></p>
+<section class="card" id="safeCard"><p class="m">Safe to spend today</p><button type="button" id="peek">Show my money</button><div class="big" id="daily"></div><p class="m" id="why"></p>
 <details id="calc"><summary>How is this worked out?</summary><div id="math"></div></details></section>
-<section class="card" id="orderCard" hidden><h2>Your payday order</h2><div id="order"></div><p class="m" id="orderNote"></p></section>
+<section class="card" id="orderCard" hidden><h2>Your budget</h2><div id="order"></div><p class="m" id="orderNote"></p></section>
 <section class="card" id="challenge" hidden><h2>This week</h2><p id="chText"></p><progress id="chBar" max="3" value="0" aria-label="Challenge progress"></progress></section>
 <button type="button" id="talkHome">Talk to Dawn</button>
+<button type="button" id="budgetBtn">Your budget</button>
 </div>
 <div class="view" id="v-chat" hidden><h2>Chat</h2><button type="button" id="aloud" aria-pressed="false" hidden>Read replies aloud: off</button><p class="m" id="step"></p><div id="chat" aria-live="polite"></div></div>
 <div class="view" id="v-spend" hidden><h2>Spending</h2><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
@@ -221,8 +223,8 @@ const total=p*n;if(total<a){o.textContent="Those payments don't cover what you b
 let lo=0,hi=5;for(let i=0;i<80;i++){const r=(lo+hi)/2,pv=r?p*(1-Math.pow(1+r,-n))/r:total;pv>a?lo=r:hi=r}const m=lo*100;
 o.textContent="You pay back "+R(Math.round(total))+". That's "+R(Math.round(total-a))+" on top, or about "+m.toFixed(1)+"% a month with fees included."+(m>5?" That is high. Ask for a written breakdown before you sign, and check the lender is registered.":"")}
 $("lAmt").oninput=$("lPay").oninput=$("lN").oninput=loan;loan();
-function render(){const m=money();extras();payOrder();$("welcome").textContent="Welcome"+(d.name?", "+d.name:"")+". It's good to have you here.";
-if(d.income==null){$("daily").textContent="Let's set up";$("daily").classList.add("wait");$("why").textContent="Answer Dawn below and your number appears."}else{$("daily").classList.remove("wait");$("daily").textContent=R(Math.max(0,Math.floor(m.left/m.c.days)));
+function render(){const m=money();extras();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"")+". Welcome to Money Sorted, your AI money friend.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
+if(d.income==null){$("daily").textContent="Let's get started";$("daily").classList.add("wait");$("why").textContent="Answer Dawn below and your number appears."}else{$("daily").classList.remove("wait");$("daily").textContent=R(Math.max(0,Math.floor(m.left/m.c.days)));
 $("why").textContent=m.left<0?"You're "+R(-m.left)+" over before payday. Food, home and safe transport come first.":"A day until payday, "+m.c.next.toLocaleDateString("en-ZA",{day:"numeric",month:"long"})+". Based on what you've told me."}
 $("calc").hidden=d.income==null;const mt=$("math");mt.textContent="";
 for(const [k,v] of [["Money in",m.out*0+(d.income||0)],["Bills and debt payments",-m.out],["Saving",-m.save],["Set aside for dates",-m.aside],["Spent since payday",-m.spent],["Left for "+m.c.days+" days",m.left]])row(mt,k+": "+(v<0?"− ":"")+R(Math.abs(Math.round(v))));
@@ -315,7 +317,7 @@ function chips(){const c=$("chips");c.textContent="";const i=Q.findIndex(q=>q[0]
 if(i>=0)c.append(btn("Skip this",()=>{d.asked[d.q]=1;nextQ();render()}));else if(d.q==="date")c.append(btn("Cancel",()=>{d.q=null;chips();store()}))}
 $("addDate").onclick=prompt("What's the date, what's it for, and what will it cost?","e.g. Mom's birthday 14 March, 600","date");
 $("addDebt").onclick=prompt("Name, what you owe, and what you pay a month.","e.g. store account 3000, 300","debts");
-function show(v){for(const k of ["home","chat","spend","debt","plan","me"])$("v-"+k).hidden=k!==v;$("composer").hidden=v!=="chat";
+function show(v){if(v==="home"&&d.income!=null){$("safeCard").classList.remove("open");$("peek").textContent="Show my money"}for(const k of ["home","chat","spend","debt","plan","me"])$("v-"+k).hidden=k!==v;$("composer").hidden=v!=="chat";
 for(const b of $("tabs").children)b.setAttribute("aria-current",b.dataset.v===v?"page":"false");scrollTo(0,v==="chat"?document.body.scrollHeight:0)}
 for(const b of $("tabs").children)b.onclick=()=>show(b.dataset.v);
 $("talkHome").onclick=()=>{show("chat");$("mic").click()};$("meBtn").onclick=()=>show("me");$("redo").onclick=()=>{startSetup();go2step(2)};show("home");
@@ -410,7 +412,9 @@ const readOut=t=>{if(speaker&&(aloud||spoke))speaker.speak(spoken(t).slice(0,150
 d.chat.forEach(c=>bubble(c.who,c.text));if(!d.onb)hello();
 $("attach").onclick=()=>say("bot","I can't read photos here yet. For now, say or type what you spent.");$("save1").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="money-sorted-copy.json";a.click();$("copyMsg").textContent="Saved. Keep it private: it has your money details."};
 $("load1").onclick=()=>$("copy").click();$("copy").onchange=async()=>{const f=$("copy").files[0];$("copy").value="";if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.spends)||!Array.isArray(x.debts)||!Array.isArray(x.bills))throw 0;if(!confirm("Replace what's on this device with the saved copy?"))return;localStorage.setItem(KEY,JSON.stringify(tidy(x)));location.reload()}catch(e){$("copyMsg").textContent="That file isn't a saved copy of this app."}};
-if(window.claude)$("save1").hidden=$("load1").hidden=true;render();voice();talker();
+if(window.claude)$("save1").hidden=$("load1").hidden=true;if($("dealCard"))$("v-debt").insertBefore($("dealCard"),$("focus"));$("v-plan").insertBefore($("orderCard"),$("v-plan").children[1]);
+$("peek").onclick=()=>{const o=$("safeCard").classList.toggle("open");$("peek").textContent=o?"Hide":"Show my money"};$("budgetBtn").onclick=()=>show("plan");
+render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
