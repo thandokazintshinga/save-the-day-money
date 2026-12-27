@@ -660,7 +660,7 @@ $("bootSkip").onclick=()=>{done();if(!DEMO){hello();scrollTo(0,0)}};$("bootGo").
 el.onclick=e=>{if(e.target===el||e.target.id==="warp")el.classList.add("done")};
 landscape($("warp"),still,()=>el.hidden)}
 // the founder's own canal photo, brought to life: the water ripples and the clouds drift
-function landscape(cv,still,hidden=()=>$("intro").hidden){const gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power"});if(!gl){cv.style.background="url(img/canal.jpg) 80% 40%/cover";return}
+function landscape(cv,still,hidden=()=>$("intro").hidden){still=true;const gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power"});if(!gl){cv.style.background="url(img/canal-v3.jpg) 80% 40%/cover";return}
 const FS=`precision highp float;uniform vec2 R;uniform float T;uniform sampler2D P,M;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -670,18 +670,17 @@ vec4 m=texture2D(M,q);float water=m.r,sky=m.g;
 float depth=clamp((q.y-.42)/.58,0.,1.);
 vec2 wp=vec2(q.x*26./(.35+depth),q.y*120./(.55+depth));
 float a=n(wp+vec2(T*.55,T*.9))-.5,b=n(wp*2.1-vec2(T*.8,-T*.5))-.5;
-float shake=(sin(q.y*520.-T*3.1)+.5*sin(q.y*230.+q.x*9.-T*2.))*.00085*water;vec3 c=texture2D(P,clamp(q+vec2(0.,shake),0.,1.)).rgb;c+=sin(q.y*300.-T*2.4+sin(q.x*14.))*.012*water;
-
+vec3 c=texture2D(P,clamp(q,0.,1.)).rgb;
 c*=mix(.86,1.,smoothstep(0.,.3,uv.y));c*=1.-.12*smoothstep(.8,1.,uv.y);
 c+=(h(uv*R)-.5)*.016;gl_FragColor=vec4(c,1.);}`;
 const make=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s},pr=gl.createProgram();
 gl.attachShader(pr,make(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,make(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-let ready=0;["canal.jpg","canal-mask.png"].forEach((name,u)=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.uniform1i(gl.getUniformLocation(pr,u?"M":"P"),u);ready++;if(ready===2)requestAnimationFrame(draw)};im.src="img/"+name});
+let ready=0;["canal-v3.jpg","canal-mask-v3.png"].forEach((name,u)=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);for(const [k,v] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.uniform1i(gl.getUniformLocation(pr,u?"M":"P"),u);ready++;if(ready===2)requestAnimationFrame(draw)};im.src="img/"+name});
 const uR=gl.getUniformLocation(pr,"R"),uT=gl.getUniformLocation(pr,"T");let last=0;
 function draw(ms){if(hidden()||ready<2){setTimeout(()=>requestAnimationFrame(draw),200);return}if(!still&&ms-last<32){requestAnimationFrame(draw);return}last=ms;
 const k=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*k),hh=Math.round(cv.clientHeight*k);if(w&&(cv.width!==w||Math.abs(cv.height-hh)>120)){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}
-gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,still?20:ms/1000+20);gl.drawArrays(gl.TRIANGLES,0,3);if(!still)requestAnimationFrame(draw)}
+gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,still?20:ms/1000+20);gl.drawArrays(gl.TRIANGLES,0,3);setTimeout(()=>requestAnimationFrame(draw),400)}
 requestAnimationFrame(draw)}
 // turn the phone with a finger or mouse; it carries on by itself
 document.addEventListener("click",e=>{if(e.target.id==="fcGo"){$("tabs").querySelector("[data-v=spend]").click();setTimeout(()=>$("fc").scrollIntoView({behavior:"smooth"}),60)}});
