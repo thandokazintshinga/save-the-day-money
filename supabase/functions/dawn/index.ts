@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
       model: "claude-haiku-5-5",
       max_tokens: 1500,
       thinking: { type: "disabled" },
-      system: SYSTEM + "\nVoice: " + (VOICES[String(body.vibe)] ?? VOICES.gentle),
+      system: SYSTEM + "\nVoice: " + (VOICES[String(body.vibe)] ?? VOICES.gentle) + (body.spoken ? "\nThis is a spoken conversation: \"reply\" is one or two short sentences, under 30 words in total, and \"ask\" is under 10 words or empty." : ""),
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
       messages: [{ role: "user", content: `Today: ${String(body.today ?? "")}\nPending question: ${String(body.pending ?? "none")}\nRecords: ${JSON.stringify(body.records ?? {}).slice(0, 5000)}\nRecent chat: ${JSON.stringify(body.chat ?? []).slice(-14000)}\nMessage: ${JSON.stringify(text)}` }],
     } as any);
