@@ -327,6 +327,8 @@ body.landing main{max-width:none!important;padding:0!important}
 @keyframes hit{from{opacity:0;transform:scale(1.5);filter:blur(14px)}}
 @keyframes train{0%{opacity:0;transform:translateX(120vw) skewX(-28deg);filter:blur(8px)}70%{opacity:1;transform:translateX(-14px) skewX(8deg);filter:blur(0)}100%{opacity:1;transform:none}}
 @keyframes trail{0%,30%{opacity:.9}100%{opacity:0;width:0}}
+.bt .w2{font-size:clamp(2.7rem,11.5vw,6.6rem)}
+#bootApp{pointer-events:auto;display:block;margin:22px auto 0;background:none;border:0;color:#c5cbdb;font-weight:400;text-decoration:underline}#bootApp[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -334,7 +336,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div id="demoBar" hidden><span>Demo · made-up figures</span><a href="./">Exit demo</a></div>
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
 <div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><canvas id="warp" aria-hidden="true"></canvas>
-<div class="bt"><p class="w1">Welcome to</p><p class="w2">your most innovative <em>AI.</em></p><p class="w3">Made in South Africa</p><button type="button" id="bootGo"><span>Let's get started</span></button></div>
+<div class="bt"><p class="w1">You're most welcome</p><p class="w2">Welcome to your <em>financial freedom.</em></p><p class="w3">Your AI money assistant · Made in South Africa</p><button type="button" id="bootGo"><span>Let's get started</span></button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
 <button type="button" id="bootSkip">Skip</button></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
@@ -478,10 +480,10 @@ const show=el=>{el.classList.add("in");for(const n of el.querySelectorAll(".coun
 if(still||!("IntersectionObserver" in window))document.querySelectorAll("#intro .rv").forEach(show);else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll("#intro .rv").forEach(x=>io.observe(x))}}
 // opening sequence: warp of dots, the welcome, then the button arrives at speed
 function boot(){const q=new URLSearchParams(location.search),el=$("boot");let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
-if(!q.has("intro")&&(seen||d.onb||DEMO))return;try{sessionStorage.setItem("ms-boot","1")}catch(e){}
+if(!q.has("intro")&&(seen||DEMO))return;$("bootApp").hidden=!d.onb;$("bootApp").onclick=()=>{done();if(!$("intro").hidden)$("go").click()};
 el.hidden=false;document.body.classList.add("booting");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;if(still)el.classList.add("done");
 const done=()=>{el.classList.add("out");document.body.classList.remove("booting");setTimeout(()=>{el.hidden=true},450)};
-$("bootSkip").onclick=done;$("bootGo").onclick=()=>{done();if(!DEMO&&!$("intro").hidden)$("go").click()};
+$("bootSkip").onclick=done;$("bootGo").onclick=()=>{done();if(DEMO||($("lock")&&!$("lock").hidden))return;document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;scrollTo(0,0);startSetup()};
 el.onclick=e=>{if(e.target===el||e.target.id==="warp")el.classList.add("done")};
 if(still)return;const cv=$("warp"),c=cv.getContext("2d"),P=Array.from({length:520},()=>({a:Math.random()*6.283,r:Math.random(),v:.4+Math.random(),h:18+Math.random()*34}));let t0,last;
 const step=ms=>{if(el.hidden)return;t0=t0||ms;const t=(ms-t0)/1000,dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}c.setTransform(k,0,0,k,0,0);
