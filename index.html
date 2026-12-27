@@ -348,6 +348,19 @@ body.landing main{max-width:none!important;padding:0!important}
 .earns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.earn{border:1px solid var(--line);border-radius:20px;padding:14px;background:rgba(255,255,255,.03)}.earn b{display:block;font:300 2rem/1 var(--disp);color:#ffd27a}.earn h3{margin:8px 0 4px;font-size:.95rem}.earn p{font-size:.8rem;color:var(--mute);margin:0}.earn small{display:block;margin-top:8px;font-size:.74rem;color:#a9d3c2}
 #ladder summary span{display:flex;flex-direction:column;text-align:left}#ladder summary em{font-style:normal;font-size:.76rem;color:#a9d3c2}#ladder p b{color:#ffd27a}
 #stmtOut{display:flex;flex-direction:column;gap:8px}#stmtOut[hidden]{display:none}#stmtBtn{background:linear-gradient(100deg,#ffd27a,#f28c5c);color:#1a0f08;border:0;font-weight:600}
+/* a Cape dawn with the phone in it */
+.space{min-height:100vh;min-height:100svh;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:84px 0 5vh;box-sizing:border-box;overflow:hidden}
+.space .lead{order:-1;padding:0 22px;gap:14px}#intro .lead h2{font-size:clamp(3.4rem,15vw,6.4rem);text-shadow:0 2px 30px rgba(10,20,45,.55)}#intro .lead h2 em{text-shadow:none}#intro .lead .tag{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#go{order:3}
+.hphone{position:relative;z-index:2;width:min(250px,66vw);padding:8px;border-radius:44px;background:linear-gradient(145deg,#4c4c55,#0d0d10 35%,#0d0d10 70%,#45454e);box-shadow:0 40px 70px -20px rgba(5,10,25,.65);margin:18px 0}
+.hscreen{border-radius:37px;background:linear-gradient(180deg,#fbf6ee 20%,#fbdcc0 70%,#f6bfa6);color:#152238;padding:12px 16px 16px;display:flex;flex-direction:column;gap:9px;text-align:left;min-height:min(420px,48vh)}
+.hisle{width:74px;height:21px;border-radius:20px;background:#0d0d10;align-self:center;margin-bottom:6px}.hscreen p{margin:0}.molo{font:300 2.1rem/1.1 var(--disp);letter-spacing:-.03em}
+.hme{align-self:flex-end;background:#fff;border-radius:16px;padding:8px 12px;font-size:.78rem;max-width:88%}.hbot{font-size:.86rem}
+.hsafe{background:rgba(255,255,255,.55);border-radius:18px;padding:10px 14px}.hsafe span{font:400 .6rem MonoLabel,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6b5a55}.hsafe b{display:block;font:300 2.4rem/1.1 var(--disp)}
+.hask{margin-top:auto!important;background:#fff;border-radius:999px;padding:10px 14px;font-size:.75rem;color:#6b7280}
+@media (prefers-reduced-motion:no-preference){.hphone{animation:float 7s ease-in-out infinite}}@keyframes float{50%{transform:translateY(-10px)}}
+@media (min-width:900px){.space{flex-direction:row;justify-content:center;align-items:center;gap:8vw;padding:80px 4vw 40px}.space .lead{order:0;align-items:flex-start;text-align:left;padding:0}.hphone{width:290px;margin:0}.hscreen{min-height:520px}}
+.space .demo-link{order:4;text-shadow:0 1px 10px rgba(0,0,0,.6)}@media (min-width:900px){.space .lead{order:-1}}
 </style>
 </head>
 <body>
@@ -360,6 +373,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
 <header class="space"><canvas id="orb" aria-hidden="true"></canvas>
+<div class="hphone" role="img" aria-label="Example of a chat with Dawn"><div class="hscreen"><div class="hisle"></div><p class="molo">Molo, you.</p><p class="hme">It's month end and I'm scared to look.</p><p class="hbot">Then we look together.</p><div class="hsafe"><span>Safe today</span><b>R185</b></div><p class="hask">Ask Dawn anything…</p></div></div>
 <div class="lead"><span class="tag">Dawn · AI money friend</span><h2>Money,<br><em>sorted.</em></h2><button id="go" type="button">Start now</button><a class="demo-link" href="?demo">See a demo</a></div></header>
 <div class="deck rv"><div class="glass"><div id="ring" data-on="0.62"><b class="count" data-to="185" data-pre="R">R185</b><span>safe today</span></div>
 <ul class="chips"><li><span>Taxi</span><b>R45</b></li><li><span>Bread</span><b>R30</b></li><li><span>Payday</span><b>10 days</b></li></ul><p class="cap">Example figures</p></div>
@@ -499,16 +513,7 @@ let lo=0,hi=5;for(let i=0;i<80;i++){const r=(lo+hi)/2,pv=r?p*(1-Math.pow(1+r,-n)
 o.textContent="You pay back "+R(Math.round(total))+". That's "+R(Math.round(total-a))+" on top, or about "+m.toFixed(1)+"% a month with fees included."+(m>5?" That is high. Ask for a written breakdown before you sign, and check the lender is registered.":"")}
 $("lAmt").oninput=$("lPay").oninput=$("lN").oninput=loan;loan();
 // front page: a living orb, a ring of light, numbers that count up
-function space(){const still=matchMedia("(prefers-reduced-motion: reduce)").matches,cv=$("orb"),c=cv.getContext("2d"),N=900,pts=[];
-for(let i=0;i<N;i++){const y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),t=i*2.399963;pts.push([Math.cos(t)*r,y,Math.sin(t)*r])}
-const stars=Array.from({length:110},(_,i)=>[(i*73.7)%100/100,(i*37.3)%100/100,(i%5)/5]);let tilt=0,seen=0;
-const draw=ms=>{if($("intro").hidden){requestAnimationFrame(draw);return}const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);
-const t=still?900:ms;for(const [x,y,z] of stars){c.fillStyle="rgba(220,230,255,"+(.15+.35*Math.abs(Math.sin(t/1400+z*9)))+")";c.fillRect(x*w,y*h,1.4,1.4)}
-const wide=w>=900,R=wide?Math.min(h*.36,300):Math.min(w*.46,230),cx=wide?w*.7:w/2,cy=wide?h*.5:h*.36,a=t/5200,g=c.createRadialGradient(cx,cy,0,cx,cy,R*1.7);g.addColorStop(0,"rgba(255,186,90,.34)");g.addColorStop(.45,"rgba(232,108,82,.14)");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.fillRect(0,0,w,h);
-for(const [x,y,z] of pts){const wob=1+.07*Math.sin(t/700+y*5+x*3),X=(x*Math.cos(a)-z*Math.sin(a))*wob,Z=(x*Math.sin(a)+z*Math.cos(a))*wob,Y=y*wob,Y2=Y*Math.cos(.35+tilt)-Z*Math.sin(.35+tilt),Z2=Y*Math.sin(.35+tilt)+Z*Math.cos(.35+tilt),depth=(Z2+1.1)/2.2,mix=(Y2+1)/2;
-c.fillStyle="rgba("+255+","+Math.round(214-95*mix)+","+Math.round(130-50*mix)+","+(.12+.85*depth)+")";c.beginPath();c.arc(cx+X*R,cy+Y2*R,.5+1.7*depth,0,7);c.fill()}
-if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);if(still)setTimeout(()=>requestAnimationFrame(draw),300);
-addEventListener("pointermove",e=>{tilt=(e.clientY/innerHeight-.5)*.5},{passive:true});
+function space(){const still=matchMedia("(prefers-reduced-motion: reduce)").matches;landscape($("orb"),still);
 const ring=$("ring"),T=72,on=+ring.dataset.on;let ticks="";for(let i=0;i<T;i++){const a2=i/T*360,lit=i<T*on;ticks+='<line x1="100" y1="6" x2="100" y2="'+(lit?26:20)+'" transform="rotate('+a2+' 100 100)" style="stroke:'+(lit?"hsl("+(18+i/T*34)+" 92% 64%)":"rgba(255,255,255,.14)")+';animation-delay:'+(i*14)+'ms"/>'}ring.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 200 200" aria-hidden="true">'+ticks+'</svg>');
 const show=el=>{el.classList.add("in");for(const n of el.querySelectorAll(".count")){const to=+n.dataset.to,pre=n.dataset.pre||"";if(still)continue;let st;const step=ms=>{st=st||ms;const q=Math.min(1,(ms-st)/1300);n.textContent=pre+Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 if(still||!("IntersectionObserver" in window))document.querySelectorAll("#intro .rv").forEach(show);else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll("#intro .rv").forEach(x=>io.observe(x))}}
@@ -580,6 +585,27 @@ $("stmtFile").onchange=async()=>{const f=$("stmtFile").files[0];$("stmtFile").va
 try{const pdf=/\.pdf$/i.test(f.name)||f.type==="application/pdf";const all=readStatement(pdf?await pdfRows(f):await f.text())||[];const s=settle(all);tx=s.tx;bounced=s.bounced}catch(e){tx=[]}if(!tx.length){msg.textContent="I couldn't read this layout. Nothing was saved. Tell me the column names in the first row.";return}msg.textContent="Read "+tx.length+" lines on this phone.";report()};
 $("stmtFlip").onclick=()=>{tx=tx.map(x=>({...x,v:-x.v}));report()};
 $("stmtAdd").onclick=()=>{const add=toAdd();for(const x of add)d.spends.push({name:x.name,amt:Math.round(-x.v*100)/100,cat:catFor(x.name),date:x.date});store();render();report();$("stmtMsg").textContent="Added "+add.length+". Bills, debts and transfers I recognised were left out, so they aren't counted twice."}}
+// a Cape dawn that moves: drifting cloud, moving water, grass in the wind
+function landscape(cv,still){const c=cv.getContext("2d");let W=0,H=0,sky,land,clouds,blades=[],seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const layer=(w,h,fn)=>{const x=document.createElement("canvas");x.width=Math.max(1,w);x.height=Math.max(1,h);fn(x.getContext("2d"));return x};
+const grad=(g,y0,y1,stops)=>{const l=g.createLinearGradient(0,y0,0,y1);stops.forEach(([p,col])=>l.addColorStop(p,col));return l};
+function build(){seed=9;const hz=H*.64;
+sky=layer(W,H,g=>{g.fillStyle=grad(g,0,hz,[[0,"#1d3357"],[.4,"#5f7ea6"],[.72,"#d9a9a0"],[.9,"#f6c58b"],[1,"#ffd89a"]]);g.fillRect(0,0,W,H);const sx=W*.74,sy=hz-H*.035,glow=g.createRadialGradient(sx,sy,0,sx,sy,H*.5);glow.addColorStop(0,"rgba(255,240,200,.95)");glow.addColorStop(.08,"rgba(255,214,140,.7)");glow.addColorStop(1,"rgba(255,190,110,0)");g.fillStyle=glow;g.fillRect(0,0,W,H);g.fillStyle="#fff4d4";g.beginPath();g.arc(sx,sy,H*.034,0,7);g.fill()});
+clouds=layer(W*2,hz,g=>{for(let n=0;n<34;n++){const cx=rnd()*W*2,cy=hz*(.08+rnd()*.66),len=W*(.1+rnd()*.22),warm=cy>hz*.45;for(let k=0;k<46;k++){const x=cx+(rnd()-.5)*len,y=cy+(rnd()-.5)*len*.14,r=len*(.05+rnd()*.11);for(const dx of [0,-W*2,W*2]){const q=g.createRadialGradient(x+dx,y,0,x+dx,y,r);q.addColorStop(0,warm?"rgba(255,224,196,.13)":"rgba(236,240,255,.11)");q.addColorStop(1,"rgba(255,230,210,0)");g.fillStyle=q;g.beginPath();g.arc(x+dx,y,r,0,7);g.fill()}}}});
+land=layer(W,H,g=>{const ridge=(pts,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,hz+2);pts.forEach(([x,y])=>g.lineTo(x*W,hz-y*H));g.lineTo(W,hz+2);g.fill()};
+ridge([[0,.04],[.08,.075],[.14,.13],[.165,.15],[.4,.152],[.43,.135],[.47,.075],[.52,.065],[.57,.115],[.6,.118],[.68,.035],[.8,.022],[.9,.05],[1,.03]],grad(g,hz-H*.16,hz,[[0,"#4a4f74"],[1,"#8a6f7e"]]));
+const hill=[];for(let i=0;i<=40;i++)hill.push([i/40,.022+Math.sin(i*.55)*.012+Math.sin(i*1.7)*.005+rnd()*.008]);ridge(hill,"#2f4a44");
+g.fillStyle=grad(g,hz,H*.86,[[0,"#e6b183"],[.25,"#8f8c8d"],[1,"#22404a"]]);g.fillRect(0,hz,W,H-hz);g.globalAlpha=.3;ridge([],"#000");g.fillStyle="#3b3d5c";g.beginPath();g.moveTo(0,hz);[[0,.02],[.165,.075],[.4,.076],[.47,.035],[.6,.055],[.7,.012],[1,.015]].forEach(([x,y])=>g.lineTo(x*W,hz+y*H));g.lineTo(W,hz);g.fill();g.globalAlpha=1;
+g.fillStyle=grad(g,H*.8,H,[[0,"#24402f"],[1,"#08140f"]]);g.beginPath();g.moveTo(0,H);g.lineTo(0,H*.84);for(let i=0;i<=20;i++)g.lineTo(i/20*W,H*(.845+Math.sin(i*.7)*.018+i/20*.02));g.lineTo(W,H);g.fill();
+for(let n=0;n<130;n++){const x=rnd()*W,y=H*(.855+rnd()*.14),r=1+rnd()*2.6;g.fillStyle=["#f7e9c8","#f0a889","#e9789a","#ffd27a"][n%4];g.globalAlpha=.5+rnd()*.4;g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1});
+blades=[];for(let i=0;i<Math.min(520,W*.9);i++){const x=rnd()*W,d=rnd();blades.push({x,y:H*(.88+d*.14),h:H*(.02+rnd()*.075)*(.6+d*.6),p:rnd()*6.28,col:rnd()>.82?"rgba(233,196,120,.8)":"rgba("+(18+d*24|0)+","+(48+d*30|0)+",38,.95)"})}}
+const draw=ms=>{if($("intro").hidden){setTimeout(()=>requestAnimationFrame(draw),300);return}
+const k=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(!w){requestAnimationFrame(draw);return}if(w!==W||Math.abs(h-H)>120){W=cv.width=w;H=cv.height=h;build()}
+const t=still?0:ms/1000,hz=H*.64;c.drawImage(sky,0,0);const off=(t*W*.012)%(W*2);c.drawImage(clouds,-off,0);c.drawImage(clouds,W*2-off,0);c.drawImage(land,0,0);
+c.lineCap="round";for(let i=0;i<46;i++){const d=i/46,y=hz+4+d*d*H*.19,x=W*.74+Math.sin(t*1.3+i*2.1)*W*(.015+d*.11),len=W*(.012+d*.05)*(1+Math.sin(t*2+i)*.4);c.strokeStyle="rgba(255,222,160,"+(.55-d*.4)+")";c.lineWidth=1+d*2.2;c.beginPath();c.moveTo(x-len,y);c.lineTo(x+len,y);c.stroke();
+const x2=(i*137.5%100/100*W+Math.sin(t*.6+i)*30)%W;c.strokeStyle="rgba(210,225,240,"+(.08+d*.12)+")";c.beginPath();c.moveTo(x2,y+6);c.lineTo(x2+W*.05,y+6);c.stroke()}
+for(const b of blades){const sway=Math.sin(t*1.5+b.p+b.x*.008)*b.h*.22;c.strokeStyle=b.col;c.lineWidth=1.6*k;c.beginPath();c.moveTo(b.x,b.y);c.quadraticCurveTo(b.x+sway*.3,b.y-b.h*.6,b.x+sway,b.y-b.h);c.stroke()}
+if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);if(still)setTimeout(()=>requestAnimationFrame(draw),400)}
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
