@@ -329,6 +329,8 @@ body.landing main{max-width:none!important;padding:0!important}
 @keyframes trail{0%,30%{opacity:.9}100%{opacity:0;width:0}}
 .bt .w2{font-size:clamp(2.7rem,11.5vw,6.6rem)}
 #bootApp{pointer-events:auto;display:block;margin:22px auto 0;background:none;border:0;color:#c5cbdb;font-weight:400;text-decoration:underline}#bootApp[hidden]{display:none}
+.help a{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.help a b{font:300 1.6rem var(--disp);color:#ffd27a;font-variant-numeric:tabular-nums}.help a span{font-size:.82rem;color:var(--mute)}
+.pic.p-spend{background:linear-gradient(0deg,rgba(3,8,18,.82),rgba(3,8,18,0) 45%),url(img/spend-art.jpg) center/cover!important}
 </style>
 </head>
 <body>
@@ -372,9 +374,13 @@ body.landing main{max-width:none!important;padding:0!important}
 <button type="button" id="storyBtn">Our story in pictures</button>
 </div>
 <div class="view" id="v-chat" hidden><div class="pic p-chat"><div><span class="tag">Dawn is listening</span><h2>Chat</h2></div></div><button type="button" id="aloud" aria-pressed="false" hidden>Read replies aloud: off</button><p class="m" id="step"></p><div id="chat" aria-live="polite"></div></div>
-<div class="view" id="v-spend" hidden><div class="pic p-spend"><div><span class="tag">Hold what matters</span><h2>Spending</h2></div></div><section class="card" id="spendSum" hidden><p class="m">Spent since payday</p><div class="big" id="spendTotal"></div><div id="spendBars"></div></section><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
+<div class="view" id="v-spend" hidden><div class="pic p-spend"><div><span class="tag">Where it flows</span><h2>Spending</h2></div></div><section class="card" id="spendSum" hidden><p class="m">Spent since payday</p><div class="big" id="spendTotal"></div><div id="spendBars"></div></section><button type="button" id="helpLink">Struggling? See the help lines</button><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
 <div class="view" id="v-debt" hidden><div class="pic p-debt"><div><span class="tag">You're not alone</span><h2>Debts</h2></div></div><p class="m" id="noDebt">No debts added.</p><p id="focus" hidden></p><section class="card" id="debtBox"><div id="debts"></div></section><button type="button" id="addDebt">Add a debt</button>
-<section class="card" id="rights"><h2>Know your rights</h2>
+<section class="card help"><h2>Need help with debt?</h2><p class="m">A registered debt counsellor's first assessment should be free. A debt review plan has fees, so ask before you agree.</p>
+<a href="tel:0860627627"><b>0860 627 627</b><span>National Credit Regulator: debt, lenders, loan sharks</span></a>
+<a href="tel:0860800900"><b>0860 800 900</b><span>National Financial Ombud: free complaints about a bank or lender</span></a>
+<a href="tel:0800567567"><b>0800 567 567</b><span>SADAG, 24 hours: when money stress feels too much</span></a>
+<a href="tel:10111"><b>10111</b><span>Police: threats or danger from a lender</span></a></section><section class="card" id="rights"><h2>Know your rights</h2>
 <details><summary>Got a "Section 129" letter?</summary><p>A lender must send this before taking you to court over a credit agreement. Don't ignore it. You usually have 10 business days to respond, catch up, or take it to a registered debt counsellor.</p></details>
 <details><summary>Very old debt?</summary><p>Many debts expire after 3 years with no payment, no admission and no summons. Collecting an expired credit-agreement debt is not allowed. Some, like home loans, last much longer. Don't pay or admit anything on an old debt until you've checked.</p></details>
 <details><summary>Check your credit report for free</summary><p>You can get one free report a year from each registered credit bureau. Look for accounts you don't recognise and dispute mistakes.</p></details>
@@ -485,12 +491,14 @@ el.hidden=false;document.body.classList.add("booting");const still=matchMedia("(
 const done=()=>{el.classList.add("out");document.body.classList.remove("booting");setTimeout(()=>{el.hidden=true},450)};
 $("bootSkip").onclick=done;$("bootGo").onclick=()=>{done();if(DEMO||($("lock")&&!$("lock").hidden))return;document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;scrollTo(0,0);startSetup()};
 el.onclick=e=>{if(e.target===el||e.target.id==="warp")el.classList.add("done")};
-if(still)return;const cv=$("warp"),c=cv.getContext("2d"),P=Array.from({length:520},()=>({a:Math.random()*6.283,r:Math.random(),v:.4+Math.random(),h:18+Math.random()*34}));let t0,last;
-const step=ms=>{if(el.hidden)return;t0=t0||ms;const t=(ms-t0)/1000,dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}c.setTransform(k,0,0,k,0,0);
-c.fillStyle="rgba(5,8,16,.32)";c.fillRect(0,0,w,h);const speed=t<1.2?1.5:Math.max(.12,1.5-(t-1.2)*1.6),M=Math.hypot(w,h)/2;
-for(const p of P){const before=p.r;p.r+=dt*speed*p.v*(.15+p.r);if(p.r>1){p.r=.02+Math.random()*.1;p.a=Math.random()*6.283;continue}const x=w/2+Math.cos(p.a)*p.r*M,y=h/2+Math.sin(p.a)*p.r*M,x0=w/2+Math.cos(p.a)*before*M*(speed>.6?.86:1),y0=h/2+Math.sin(p.a)*before*M*(speed>.6?.86:1);
-c.strokeStyle="hsla("+p.h+",95%,68%,"+Math.min(1,.25+p.r)+")";c.lineWidth=.6+p.r*2.2;c.lineCap="round";c.beginPath();c.moveTo(x0,y0);c.lineTo(x+.5,y);c.stroke()}
-requestAnimationFrame(step)};requestAnimationFrame(step)}
+if(still)return;const cv=$("warp"),c=cv.getContext("2d");let t0;
+const step=ms=>{if(el.hidden)return;t0=t0||ms;const t=(ms-t0)/1000,w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);
+waves(c,w,h,t*(t<1.6?2.2:1),h*.74,1,1);waves(c,w,h,t*(t<1.6?2.2:1)+2,h*.2,-.55,.45);requestAnimationFrame(step)};requestAnimationFrame(step)}
+// a net of light moving like water
+function waves(c,w,h,t,base,dir,alpha){const R=20,C=34,P=[];for(let r=0;r<R;r++){const d=r/(R-1),row=[];for(let i=0;i<=C;i++){const u=i/C-.5,z=.25+d*1.05,y=Math.sin(u*9+t*1.7+d*3)*.5+Math.cos(d*8-t*1.2+u*4)*.5;row.push([w/2+u*w*1.15*z*1.35,base+dir*((d-.45)*h*.34+y*h*.07*z)])}P.push(row)}
+c.lineWidth=1;const line=(pts,f)=>{c.strokeStyle="hsla("+(20+f*28)+",92%,66%,"+(alpha*(.1+f*.55))+")";c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
+P.forEach((row,r)=>line(row,r/(R-1)));for(let i=0;i<=C;i+=1)line(P.map(row=>row[i]),.35);
+for(let r=0;r<R;r+=2)for(let i=0;i<=C;i+=2){const p=P[r][i];c.fillStyle="rgba(255,226,170,"+(alpha*(.25+r/R*.7))+")";c.fillRect(p[0]-1.2,p[1]-1.2,2.4,2.4)}}
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
@@ -748,7 +756,7 @@ if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can'
 const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
 if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures and recent chat are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
 space();if(DEMO){$("demoBar").hidden=false;for(const id of ["redo","save1","load1","wipe","lockOn","logout","lockMsg","demoBtn"])if($(id))$(id).style.display="none";document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;$("wiz").hidden=true;show("home")}
-boot();render();voice();talker();
+boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
