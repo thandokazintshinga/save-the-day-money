@@ -471,6 +471,8 @@ body.landing main{max-width:none!important;padding:0!important}
 @keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 100px rgba(226,184,115,.6)}}@media (prefers-reduced-motion:reduce){#orbBtn{animation:none!important}}
 #callState{margin:6px 0 0;color:#dcc391;font-size:.95rem}#callYou{margin:0;color:#9aa3ba;font-size:.95rem;max-width:520px}#callHer{margin:0;color:#f4efe6;font-size:1.15rem;line-height:1.45;max-width:520px;white-space:pre-line;max-height:26vh;overflow-y:auto}
 #callEnd{min-width:140px}#call .cnote{margin:0;font-size:.72rem;color:#6f7892;max-width:320px}#callHome{width:100%}
+#call{justify-content:safe center;gap:12px}#orbBtn{width:130px;height:130px;min-height:130px}#callVibes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:360px;flex:none}#callVibes button{font-size:.8rem;padding:7px 12px;min-height:36px}#callVibes button[aria-pressed=true]{background:linear-gradient(180deg,#f3e3bd,#d9bd85);color:#141a2b;border-color:transparent}
+.csound{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#9aa3ba}.csound[hidden]{display:none}.csound select{max-width:220px;font-size:.85rem;padding:6px 8px;min-height:36px}
 </style>
 </head>
 <body>
@@ -566,7 +568,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <p class="m">Nothing is sent until you press send in your email app. They can say no. Get any deal in writing before you pay differently, and keep paying what you can.</p>
 <button type="button" id="dealClose">Close</button></div></div>
 <div id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><h2 id="lockTitle">Money Sorted is locked</h2><p class="m" id="lockWhy">Prove it's you to open it.</p><button type="button" id="unlock">Unlock</button><button type="button" id="lockWipe">I can't unlock it</button></div></div>
-<div id="call" hidden role="dialog" aria-modal="true" aria-label="Talking with Dawn"><p class="cname">Dawn</p><button type="button" id="orbBtn" aria-label="Talk"><i></i></button><p id="callState" role="status"></p><p id="callYou"></p><p id="callHer"></p><button type="button" id="callEnd">End</button><p class="cnote">Your phone's voice service turns speech into text. Dawn's words are also saved in Chat.</p></div>
+<div id="call" hidden role="dialog" aria-modal="true" aria-label="Talking with Dawn"><p class="cname">Dawn</p><button type="button" id="orbBtn" aria-label="Talk"><i></i></button><p id="callState" role="status"></p><div id="callVibes" role="group" aria-label="Personality"></div><label class="csound">Her sound <select id="callSound"></select></label><p id="callYou"></p><p id="callHer"></p><button type="button" id="callEnd">End</button><p class="cnote">Your phone's voice service turns speech into text. Dawn's words are also saved in Chat.</p></div>
 <div id="listen" hidden role="status"><div class="sheet">
 <div id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p id="lTitle"></p><p id="lText" class="m"></p><button type="button" id="lBtn"></button></div>
@@ -586,7 +588,7 @@ const $=i=>document.getElementById(i), KEY="hero-v2";
 const R=n=>"R"+(Math.round(n*100)/100).toLocaleString("en-ZA");
 const fresh=()=>({income:null,payday:null,bills:[],debts:[],goal:null,events:[],spends:[],asked:{},q:null,chat:[],saved:[],treat:"",done:{},limits:{},bal:null,stmt:null,vibe:"gentle",greeted:false,shareStmt:false});
 const tidy=x=>{const o=x&&typeof x==="object"?x:{},s=v=>typeof v==="string",n=v=>typeof v==="number"&&isFinite(v),arr=(a,ok)=>Array.isArray(a)?a.filter(i=>i&&typeof i==="object"&&ok(i)):[];
-return{...fresh(),...o,done:o.done&&typeof o.done==="object"?o.done:{},limits:o.limits&&typeof o.limits==="object"?o.limits:{},bal:o.bal&&n(o.bal.amt)&&s(o.bal.date)?o.bal:null,stmt:o.stmt&&s(o.stmt.to)&&n(o.stmt.outM)&&o.stmt.cats&&typeof o.stmt.cats==="object"?o.stmt:null,vibe:["gentle","bestie","straight"].includes(o.vibe)?o.vibe:"gentle",shareStmt:o.shareStmt===true,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
+return{...fresh(),...o,done:o.done&&typeof o.done==="object"?o.done:{},limits:o.limits&&typeof o.limits==="object"?o.limits:{},bal:o.bal&&n(o.bal.amt)&&s(o.bal.date)?o.bal:null,stmt:o.stmt&&s(o.stmt.to)&&n(o.stmt.outM)&&o.stmt.cats&&typeof o.stmt.cats==="object"?o.stmt:null,vibe:["hype","gentle","bubbly","funky","sis","bestie","straight"].includes(o.vibe)?o.vibe:"gentle",voice:s(o.voice)?o.voice:"",shareStmt:o.shareStmt===true,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
 const AI_URL="https://gzckkgrmfhlxfubthorj.supabase.co/functions/v1/dawn",AI_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Y2trZ3JtZmhseGZ1YnRob3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTM1MzksImV4cCI6MjExMzkyOTUzOX0.AuKxCqaripU0dMwX6hvgX6xlmLkDAzpOelXd3Wk1Sko",aiHead={apikey:AI_KEY,Authorization:"Bearer "+AI_KEY};let aiReady=!window.claude;
 let d=fresh(),undo=null,sample=null,busy=false;
 const DEMO=new URLSearchParams(location.search).has("demo");
@@ -822,7 +824,7 @@ function showFixes(box,t){box.textContent="";const list=diagnose(t),h=document.c
 list.slice(0,4).forEach((x,i)=>{const one=document.createElement("div");one.className="fix";const a=document.createElement("b"),f=document.createElement("p");a.textContent=(i+1)+". "+x.problem;f.textContent="Fix: "+x.fix+(x.save?" Could keep about "+R(x.save)+" a month.":"");one.append(a,f,doIt(x.rank,t));box.append(one)});
 const v=freed(list);if(v){const g=btn("Make "+R(v)+" my payday saving",()=>{setGoal(v);g.textContent="Saved. It's in your budget."});g.className="goalBtn";box.append(g)}}
 const guide=(()=>{let fromChat=false;
-const VOICES={gentle:["Gentle","I'm with you. One step at a time."],bestie:["Bestie","Okay bestie, let's clock it. 👀"],straight:["Straight talk","Here it is, no sugar."]};
+const VOICES={gentle:["Gentle","I'm with you. One step at a time."],hype:["Hype me","Hey you, well done for showing up. You've got this!"],bubbly:["Bubbly","Yay, you're here! Let's sort this money out."],funky:["Funky","Ayt, let's make this money behave."],sis:["Sis","Haibo, sis, come. Let's sort it out together."],bestie:["Bestie","Okay bestie, let's clock it. 👀"],straight:["Straight talk","Here it is, no sugar."]};
 const tone=()=>VOICES[d.vibe][1],first=()=>d.name?", "+d.name:"";
 const bot=(t,...b)=>{let box=null;if(b.length){box=document.createElement("span");box.className="qa";box.append(...b)}say("bot",t,box,1)};
 const me=t=>say("me",t,null,1),pick=(label,fn)=>btn(label,e=>{const q=$("chat").querySelectorAll(".qa");q.forEach(x=>x.remove());fn()});
@@ -852,26 +854,31 @@ function greet(){if(d.greeted||!d.onb)return;d.greeted=true;store();bot("Welcome
 const steps=[["🎙 Talk with Dawn",()=>call.start()],["Upload statement",upload],["Where does it go?",()=>{me("Where does my money go?");where()}],["Help me save",()=>{me("Help me save");save()}],["How Dawn talks",voiceMenu]];
 function bar(box){for(const [l,fn] of steps)box.append(tap(l,fn))}
 function init(){$("stmtFile").addEventListener("change",()=>{const f=$("stmtFile").files[0];if(f&&fromChat){$("chat").querySelectorAll(".qa").forEach(x=>x.remove());me("📎 "+f.name.replace(/\d{5,}/g,"").slice(0,40));bot("Thank you for uploading your document"+first()+". "+tone()+"\nI'm reading it on your phone now…");$("live").textContent="Reading your statement on this phone…"}});$("stmtBtn").addEventListener("click",()=>{fromChat=false});for(const b of $("tabs").children)if(b.dataset.v==="chat")b.addEventListener("click",greet);$("talkHome").addEventListener("click",greet)}
-return{init,done,failed,upload,greet,bar}})();
+return{init,done,failed,upload,greet,bar,VOICES}})();
 // talking with Dawn: you speak, she answers out loud, then listens again
 const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0;const synth=window.speechSynthesis;
 const set=(st,text)=>{state=st;$("call").dataset.state=st;$("callState").textContent=text};
 const idle=()=>set("idle","Tap the circle to talk");
-function voiceFor(){const v=synth.getVoices();return v.find(x=>x.lang==="en-ZA")||v.find(x=>/en-GB/i.test(x.lang)&&/female|serena|kate|martha|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+const english=()=>synth?synth.getVoices().filter(x=>/^en/i.test(x.lang)).sort((a,b)=>(b.lang==="en-ZA")-(a.lang==="en-ZA")||a.name.localeCompare(b.name)):[];
+const TONE={hype:[1.14,1.05],gentle:[1,.96],bubbly:[1.18,1.08],funky:[1.04,1.06],sis:[1.06,1],bestie:[1.12,1.08],straight:[.97,1.04]};
+function voiceFor(){const v=synth.getVoices(),mine=v.find(x=>x.name===d.voice);if(mine)return mine;return v.find(x=>x.lang==="en-ZA"&&/tessa|leah|female/i.test(x.name))||v.find(x=>x.lang==="en-ZA")||v.find(x=>/en-GB/i.test(x.lang)&&/female|serena|kate|martha|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 function speak(text){return new Promise(done=>{if(!synth){done();return}const clean=spoken(text).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,""),parts=(clean.match(/[^.!?\n]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean);if(!parts.length){done();return}
 synth.cancel();const v=voiceFor();let left=parts.length,over=false;const end=()=>{if(!over){over=true;clearTimeout(guard);done()}},guard=setTimeout(end,clean.length*110+4000);
-for(const part of parts){const u=new SpeechSynthesisUtterance(part);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-ZA";u.rate=1.02;u.onend=u.onerror=()=>{if(--left<=0)end()};synth.speak(u)}})}
+for(const part of parts){const u=new SpeechSynthesisUtterance(part);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-ZA";[u.pitch,u.rate]=TONE[d.vibe]||[1,1];u.onend=u.onerror=()=>{if(--left<=0)end()};synth.speak(u)}})}
 async function answer(text){const mine=turn;set("think","Thinking…");$("callYou").textContent=text;$("callHer").textContent="";
 await handle(text);if(!on||mine!==turn)return;const i=d.chat.map(c=>c.who).lastIndexOf("me"),reply=d.chat.slice(i+1).filter(c=>c.who==="bot").map(c=>c.text).join("\n");
 $("callHer").textContent=reply;set("speak","Dawn is talking. Tap to interrupt.");await speak(reply);if(on&&mine===turn)listen_()}
 function listen_(){if(!on)return;if(!mic){set("idle","This browser can't hear you. Try Chrome or Safari.");return}heard="";set("hear","I'm listening…");mic.start().catch(idle)}
+function choices(){const box=$("callVibes"),sel=$("callSound");box.textContent="";for(const [k,[label]] of Object.entries(guide.VOICES)){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(d.vibe===k));b.onclick=()=>{d.vibe=k;store();choices();sample(guide.VOICES[k][1])};box.append(b)}
+const list=english();sel.textContent="";for(const v of list){const o=document.createElement("option");o.value=v.name;o.textContent=v.name.replace(/\s*\(.*\)$/,"")+" · "+v.lang;sel.append(o)}const now=list.length&&voiceFor();if(now)sel.value=now.name;sel.parentElement.hidden=list.length<2;sel.onchange=()=>{d.voice=sel.value;store();sample(guide.VOICES[d.vibe][1])}}
+async function sample(text){turn++;const mine=turn;clearTimeout(timer);set("speak","Listen… tap to skip.");if(mic)mic.stop();$("callYou").textContent="";$("callHer").textContent=text;await speak(text);if(on&&mine===turn)listen_()}
 function setup(){mic=browserMic();if(!mic)return;
 mic.onPartial(({text})=>{if(state!=="hear")return;$("callYou").textContent=text;$("callHer").textContent="";clearTimeout(timer);timer=setTimeout(()=>mic.stop(),2800)});
 mic.onFinal(({text})=>{heard=text});
 mic.onState(({state:x})=>{if(x!=="idle")return;clearTimeout(timer);const t=heard.trim();heard="";if(!on||state!=="hear")return;if(t)answer(t);else idle()});
 mic.onError(err=>{if(!on)return;if(err==="not-allowed"||err==="service-not-allowed")setTimeout(()=>set("idle","Allow the microphone for this website, then tap the circle."),0)})}
 function start(){if(vox&&vox.on)vox.api.stop();listen(null);on=true;turn++;$("call").hidden=false;$("callYou").textContent="";$("callHer").textContent="";
-if(synth){synth.cancel();synth.speak(new SpeechSynthesisUtterance(" "));synth.getVoices()}if(!mic)setup();listen_()}
+if(synth){synth.cancel();synth.speak(new SpeechSynthesisUtterance(" "));synth.getVoices()}if(!mic)setup();choices();if(synth)synth.onvoiceschanged=()=>{if(on)choices()};listen_()}
 function end(){on=false;turn++;clearTimeout(timer);state="idle";if(synth)synth.cancel();if(mic)mic.stop();$("call").hidden=true}
 function tap(){if(state==="hear")mic.stop();else if(state==="speak"){turn++;synth.cancel();listen_()}else if(state==="idle")listen_()}
 return{start,end,tap}})();
