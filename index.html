@@ -708,7 +708,7 @@ $("stmtFlip").onclick=()=>{tx=tx.map(x=>({...x,v:-x.v}));report()};
 $("stmtAdd").onclick=()=>{const add=toAdd();for(const x of add)d.spends.push({name:x.name,amt:Math.round(-x.v*100)/100,cat:catFor(x.name),date:x.date});store();render();report();$("stmtMsg").textContent="Added "+add.length+". Bills, debts and transfers I recognised were left out, so they aren't counted twice."}}
 // the welcome phone: one message, one short answer, then the next (written in advance, nothing is sent)
 function welcomeChat(){const box=$("bchat");if(!box)return;const quick=matchMedia("(prefers-reduced-motion: reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
-const talks=[["My money is looking rough 😩","Again? You said this last month end. 🙂","Let's stop the rerun."],["Payday was Friday. It's gone.","Gone, or gone somewhere?","Let's find it."],["The family needs something again 🫶🏾","Love them. Budget for it.","Your money counts too."]];
+const talks=[["My money is looking rough 😩","I've got you. 🤍","Let's see how to make it last until next payday."],["Payday was Friday. It's gone.","That happens. Let's look together.","We'll plan the next one before it lands."],["The family needs something again 🫶🏾","You love them, and you matter too.","Let's make a plan that holds you both."]];
 let n=0,skip=null;const pause=ms=>new Promise(r=>{const t=setTimeout(r,ms);skip=()=>{clearTimeout(t);r()}});
 const add=(cls,text)=>{const p=document.createElement("p");p.className=cls;p.textContent=text;box.append(p);return p};
 const go=()=>$("bootGo").click(),ib=document.querySelector(".bphone .hinput");ib.setAttribute("role","button");ib.tabIndex=0;ib.style.cursor="pointer";ib.onclick=go;
