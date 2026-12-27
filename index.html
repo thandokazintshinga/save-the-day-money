@@ -446,6 +446,14 @@ body.landing main{max-width:none!important;padding:0!important}
 @media (prefers-reduced-motion:no-preference){.bphone .hphone{animation:settle2 1.4s cubic-bezier(.2,.7,.2,1) both}}
 .bphone .hphone{transform:rotateY(-5deg) rotateX(2deg)}@keyframes settle2{from{opacity:0;transform:translateY(40px) rotateY(-28deg)}to{opacity:1;transform:rotateY(-5deg) rotateX(2deg)}}
 .bphone .hphone{--f:0px}@keyframes float{50%{translate:0 -8px}}
+/* calm welcome chat: one exchange at a time */
+.bphone .bhey{font-size:calc(var(--h)*.088)!important;margin-top:calc(var(--h)*.055)}
+.bchat{justify-content:flex-start;gap:calc(var(--h)*.022)!important;padding-top:calc(var(--h)*.03);overflow:hidden;transition:opacity .35s}.bchat.gone{opacity:0}.bchat>p:first-child{margin-top:0}
+.bphone .bchat p{font-size:calc(var(--h)*.031)!important;line-height:1.4}.bphone .bchat .hme{padding:11px 15px;border-radius:20px;box-shadow:0 4px 14px rgba(21,34,56,.07)}
+.bline{margin:0 0 12px;color:#fff;font:300 1.12rem var(--disp);letter-spacing:-.01em;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+.bphone{--h:min(580px,calc(100vh - 225px))!important}@supports (height:100svh){.bphone{--h:min(580px,calc(100svh - 225px))!important}}
+.bline{margin:4px 0 16px}.bphone{--h:min(580px,calc(100vh - 245px))!important}@supports (height:100svh){.bphone{--h:min(580px,calc(100svh - 245px))!important}}
+#boot .bt .bline{margin:2px 0 18px}
 </style>
 </head>
 <body>
@@ -454,8 +462,8 @@ body.landing main{max-width:none!important;padding:0!important}
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
 <div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><canvas id="warp" aria-hidden="true"></canvas>
 <p class="wordmark">Money Sorted</p>
-<div class="bt"><div class="stage3d bphone"><div class="hphone"><i class="edge" style="transform:translateZ(-9.0px)"></i><i class="edge" style="transform:translateZ(-8.0px)"></i><i class="edge" style="transform:translateZ(-7.0px)"></i><i class="edge" style="transform:translateZ(-6.0px)"></i><i class="edge" style="transform:translateZ(-5.0px)"></i><i class="edge" style="transform:translateZ(-4.0px)"></i><i class="edge" style="transform:translateZ(-3.0px)"></i><i class="edge" style="transform:translateZ(-2.0px)"></i><i class="edge" style="transform:translateZ(-1.0px)"></i><i class="edge" style="transform:translateZ(0.0px)"></i><i class="edge" style="transform:translateZ(1.0px)"></i><i class="edge" style="transform:translateZ(2.0px)"></i><i class="edge" style="transform:translateZ(3.0px)"></i><i class="edge" style="transform:translateZ(4.0px)"></i><i class="edge" style="transform:translateZ(5.0px)"></i><i class="edge" style="transform:translateZ(6.0px)"></i><i class="edge" style="transform:translateZ(7.0px)"></i><div class="face front"><div class="hscreen"><div class="hisle"></div><div class="hstat" aria-hidden="true"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3.5H9zm4 0h2V1h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 10.4 8.7a3.6 3.6 0 0 0-4.8 0zM3.7 6.6a6.4 6.4 0 0 1 8.6 0l1.5-1.8a8.8 8.8 0 0 0-11.6 0z"/></svg><i class="batt"></i></span></div><h1 class="bhey">Hey you</h1><p class="bsub">Welcome to your financial freedom.</p><div class="bchat" id="bchat" aria-live="polite"></div><div class="bchips" id="bchips"></div><div class="hsheet"><div class="hinput"><span>Ask Dawn anything…</span><i><b></b><b></b><b></b><b></b></i></div><div class="htabs"><span class="ht"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>Spend</span><span class="ht on"><svg viewBox="0 0 24 24"><path d="M5 6h14v10H11l-4 3v-3H5Z"/></svg>Ask Dawn</span><span class="ht"><svg viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg>Save</span><span class="ht"><svg viewBox="0 0 24 24"><path d="M5 18 10 12l3 3 6-8M14 7h5v5"/></svg>Grow</span></div></div></div></div><i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i><div class="face back"><span class="bump"><i></i><i></i><i></i></span><b>MS<em>.</em></b></div></div></div>
-<button type="button" id="bootGo">Let's get started</button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
+<div class="bt"><div class="stage3d bphone"><div class="hphone"><i class="edge" style="transform:translateZ(-9.0px)"></i><i class="edge" style="transform:translateZ(-8.0px)"></i><i class="edge" style="transform:translateZ(-7.0px)"></i><i class="edge" style="transform:translateZ(-6.0px)"></i><i class="edge" style="transform:translateZ(-5.0px)"></i><i class="edge" style="transform:translateZ(-4.0px)"></i><i class="edge" style="transform:translateZ(-3.0px)"></i><i class="edge" style="transform:translateZ(-2.0px)"></i><i class="edge" style="transform:translateZ(-1.0px)"></i><i class="edge" style="transform:translateZ(0.0px)"></i><i class="edge" style="transform:translateZ(1.0px)"></i><i class="edge" style="transform:translateZ(2.0px)"></i><i class="edge" style="transform:translateZ(3.0px)"></i><i class="edge" style="transform:translateZ(4.0px)"></i><i class="edge" style="transform:translateZ(5.0px)"></i><i class="edge" style="transform:translateZ(6.0px)"></i><i class="edge" style="transform:translateZ(7.0px)"></i><div class="face front"><div class="hscreen"><div class="hisle"></div><div class="hstat" aria-hidden="true"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3.5H9zm4 0h2V1h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 10.4 8.7a3.6 3.6 0 0 0-4.8 0zM3.7 6.6a6.4 6.4 0 0 1 8.6 0l1.5-1.8a8.8 8.8 0 0 0-11.6 0z"/></svg><i class="batt"></i></span></div><h1 class="bhey">Hey you</h1><div class="bchat" id="bchat"></div><div class="hsheet"><div class="hinput"><span>Ask Dawn anything…</span><i><b></b><b></b><b></b><b></b></i></div><div class="htabs"><span class="ht"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>Spend</span><span class="ht on"><svg viewBox="0 0 24 24"><path d="M5 6h14v10H11l-4 3v-3H5Z"/></svg>Ask Dawn</span><span class="ht"><svg viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg>Save</span><span class="ht"><svg viewBox="0 0 24 24"><path d="M5 18 10 12l3 3 6-8M14 7h5v5"/></svg>Grow</span></div></div></div></div><i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i><div class="face back"><span class="bump"><i></i><i></i><i></i></span><b>MS<em>.</em></b></div></div></div>
+<p class="bline">Welcome to your financial freedom.</p><button type="button" id="bootGo">Let's get started</button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
 <button type="button" id="bootSkip">See more</button></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
@@ -642,7 +650,7 @@ gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,still?20:ms/1000+20);gl.draw
 requestAnimationFrame(draw)}
 // turn the phone with a finger or mouse; it carries on by itself
 function spinPhone(){for(const stage of document.querySelectorAll(".stage3d")){const ph=stage.querySelector(".hphone");let x0=null;
-stage.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;x0=e.clientX;ph.style.animation="none";stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointerdown",e=>{if(e.target.closest("button,[role=button]"))return;x0=e.clientX;ph.style.animation="none";stage.setPointerCapture(e.pointerId)});
 stage.addEventListener("pointermove",e=>{if(x0!==null)ph.style.transform="rotateY("+((e.clientX-x0)*.9)+"deg) rotateX(4deg)"});
 const end=()=>{if(x0===null)return;x0=null;ph.style.animation="";ph.style.transform=""};stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end)}}
 // swipe (or arrow keys) between the five tabs; tapping still works
@@ -698,18 +706,16 @@ $("stmtFile").onchange=async()=>{const f=$("stmtFile").files[0];$("stmtFile").va
 try{const pdf=/\.pdf$/i.test(f.name)||f.type==="application/pdf";const all=readStatement(pdf?await pdfRows(f):await f.text())||[];const s=settle(all);tx=s.tx;bounced=s.bounced}catch(e){tx=[]}if(!tx.length){msg.textContent="I couldn't read this layout. Nothing was saved. Tell me the column names in the first row.";return}msg.textContent="Read "+tx.length+" lines on this phone.";report()};
 $("stmtFlip").onclick=()=>{tx=tx.map(x=>({...x,v:-x.v}));report()};
 $("stmtAdd").onclick=()=>{const add=toAdd();for(const x of add)d.spends.push({name:x.name,amt:Math.round(-x.v*100)/100,cat:catFor(x.name),date:x.date});store();render();report();$("stmtMsg").textContent="Added "+add.length+". Bills, debts and transfers I recognised were left out, so they aren't counted twice."}}
-// the welcome phone talks back: a short, playful chat with tap replies (written in advance, nothing is sent)
-function welcomeChat(){const box=$("bchat"),chips=$("bchips");if(!box)return;const quick=matchMedia("(prefers-reduced-motion: reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,quick?0:ms));
-const add=(cls,text)=>{const p=document.createElement("p");p.className=cls;p.textContent=text;box.append(p);box.scrollTop=box.scrollHeight;return p};
-const dawn=async(...lines)=>{for(const l of lines){const t=add("typing","");t.innerHTML="<i></i><i></i><i></i>";await wait(750);t.remove();add("hbot2",l);await wait(280)}};
-const offer=list=>{chips.textContent="";for(const [label,fn] of list)chips.append(btn(label,async()=>{chips.textContent="";add("hme",label);await wait(300);fn()}))};
-const go=["Sort me out",()=>$("bootGo").click()];
-const answers={"Takeaways":["Ah, the “just this once” meal. Third one this week? 🍔","We don't ban it. We give it a budget, so you enjoy it without the guilt."],
-"Debit orders":["The ones that land before you've even said hello to your salary. 🙃","Let's line them up with payday, and I can help you ask for a better deal."],
-"Family":["Black tax is love, and it's also a bill. 🫶🏾","Let's give it a number you can live with, and protect your own money too."],
-"Everything":["Okay, deep breath. You're not the only one, and you're not stuck.","One thing at a time. We start with what you have today."]};
-const ask=()=>offer(Object.keys(answers).map(k=>[k,async()=>{await dawn(...answers[k]);offer([go,["What else?",async()=>{await dawn("Pick your next troublemaker.");ask()}]])}]));
-(async()=>{while($("boot").hidden)await wait(400);await wait(1100);add("hme","My money is looking rough today 😩");await wait(500);await dawn("Again? You said this last month end. 👀","No reruns this time. What's eating your money?");ask()})()}
+// the welcome phone: one message, one short answer, then the next (written in advance, nothing is sent)
+function welcomeChat(){const box=$("bchat");if(!box)return;const quick=matchMedia("(prefers-reduced-motion: reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const talks=[["My money is looking rough 😩","Again? You said this last month end. 🙂","Let's stop the rerun."],["Payday was Friday. It's gone.","Gone, or gone somewhere?","Let's find it."],["The family needs something again 🫶🏾","Love them. Budget for it.","Your money counts too."]];
+let n=0,skip=null;const pause=ms=>new Promise(r=>{const t=setTimeout(r,ms);skip=()=>{clearTimeout(t);r()}});
+const add=(cls,text)=>{const p=document.createElement("p");p.className=cls;p.textContent=text;box.append(p);return p};
+const go=()=>$("bootGo").click(),ib=document.querySelector(".bphone .hinput");ib.setAttribute("role","button");ib.tabIndex=0;ib.style.cursor="pointer";ib.onclick=go;
+box.onclick=()=>skip&&skip();
+(async()=>{while($("boot").hidden)await wait(400);await wait(900);
+for(;;){const [me,a1,a2]=talks[n++%talks.length];box.textContent="";box.classList.remove("gone");add("hme",me);if(!quick){await wait(700);const t=add("typing","");t.innerHTML="<i></i><i></i><i></i>";await wait(900);t.remove()}add("hbot2",a1);if(!quick)await wait(900);add("hbot2",a2);
+await pause(4200);if(quick)return;box.classList.add("gone");await wait(400);while($("boot").hidden)await wait(1000)}})()}
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
