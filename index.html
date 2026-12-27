@@ -385,7 +385,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
 <div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><canvas id="warp" aria-hidden="true"></canvas>
 <div class="bt"><p class="w1">Money Sorted</p><p class="w2">Welcome to your <em>financial freedom.</em></p><p class="w3">Your AI money assistant · Made in South Africa</p><button type="button" id="bootGo"><span>Let's get started</span></button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
-<button type="button" id="bootSkip">Skip</button></div>
+<button type="button" id="bootSkip">See the front page</button></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
 <header class="space"><canvas id="orb" aria-hidden="true"></canvas>
@@ -534,11 +534,11 @@ const ring=$("ring"),T=72,on=+ring.dataset.on;let ticks="";for(let i=0;i<T;i++){
 const show=el=>{el.classList.add("in");for(const n of el.querySelectorAll(".count")){const to=+n.dataset.to,pre=n.dataset.pre||"";if(still)continue;let st;const step=ms=>{st=st||ms;const q=Math.min(1,(ms-st)/1300);n.textContent=pre+Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 if(still||!("IntersectionObserver" in window))document.querySelectorAll("#intro .rv").forEach(show);else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll("#intro .rv").forEach(x=>io.observe(x))}}
 // opening sequence: warp of dots, the welcome, then the button arrives at speed
-function boot(){const q=new URLSearchParams(location.search),el=$("boot");let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
+function boot(){const q=new URLSearchParams(location.search),el=$("boot");if(q.has("front")){setTimeout(()=>{hello();scrollTo(0,0)},0);return}let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
 if(!q.has("intro")&&(seen||DEMO))return;$("bootApp").hidden=!d.onb;$("bootApp").onclick=()=>{done();if(!$("intro").hidden)$("go").click()};
 el.hidden=false;document.body.classList.add("booting");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;if(still)el.classList.add("done");
 const done=()=>{el.classList.add("out");document.body.classList.remove("booting");setTimeout(()=>{el.hidden=true},450)};
-$("bootSkip").onclick=done;$("bootGo").onclick=()=>{done();if(DEMO||($("lock")&&!$("lock").hidden))return;document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;scrollTo(0,0);startSetup()};
+$("bootSkip").onclick=()=>{done();if(!DEMO){hello();scrollTo(0,0)}};$("bootGo").onclick=()=>{done();if(DEMO||($("lock")&&!$("lock").hidden))return;document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;scrollTo(0,0);startSetup()};
 el.onclick=e=>{if(e.target===el||e.target.id==="warp")el.classList.add("done")};
 if(still)return;const cv=$("warp"),c=cv.getContext("2d");let t0;
 const step=ms=>{if(el.hidden)return;t0=t0||ms;const t=(ms-t0)/1000,w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);
