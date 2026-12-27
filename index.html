@@ -302,6 +302,10 @@ body.landing main{max-width:none!important;padding:0!important}
 .p-home #welcome{font-family:Editorial,"Bodoni 72",Didot,serif!important;font-style:italic;font-weight:400!important}
 .pic{background-origin:border-box!important;background-repeat:no-repeat!important}
 .pic.p-home{min-height:240px;background:radial-gradient(120% 90% at 78% 108%,#ffd796 0,#f29a5e 16%,#a9566a 34%,#3b3f6b 58%,#101a33 100%)!important}
+.shot::after,.pic::after,#intro .hands2::after{opacity:.24}
+.pic.p-spend{aspect-ratio:3/4;width:min(100%,54vh);min-height:0;padding:0;margin:0 auto;background:url(img/joy.jpg) center/cover!important}
+.head-spend .tag{color:#ffd27a;font:400 .75rem MonoLabel,monospace;letter-spacing:.1em;text-transform:uppercase}
+.head-spend h2{font-family:Editorial,"Bodoni 72",Didot,serif!important;font-style:italic;font-weight:400!important;font-size:3.3rem!important;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -341,7 +345,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <button type="button" id="storyBtn">Our story in pictures</button>
 </div>
 <div class="view" id="v-chat" hidden><div class="pic p-chat"><div><span class="tag">Dawn is listening</span><h2>Chat</h2></div></div><button type="button" id="aloud" aria-pressed="false" hidden>Read replies aloud: off</button><p class="m" id="step"></p><div id="chat" aria-live="polite"></div></div>
-<div class="view" id="v-spend" hidden><div class="pic p-spend"><div><span class="tag">Small joys count</span><h2>Spending</h2></div></div><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
+<div class="view" id="v-spend" hidden><div class="head-spend"><span class="tag">Small joys count</span><h2>Spending</h2></div><div class="pic p-spend" role="img" aria-label="A hand holding a slice of watermelon"></div><p class="m" id="noSpend">Nothing logged since payday. On Home, say "spent 45 on a taxi".</p><section class="card" id="whereBox"><div id="where"></div></section></div>
 <div class="view" id="v-debt" hidden><div class="pic p-debt"><div><span class="tag">You're not alone</span><h2>Debts</h2></div></div><p class="m" id="noDebt">No debts added.</p><p id="focus" hidden></p><section class="card" id="debtBox"><div id="debts"></div></section><button type="button" id="addDebt">Add a debt</button>
 <section class="card" id="rights"><h2>Know your rights</h2>
 <details><summary>Got a "Section 129" letter?</summary><p>A lender must send this before taking you to court over a credit agreement. Don't ignore it. You usually have 10 business days to respond, catch up, or take it to a registered debt counsellor.</p></details>
