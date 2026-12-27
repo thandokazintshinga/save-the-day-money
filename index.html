@@ -301,6 +301,7 @@ body.landing main{max-width:none!important;padding:0!important}
 .pic h2{font-size:3.3rem!important}.p-home h2{font-size:4rem!important}.shot h3{font-size:clamp(4.4rem,21vw,9.5rem)!important;line-height:.92!important}
 .p-home #welcome{font-family:Editorial,"Bodoni 72",Didot,serif!important;font-style:italic;font-weight:400!important}
 .pic{background-origin:border-box!important;background-repeat:no-repeat!important}
+.pic.p-home{min-height:240px;background:radial-gradient(120% 90% at 78% 108%,#ffd796 0,#f29a5e 16%,#a9566a 34%,#3b3f6b 58%,#101a33 100%)!important}
 </style>
 </head>
 <body>
@@ -389,7 +390,7 @@ const R=n=>"R"+(Math.round(n*100)/100).toLocaleString("en-ZA");
 const fresh=()=>({income:null,payday:null,bills:[],debts:[],goal:null,events:[],spends:[],asked:{},q:null,chat:[],saved:[],treat:""});
 const tidy=x=>{const o=x&&typeof x==="object"?x:{},s=v=>typeof v==="string",n=v=>typeof v==="number"&&isFinite(v),arr=(a,ok)=>Array.isArray(a)?a.filter(i=>i&&typeof i==="object"&&ok(i)):[];
 return{...fresh(),...o,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
-const AI_URL="https://gzckkgrmfhlxfubthorj.supabase.co/functions/v1/dawn",AI_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Y2trZ3JtZmhseGZ1YnRob3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTM1MzksImV4cCI6MjExMzkyOTUzOX0.AuKxCqaripU0dMwX6hvgX6xlmLkDAzpOelXd3Wk1Sko",aiHead={apikey:AI_KEY,Authorization:"Bearer "+AI_KEY};let aiReady=false;
+const AI_URL="https://gzckkgrmfhlxfubthorj.supabase.co/functions/v1/dawn",AI_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Y2trZ3JtZmhseGZ1YnRob3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTM1MzksImV4cCI6MjExMzkyOTUzOX0.AuKxCqaripU0dMwX6hvgX6xlmLkDAzpOelXd3Wk1Sko",aiHead={apikey:AI_KEY,Authorization:"Bearer "+AI_KEY};let aiReady=!window.claude;
 let d=fresh(),undo=null,sample=null,busy=false;
 try{d=tidy(JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){$("live").textContent="This phone can't save. Your records will be gone if you close the page."}};
