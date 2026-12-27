@@ -459,6 +459,8 @@ body.landing main{max-width:none!important;padding:0!important}
 #stmtFix h3{margin:6px 0 2px;font-size:1.05rem}.fix{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.fix b{font-weight:600;font-size:.95rem}.fix p{margin:0;color:var(--mute);font-size:.9rem}
 .goalBtn,#stmtFix .fix button{background:linear-gradient(180deg,#f3e3bd,#d9bd85)!important;color:#141a2b!important;border:0!important;font-weight:600}.goalBtn{width:100%;margin-top:6px}
 .how{display:flex;flex-direction:column;gap:8px;width:100%}.how label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.4}#stmt .how input{width:20px!important;height:20px;flex:none;accent-color:#d9bd85;margin:0}.how input:checked+span{text-decoration:line-through;opacity:.6}
+.doit{display:flex;flex-direction:column;gap:8px;width:100%;align-items:flex-start}.found{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font-size:.9rem}.found .btn,.found button{flex:none;font-size:.8rem;padding:8px 12px;min-height:36px}
+.lim{display:flex;flex-direction:column;gap:6px;padding:8px 0;font-size:.9rem}.lim progress{width:100%;height:8px;accent-color:#d9bd85}.lim button{align-self:flex-start;font-size:.75rem;padding:5px 10px;min-height:30px}
 </style>
 </head>
 <body>
@@ -501,6 +503,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <details id="calc"><summary>How is this worked out?</summary><div id="math"></div></details></section>
 <section class="card" id="dealCard" hidden><p id="dealText"></p><button type="button" id="dealBtn">Write it for me</button></section>
 <section class="card" id="orderCard" hidden><h2>Your budget</h2><div id="order"></div><p class="m" id="orderNote"></p></section>
+<section class="card" id="limits" hidden><h2>Your limits</h2><div id="limitRows"></div></section>
 <section class="card" id="challenge" hidden><h2>This week</h2><p id="chText"></p><progress id="chBar" max="3" value="0" aria-label="Challenge progress"></progress></section>
 <button type="button" id="talkHome" aria-label="Talk to Dawn"><span>Ask Dawn anything…</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
 <button type="button" id="budgetBtn">Your budget</button>
@@ -567,9 +570,9 @@ body.landing main{max-width:none!important;padding:0!important}
 (()=>{
 const $=i=>document.getElementById(i), KEY="hero-v2";
 const R=n=>"R"+(Math.round(n*100)/100).toLocaleString("en-ZA");
-const fresh=()=>({income:null,payday:null,bills:[],debts:[],goal:null,events:[],spends:[],asked:{},q:null,chat:[],saved:[],treat:"",done:{},stmt:null,vibe:"gentle",greeted:false,shareStmt:false});
+const fresh=()=>({income:null,payday:null,bills:[],debts:[],goal:null,events:[],spends:[],asked:{},q:null,chat:[],saved:[],treat:"",done:{},limits:{},stmt:null,vibe:"gentle",greeted:false,shareStmt:false});
 const tidy=x=>{const o=x&&typeof x==="object"?x:{},s=v=>typeof v==="string",n=v=>typeof v==="number"&&isFinite(v),arr=(a,ok)=>Array.isArray(a)?a.filter(i=>i&&typeof i==="object"&&ok(i)):[];
-return{...fresh(),...o,done:o.done&&typeof o.done==="object"?o.done:{},stmt:o.stmt&&s(o.stmt.to)&&n(o.stmt.outM)&&o.stmt.cats&&typeof o.stmt.cats==="object"?o.stmt:null,vibe:["gentle","bestie","straight"].includes(o.vibe)?o.vibe:"gentle",shareStmt:o.shareStmt===true,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
+return{...fresh(),...o,done:o.done&&typeof o.done==="object"?o.done:{},limits:o.limits&&typeof o.limits==="object"?o.limits:{},stmt:o.stmt&&s(o.stmt.to)&&n(o.stmt.outM)&&o.stmt.cats&&typeof o.stmt.cats==="object"?o.stmt:null,vibe:["gentle","bestie","straight"].includes(o.vibe)?o.vibe:"gentle",shareStmt:o.shareStmt===true,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
 const AI_URL="https://gzckkgrmfhlxfubthorj.supabase.co/functions/v1/dawn",AI_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Y2trZ3JtZmhseGZ1YnRob3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTM1MzksImV4cCI6MjExMzkyOTUzOX0.AuKxCqaripU0dMwX6hvgX6xlmLkDAzpOelXd3Wk1Sko",aiHead={apikey:AI_KEY,Authorization:"Bearer "+AI_KEY};let aiReady=!window.claude;
 let d=fresh(),undo=null,sample=null,busy=false;
 const DEMO=new URLSearchParams(location.search).has("demo");
@@ -600,7 +603,7 @@ const steps=[["Home and monthly bills",bills],["Debt payments",debts],[d.goal?.s
 steps.filter((x,i)=>x[1]>0||i===2||i===4).forEach((x,i)=>row(o,(i+1)+". "+x[0]+(x[1]>0?": "+R(x[1]):"")));
 if(m.spent>0){row(o,"Already spent since payday: "+R(m.spent));row(o,"Still there until payday: "+R(Math.max(0,Math.round(m.left))))}$("orderNote").textContent=m.left<0&&free>=0?"You're "+R(Math.ceil(-m.left))+" over before payday. Keep food, home and transport first.":free<0?"You're "+R(Math.ceil(-free))+" short for this month. Keep home, food and transport safe first. Then ask lenders for a plan before the due date.":"Move these on payday, before you spend. Food and transport must always be covered. This is a guide, not advice."}
 function extras(){const week=new Date(today());week.setDate(week.getDate()-6);const days=new Set(d.spends.filter(x=>x.date>=iso(week)).map(x=>x.date)).size;
-$("challenge").hidden=!d.onb;$("chBar").value=Math.min(3,days);$("chText").textContent=days>=3?"You looked at your money on 3 days this week. That's how habits start.":"Note what you spend on 3 different days. "+days+" of 3 done.";
+$("challenge").hidden=!d.onb;$("chBar").value=Math.min(3,days);$("chText").textContent=days>=3?"You looked at your money on 3 days this week. That's how habits start.":"Tell Dawn or upload what you spend on 3 different days. "+days+" of 3 done.";
 const owed=d.debts.filter(x=>x.balance>0).sort((a,b)=>a.balance-b.balance)[0];$("focus").hidden=!owed;if(owed)$("focus").textContent="Pay every minimum first. Any extra can go to "+owed.name+", your smallest ("+R(owed.balance)+" to go). Paying the highest interest first may cost less."}
 function jarDue(){const t=(d.treat||"").trim().toLowerCase();let due=0;for(const x of recent()){due+=Math.ceil(x.amt/10)*10-x.amt;if(t&&String(x.name).toLowerCase().includes(t))due+=x.amt*.1}
 return Math.max(0,Math.round(due-sum((d.saved||[]).filter(x=>x.jar&&x.date>=iso(cycle().last)),x=>x.amt)))}
@@ -695,9 +698,9 @@ for(const w of words.slice(1)){if(/^-?R?\s?-?[\d ,]+[.,]\d\d\s?(-|cr|dr)?$/i.tes
 rows.push([date,desc.join(" "),row.out||(row.amt&&/-|dr/i.test(row.amt)?row.amt:""),row.in||(row.amt&&!/-|dr/i.test(row.amt)?row.amt:"")])}}
 return rows}
 // bounced debit orders and refunds cancel the payment they reverse; moves between your own accounts aren't spending
-function settle(list){const gone=new Set();let bounced=0;list.forEach((x,i)=>{if(x.v<0||!/insufficient funds|^refund|reversal|returned/i.test(x.name))return;for(let j=i-1;j>=0;j--){if(!gone.has(j)&&list[j].v<0&&Math.abs(list[j].v+x.v)<.01){gone.add(j);gone.add(i);if(/insufficient/i.test(x.name))bounced++;break}}});
-return{tx:list.filter((x,i)=>!gone.has(i)&&!/inter.?account|own account/i.test(x.name)),bounced}}
-function statement(){let tx=[],bounced=0,months=1;const catFor=n=>(CATS.find(([,re])=>re.test(n.toLowerCase()))||["Other"])[0];
+function settle(list){const gone=new Set(),names=[];let bounced=0;list.forEach((x,i)=>{if(x.v<0||!/insufficient funds|^refund|reversal|returned/i.test(x.name))return;for(let j=i-1;j>=0;j--){if(!gone.has(j)&&list[j].v<0&&Math.abs(list[j].v+x.v)<.01){gone.add(j);gone.add(i);if(/insufficient/i.test(x.name)){bounced++;names.push({name:list[j].name,amt:-list[j].v})}break}}});
+return{tx:list.filter((x,i)=>!gone.has(i)&&!/inter.?account|own account/i.test(x.name)),bounced,names}}
+function statement(){let tx=[],bounced=0,months=1,bnames=[];const catFor=n=>(CATS.find(([,re])=>re.test(n.toLowerCase()))||["Other"])[0];
 const toAdd=()=>{const from=iso(cycle().last),known=[...d.bills,...d.debts].map(x=>x.name.toLowerCase());return tx.filter(x=>x.v<0&&x.date>=from&&x.date<=iso(today())&&!/transfer|savings/i.test(x.name)&&!known.some(k=>x.name.toLowerCase().includes(k))&&!d.spends.some(y=>y.date===x.date&&Math.abs(y.amt+x.v)<.01))};
 const report=()=>{const box=$("stmtSum");box.textContent="";const outs=tx.filter(x=>x.v<0),ins=tx.filter(x=>x.v>0),dates=tx.map(x=>x.date).sort(),by={},who={};for(const x of outs){const k=catFor(x.name);by[k]=(by[k]||0)-x.v;who[x.name]=(who[x.name]||0)-x.v}
 months=new Set(dates.map(x=>x.slice(0,7))).size;row(box,"Period: "+dates[0]+" to "+dates[dates.length-1]);row(box,"Money in: "+R(Math.round(sum(ins,x=>x.v))));row(box,"Money out: "+R(Math.round(sum(outs,x=>-x.v))));
@@ -708,8 +711,13 @@ const h=document.createElement("p");h.className="m";h.textContent="Where most of
 const n=toAdd().length;$("stmtAdd").hidden=!n||d.income==null;$("stmtAdd").textContent="Add "+n+" since payday to my spending";$("stmtOut").hidden=false};
 $("stmtBtn").onclick=()=>$("stmtFile").click();
 $("stmtFile").onchange=async()=>{const f=$("stmtFile").files[0];$("stmtFile").value="";if(!f)return;$("stmtOut").hidden=true;const msg=$("stmtMsg");if(/\.xlsx?$/i.test(f.name)){msg.textContent="That's an Excel file. Choose the PDF or CSV instead.";return}if(f.size>8e6){msg.textContent="That file is too big. Try fewer months.";return}msg.textContent="Reading on this phone…";
-try{const pdf=/\.pdf$/i.test(f.name)||f.type==="application/pdf";const all=readStatement(pdf?await pdfRows(f):await f.text())||[];const s=settle(all);tx=s.tx;bounced=s.bounced}catch(e){tx=[]}if(!tx.length){msg.textContent="I couldn't read this layout. Nothing was saved. Tell me the column names in the first row.";guide.failed();return}msg.textContent="Thank you for uploading your document. Based on it, this is what I've found ("+tx.length+" lines, read on this phone).";report();d.stmt=totals();store();showFixes($("stmtFix"),d.stmt);guide.done()};
-const totals=()=>{const dates=tx.map(x=>x.date).sort(),from=dates[0],to=dates[dates.length-1],months=Math.max(1,((new Date(to)-new Date(from))/864e5+1)/30.4),m=v=>Math.round(v/months),cats={};for(const x of tx)if(x.v<0){const k=catFor(x.name);cats[k]=(cats[k]||0)-x.v}for(const k in cats)cats[k]=m(cats[k]);return{from,to,inM:m(sum(tx.filter(x=>x.v>0),x=>x.v)),outM:m(sum(tx.filter(x=>x.v<0),x=>-x.v)),bounced,cats}};
+try{const pdf=/\.pdf$/i.test(f.name)||f.type==="application/pdf";const all=readStatement(pdf?await pdfRows(f):await f.text())||[];const s=settle(all);tx=s.tx;bounced=s.bounced;bnames=s.names}catch(e){tx=[]}if(!tx.length){msg.textContent="I couldn't read this layout. Nothing was saved. Tell me the column names in the first row.";guide.failed();return}msg.textContent="Thank you for uploading your document. Based on it, this is what I've found ("+tx.length+" lines, read on this phone).";report();d.stmt=totals();store();showFixes($("stmtFix"),d.stmt);guide.done()};
+const totals=()=>{const dates=tx.map(x=>x.date).sort(),from=dates[0],to=dates[dates.length-1],months=Math.max(1,((new Date(to)-new Date(from))/864e5+1)/30.4),m=v=>Math.round(v/months),cats={};for(const x of tx)if(x.v<0){const k=catFor(x.name);cats[k]=(cats[k]||0)-x.v}for(const k in cats)cats[k]=m(cats[k]);
+const tidyName=n=>n.replace(/\b[A-Z]{0,3}\d[\w-]*/gi,"").replace(/^payshap\s+/i,"").replace(/[\s-]+$/,"").replace(/\s+/g," ").trim()||n;
+const group=(cat,div)=>{const by={};for(const x of tx)if(x.v<0&&catFor(x.name)===cat){const k=tidyName(x.name);by[k]=(by[k]||0)-x.v}return Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([name,v])=>({name,amt:Math.round(v/div)}))};
+const hit={};for(const x of bnames){const k=tidyName(x.name);hit[k]=hit[k]||{name:k,amt:Math.round(x.amt),times:0};hit[k].times++}
+const items={bounced:Object.values(hit).slice(0,5),people:group("Sent to people",months),subs:group("Subscriptions",months),debt:group("Debt repayments",months)};
+return{items,from,to,inM:m(sum(tx.filter(x=>x.v>0),x=>x.v)),outM:m(sum(tx.filter(x=>x.v<0),x=>-x.v)),bounced,cats}};
 $("stmtFlip").onclick=()=>{tx=tx.map(x=>({...x,v:-x.v}));report()};
 $("stmtAdd").onclick=()=>{const add=toAdd();for(const x of add)d.spends.push({name:x.name,amt:Math.round(-x.v*100)/100,cat:catFor(x.name),date:x.date});store();render();report();$("stmtMsg").textContent="Added "+add.length+". Bills, debts and transfers I recognised were left out, so they aren't counted twice."}}
 // the welcome phone: one message, one short answer, then the next (written in advance, nothing is sent)
@@ -726,52 +734,62 @@ await pause(4200);if(quick)return;box.classList.add("gone");await wait(400);whil
 // a check-up from the statement totals: the problem, the fix, and a button that does it
 function diagnose(t){const c=t.cats,out=[],r10=v=>Math.round(v/10)*10,add=(rank,problem,fix,save,act)=>out.push({rank,problem,fix,save:r10(save||0),act});
 const letter=(label,kind)=>[label,()=>{openDeal({name:"Accounts"});$("dealAsk").value=kind;$("dealAsk").onchange()}];
-if(t.bounced)add(100,"Debit orders bounced "+t.bounced+(t.bounced===1?" time":" times")+". That costs fees and can hurt your credit record.","Move each collection date to payday.",0,letter("Write the letter","date"));
-if(t.outM>t.inM*.95)add(90,t.outM>t.inM?"You spend about "+R(t.outM-t.inM)+" more than comes in each month.":"Almost everything that comes in goes out again.","On payday, pay home, food, transport and debts first. Then live on what's left.",0,["Open my budget",()=>{show("plan");scrollTo(0,0)}]);
-if(c["Sent to people"]>t.outM*.2)add(80,R(c["Sent to people"])+" a month leaves as payments to people.","If it isn't going to your own savings, set one amount for people and send it once, on payday.",0);
+if(t.bounced)add(100,"Debit orders bounced "+t.bounced+(t.bounced===1?" time":" times")+". That costs fees and can hurt your credit record.","I can write the email to each company for you.",0,letter("Write the letter","date"));
+if(t.outM>t.inM*.95)add(90,t.outM>t.inM?"You spend about "+R(t.outM-t.inM)+" more than comes in each month.":"Almost everything that comes in goes out again.","Let me fill your budget from your statement.",0,["Open my budget",()=>{show("plan");scrollTo(0,0)}]);
+if(c["Sent to people"]>t.outM*.2)add(80,R(c["Sent to people"])+" a month leaves as payments to people.","If it isn't going to your own savings, let me set a limit and track it.",0);
 if(c["Debt repayments"]>t.inM*.2)add(70,"Debt takes "+R(c["Debt repayments"])+" a month.","Ask for a smaller instalment you can keep up with.",0,letter("Ask for a better deal","lower"));
 if(c["Bank fees"]>150)add(60,"Bank fees are about "+R(c["Bank fees"])+" a month.","Send fewer payments and keep enough for debit orders, so there are no penalty fees.",c["Bank fees"]*.5);
-if(c["Eating out"]>400)add(50,"Eating out and takeaways are about "+R(c["Eating out"])+" a month.","Set a weekly limit of "+R(r10(c["Eating out"]*2/3/4.3))+" and stop when it's used.",c["Eating out"]/3);
-if(c["Subscriptions"]>200)add(40,"Subscriptions are about "+R(c["Subscriptions"])+" a month.","Cancel the ones you didn't use this month.",c["Subscriptions"]/2);
+if(c["Eating out"]>400)add(50,"Eating out and takeaways are about "+R(c["Eating out"])+" a month.","Let me set a weekly limit and track it for you.",c["Eating out"]/3);
+if(c["Subscriptions"]>200)add(40,"Subscriptions are about "+R(c["Subscriptions"])+" a month.","Pick the ones to cancel. I'll open the page or write the email.",c["Subscriptions"]/2);
 if(c["Clothes and shopping"]>400)add(30,"Shopping is about "+R(c["Clothes and shopping"])+" a month.","Wait 48 hours before you buy.",c["Clothes and shopping"]/4);
 if(c["Cash withdrawn"]>500)add(20,R(c["Cash withdrawn"])+" a month comes out as cash, so it's hard to track.","Draw one set amount a week and note what it's for.",0);
 if(!out.length)add(1,"No big leak stands out.","Move a set amount to savings on payday, before you spend.",t.inM*.05);
 return out.sort((a,b)=>b.rank-a.rank)}
-// how to do each fix: three steps, keyed by the kind of problem
-const HOW={100:["Find each bounced debit order on your statement.","Email or call each company today and ask to collect on payday.","Get the new date in writing, and check it after payday."],
-90:["On payday, pay home, food and transport first.","Pay your debt instalments next.","Divide what's left by four. That's your weekly amount."],
-80:["Write down who you sent money to last month.","Decide one total you can afford.","Tell them early, then send it once, on payday."],
-70:["List each debt: what you owe, the instalment and the due date.","Ask your biggest lender for a smaller instalment before it's due.","Still stuck? See a registered debt counsellor, and ask about fees first."],
-60:["Look for the fee lines in your banking app.","Send one payment instead of several small ones.","Keep the debit order money in the account on collection day."],
-50:["Remove your saved card from delivery apps.","Write your weekly limit in a note on your phone.","Pack or cook food on your two busiest days."],
-40:["Open your phone's subscriptions list.","Cancel what you didn't use this month.","Check next month that it stopped."],
-30:["Remove saved cards from shopping apps.","Put it in the cart, then wait 48 hours.","Buy from a list."],
-20:["Pick one cash amount for the week.","Draw it once.","Note what it went on."],
-1:["Choose an amount you won't miss.","Move it to a separate account on payday.","Leave it there until your goal date."]};
-function steps(key){const ol=document.createElement("div");ol.className="how";HOW[key].forEach((t,i)=>{const l=document.createElement("label"),c=document.createElement("input"),sp=document.createElement("span"),id=key+"-"+i;c.type="checkbox";c.checked=!!d.done[id];c.onchange=()=>{d.done[id]=c.checked;store()};sp.textContent=(i+1)+". "+t;l.append(c,sp);ol.append(l)});return ol}
+// the app does the work: what it found on the statement, and one button to deal with it
+const CANCEL=[[/apple|itunes/i,"https://apps.apple.com/account/subscriptions"],[/netflix/i,"https://www.netflix.com/cancelplan"],[/spotify/i,"https://www.spotify.com/account/"]];
+function setLimit(k,v){d.limits[k]=v;store();render()}
+function doIt(key,t){const box=document.createElement("div");box.className="doit";const it=t.items||{},c=t.cats,r10=v=>Math.round(v/10)*10;
+const line=(text,...b)=>{const l=document.createElement("div");l.className="found";const sp=document.createElement("span");sp.textContent=text;l.append(sp,...b);box.append(l)};
+const note=text=>{const n=document.createElement("p");n.className="m";n.textContent=text;box.append(n)};
+const one=(label,fn,doneText)=>{if(d.done[key]){note("✓ "+d.done[key]);return}box.append(btn(label,()=>{fn();d.done[key]=doneText;store();render();showFixes($("stmtFix"),d.stmt)}))};
+const letter=(name,kind,label)=>btn(label,()=>{openDeal({name});$("dealAsk").value=kind;$("dealAsk").onchange()});
+if(key===100){for(const x of it.bounced||[])line(x.name+" · "+R(x.amt)+(x.times>1?" · bounced "+x.times+" times":""),letter(x.name,"date","Write it for me"))}
+else if(key===90)one("Fill my budget from my statement",()=>{if(d.income==null){d.income=t.inM;d.asked.income=1}for(const k of ["Debt repayments","Insurance","Electricity and water"])if(c[k]&&!d.bills.some(b=>b.name===k))d.bills.push({name:k,amt:c[k]});d.asked.bills=1},"Your budget is filled in under Plan.");
+else if(key===80){for(const x of it.people||[])line(x.name+" · about "+R(x.amt)+" a month");const v=r10((c["Sent to people"]||0)*.75);one("Set my sending limit at "+R(v),()=>setLimit("people",v),"Limit set. I'll track it on Home.")}
+else if(key===70){for(const x of it.debt||[])line(x.name+" · about "+R(x.amt)+" a month",letter(x.name,"lower","Ask for less"));one("Add these to my debts",()=>{for(const x of it.debt||[])if(!d.debts.some(y=>y.name===x.name))d.debts.push({name:x.name,balance:null,pay:x.amt});d.asked.debts=1},"Added under Debts.")}
+else if(key===60)note("Fixing bounced debit orders removes the penalty fees. Sending once instead of many times removes the rest.");
+else if(key===50){const v=r10((c["Eating out"]||0)*2/3/4.3);one("Set a "+R(v)+" weekly limit",()=>setLimit("food",v),"Weekly limit set. I'll track it on Home.")}
+else if(key===40){for(const x of it.subs||[]){const u=CANCEL.find(([re])=>re.test(x.name));let b;if(u){b=document.createElement("a");b.className="btn";b.textContent="Open cancel page";b.href=u[1];b.target="_blank";b.rel="noopener"}else b=letter(x.name,"cancel","Write cancel email");line(x.name+" · "+R(x.amt),b)}}
+else if(key===30){const v=r10((c["Clothes and shopping"]||0)*.75);one("Set a "+R(v)+" monthly shopping limit",()=>setLimit("shop",v),"Limit set. I'll track it on Home.")}
+else if(key===20){const v=r10((c["Cash withdrawn"]||0)/4.3*.75);one("Set a "+R(v)+" weekly cash limit",()=>setLimit("cash",v),"Limit set. I'll track it on Home.")}
+else one("Save "+R(r10(t.inM*.05))+" each payday",()=>setGoal(r10(t.inM*.05)),"Added to your budget.");
+return box}
+function limitsCard(){const card=$("limits"),box=$("limitRows");box.textContent="";const L=d.limits||{},wk=new Date(today());wk.setDate(wk.getDate()-6);
+const used=(from,test)=>Math.round(sum(d.spends.filter(x=>x.date>=from&&test(x)),x=>x.amt));
+const defs=[["food","Takeaways this week",iso(wk),x=>x.cat==="Eating out"||/kfc|mcd|nando|takeaway|mr ?d\b|uber ?eats|pizza|burger/i.test(x.name)],["people","Sent to people since payday",iso(cycle().last),x=>x.cat==="Sent to people"||x.cat==="Family"],["shop","Shopping since payday",iso(cycle().last),x=>x.cat==="Clothes and shopping"],["cash","Cash this week",iso(wk),x=>x.cat==="Cash withdrawn"]];
+for(const [k,label,from,test] of defs){if(!(L[k]>0))continue;const u=used(from,test),r=document.createElement("div");r.className="lim";const sp=document.createElement("span"),pr=document.createElement("progress");sp.textContent=label+": "+R(u)+" of "+R(L[k])+(u>L[k]?" · over":"");pr.max=L[k];pr.value=Math.min(u,L[k]);r.append(sp,pr,btn("Remove",()=>{delete d.limits[k];for(const id in d.done)if(/^(80|50|30|20)$/.test(id))delete d.done[id];store();render();if(d.stmt)showFixes($("stmtFix"),d.stmt)}));box.append(r)}
+card.hidden=!box.children.length}
 function freed(list){return list.reduce((a,x)=>a+x.save,0)}
 function setGoal(v){d.goal={name:d.goal?.name||"Breathing room",save:v};d.asked.goal=1;store();render()}
 function showFixes(box,t){box.textContent="";const list=diagnose(t),h=document.createElement("h3");h.textContent="Your money check-up";box.append(h);
-list.slice(0,4).forEach((x,i)=>{const one=document.createElement("div");one.className="fix";const a=document.createElement("b"),f=document.createElement("p");a.textContent=(i+1)+". "+x.problem;f.textContent="Fix: "+x.fix+(x.save?" Could keep about "+R(x.save)+" a month.":"");one.append(a,f,steps(x.rank));if(x.act)one.append(btn(x.act[0],x.act[1]));box.append(one)});
+list.slice(0,4).forEach((x,i)=>{const one=document.createElement("div");one.className="fix";const a=document.createElement("b"),f=document.createElement("p");a.textContent=(i+1)+". "+x.problem;f.textContent="Fix: "+x.fix+(x.save?" Could keep about "+R(x.save)+" a month.":"");one.append(a,f,doIt(x.rank,t));box.append(one)});
 const v=freed(list);if(v){const g=btn("Make "+R(v)+" my payday saving",()=>{setGoal(v);g.textContent="Saved. It's in your budget."});g.className="goalBtn";box.append(g)}}
 const guide=(()=>{let fromChat=false;
 const VOICES={gentle:["Gentle","I'm with you. One step at a time."],bestie:["Bestie","Okay bestie, let's clock it. 👀"],straight:["Straight talk","Here it is, no sugar."]};
 const tone=()=>VOICES[d.vibe][1],first=()=>d.name?", "+d.name:"";
-const bot=(t,...b)=>{let box=null;if(b.length){box=document.createElement("span");box.className="qa";box.append(...b)}say("bot",t,box)};
-const me=t=>say("me",t),pick=(label,fn)=>btn(label,e=>{const q=$("chat").querySelectorAll(".qa");q.forEach(x=>x.remove());fn()});
+const bot=(t,...b)=>{let box=null;if(b.length){box=document.createElement("span");box.className="qa";box.append(...b)}say("bot",t,box,1)};
+const me=t=>say("me",t,null,1),pick=(label,fn)=>btn(label,e=>{const q=$("chat").querySelectorAll(".qa");q.forEach(x=>x.remove());fn()});
 const tap=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{$("chat").querySelectorAll(".qa").forEach(x=>x.remove());fn()};return b};
 function upload(){fromChat=true;$("stmtFile").click()}
 function failed(){if(!fromChat)return;fromChat=false;$("live").textContent="";bot("I got your file, but I couldn't read it. Try the PDF or CSV from your banking app, or just tell me what you spent.",tap("Try another file",upload))}
 function done(){if(!fromChat){chips();return}fromChat=false;$("live").textContent="";const t=d.stmt,age=Math.round((today()-new Date(t.to+"T00:00"))/864e5);
 setTimeout(()=>{bot("Based on the document you uploaded, this is what I've found.\nPer month, about "+R(t.inM)+" comes in and "+R(t.outM)+" goes out."+(age>35?"\nThis file ends on "+t.to+". A newer one will be more useful.":""));checkup();consent()},900)}
-function checkup(){const all=diagnose(d.stmt),list=all.slice(0,3),v=freed(all),acts=list.filter(x=>x.act).slice(0,2).map(x=>tap(x.act[0],x.act[1]));if(v)acts.push(tap("Save "+R(v)+" each payday",()=>{setGoal(v);bot("Done. "+R(v)+" is now in your budget. Move it on payday, before anything else.")}));acts.unshift(tap("Show me how",()=>howTo(0)));acts.push(tap("See the full check-up",()=>{show("spend");scrollTo(0,0)}));
+function checkup(){const all=diagnose(d.stmt),list=all.slice(0,3),v=freed(all),acts=[];if(v)acts.push(tap("Save "+R(v)+" each payday",()=>{setGoal(v);bot("Done. "+R(v)+" is now in your budget. Move it on payday, before anything else.")}));acts.unshift(tap("Do it for me",()=>{show("spend");setTimeout(()=>$("stmtFix").scrollIntoView({behavior:"smooth"}),60)}));
 bot("Here's what's wrong, and how we fix it:\n\n"+list.map((x,i)=>(i+1)+". "+x.problem+"\n→ "+x.fix).join("\n\n"),...acts)}
 function top(){return Object.entries(d.stmt.cats).sort((a,b)=>b[1]-a[1])}
 function where(){if(!d.stmt){bot("Upload your bank statement and I'll show you. It's read on this phone.",tap("Upload statement",upload));return}
 bot("Most of your money goes here, per month:\n"+top().slice(0,4).map(([k,v],i)=>(i+1)+". "+k+": "+R(v)).join("\n"),tap("Help me keep more",save),tap("See it all",()=>{show("spend");scrollTo(0,0)}));
 consent()}
-function howTo(i){const all=diagnose(d.stmt),x=all[i];if(!x)return;me(i?"Next fix":"Show me how");const more=[];if(x.act)more.push(tap(x.act[0],x.act[1]));if(all[i+1])more.push(tap("Next fix",()=>howTo(i+1)));
-bot("To fix this, do these three things:\n"+HOW[x.rank].map((t,n)=>(n+1)+". "+t).join("\n")+"\n\nStart with step 1 today.",...more)}
 function consent(){if(!d.shareStmt)bot("May I use these totals when we chat? They'd go to the AI. Your file and names stay on this phone.",tap("Yes, use my totals",()=>{d.shareStmt=true;store();bot("Done. Ask me anything about them.")}),tap("No thanks",()=>bot("No problem. They stay here.")))}
 function save(){if(!d.stmt){where();return}const c=d.stmt.cats,tips=[];const cut=(k,f,text)=>{if(c[k]>100)tips.push([c[k]*f,text(R(Math.round(c[k]*f/10)*10),R(c[k]))])};
 if(d.stmt.bounced)tips.push([1e9,"Debit orders bounced "+d.stmt.bounced+(d.stmt.bounced===1?" time.":" times.")+" Ask each company to collect on payday."]);
@@ -794,7 +812,7 @@ box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="tr
 function mySun(m){const box=$("mySun"),ul=$("myLegend");ul.textContent="";if(!d.income){box.textContent="";box.className="";return}
 const vals=[sum(d.bills,b=>b.amt),sum(d.debts,x=>x.pay),Math.round(m.aside+m.save),Math.round(m.spent+(m.jarred||0)),Math.max(0,Math.round(m.left))];sunDial(box,vals,String(m.c.days),m.c.days===1?"day to payday":"days to payday");
 ["Bills","Debts","Put aside","Spent","Left"].forEach((n,i)=>{const li=document.createElement("li"),c=document.createElement("i"),t=document.createElement("span"),v=document.createElement("b");c.style.background=SUN[i];t.textContent=n;v.textContent=i===4&&m.left<0?"over by "+R(Math.ceil(-m.left)):R(vals[i]);li.append(c,t,v);ul.append(li)})}
-function render(){const m=money();mySun(m);extras();jar();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"");$("welcomeSub").textContent="Your money friend is here.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
+function render(){const m=money();limitsCard();mySun(m);extras();jar();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"");$("welcomeSub").textContent="Your money friend is here.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
 if(d.income==null){$("daily").textContent="Let's get started";$("daily").classList.add("wait");$("why").textContent="Answer Dawn below and your number appears."}else{$("daily").classList.remove("wait");$("daily").textContent=R(Math.max(0,Math.floor(m.left/m.c.days)));
 $("why").textContent=m.left<0?"You're "+R(-m.left)+" over before payday. Food, home and safe transport come first.":"A day until payday, "+m.c.next.toLocaleDateString("en-ZA",{day:"numeric",month:"long"})+". Based on what you've told me."}
 $("calc").hidden=d.income==null;const mt=$("math");mt.textContent="";
@@ -823,7 +841,7 @@ const s=e.date.replace(/-/g,""),n=new Date(e.date+"T00:00");n.setDate(n.getDate(
 a.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name)+"&dates="+s+"/"+iso(n).replace(/-/g,"");
 row(dt,e.name+" · "+e.date+" · "+R(e.cost)+" · put away "+R(Math.ceil(perPay(e)))+" each payday",a,btn("Remove",()=>{d.events=d.events.filter(y=>y!==e);store();render()}))}}
 function bubble(who,text,extra){const p=document.createElement("div");p.className="msg "+who;if(who==="me"&&text.length>140){const c=document.createElement("span");c.className="clamp";c.textContent=text;c.title="Tap to see all of it";c.onclick=()=>c.classList.toggle("open");p.append(c)}else p.textContent=text;if(extra)p.append(document.createElement("br"),extra);$("chat").append(p);while($("chat").children.length>40)$("chat").firstChild.remove();requestAnimationFrame(()=>{if(!$("v-chat").hidden)scrollTo(0,document.body.scrollHeight)})}
-function say(who,text,extra){d.chat=[...d.chat,{who,text}].slice(-40);bubble(who,text,extra);store()}
+function say(who,text,extra,priv){d.chat=[...d.chat,priv?{who,text,p:1}:{who,text}].slice(-40);bubble(who,text,extra);store()}
 const Q=[["goal","What are you saving for, and how much each payday?"],["income","How much comes in each month?"],["payday","Which day of the month do you get paid?"],["bills","What do you pay every month? For example: rent 2000, wifi 300. Or say none."],["debts","Any debts? Say the name, what you owe and what you pay a month. Or say none."]];
 function nextQ(){const q=Q.find(([k])=>!d.asked[k]);d.q=q?q[0]:null;store();chips();if(q)say("bot",q[1])}
 function kind(x){const n=x.name.toLowerCase();if(/stud|school|educat|home|bond|house|business/.test(n))return"Can build something. Still worth checking the interest.";if(/card|store|cloth|account|loan|furni|phone|bed|shop/.test(n))return"Likely costly. It adds interest to things that lose value, so check the rate and try not to miss payments.";return"Tell me what it was for and what interest you pay."}
@@ -876,14 +894,14 @@ if((!d.q||/^(i )?(just )?(spent|paid|bought)/.test(l))&&/\b(spent|paid|bought)\b
 const q=d.q;if(q==="debts"&&n.length)return debtsFrom(l);if(!q)return[];if(q==="date"){const x=dateOf(l),v=x&&x.rest.match(/\d+(\.\d+)?/);return v?[{type:"date",name:x.rest.replace(/r?\d+(\.\d+)?|[,.]/g," ").replace(/\s+/g," ").trim(),date:x.date,amount:v[0]}]:[]}if(/^\s*(none|no|not yet|skip|nothing)/.test(l))return[{type:"skip",name:q}];if(!n.length)return[];
 if(q==="income")return[{type:"income",amount:n[0]}];if(q==="payday")return[{type:"payday",day:n[0]}];if(q==="goal")return[{type:"goal",name:l.replace(/r?\d+(\.\d+)?.*$/,"").trim(),amount:n[n.length-1]}];
 return l.split(q==="bills"?/,| and /:/;| and /).map(p=>{const v=p.match(/\d+(\.\d+)?/g);if(!v)return null;const name=p.replace(/r?\d.*$/,"").trim()||"Item";return q==="bills"?{type:"bill",name,amount:v[0]}:{type:"debt",name,balance:v[1]?v[0]:null,pay:v[v.length-1]}}).filter(Boolean)}
-const ASKS=[["lower","A smaller monthly payment"],["settle","Pay it all off for less"],["interest","Less interest or fewer fees"],["date","Move my payment date to payday"]];
+const ASKS=[["lower","A smaller monthly payment"],["settle","Pay it all off for less"],["interest","Less interest or fewer fees"],["date","Move my payment date to payday"],["cancel","Cancel this subscription or debit order"]];
 let dealDebt=null;
 function letter(){const x=dealDebt,k=$("dealAsk").value,amt=num($("dealAmt").value),ref=$("dealRef").value.trim(),day=d.payday?"day "+d.payday+" of the month":"my payday";
-$("dealAmt").hidden=$("dealAmtL").hidden=k==="interest"||k==="date";$("dealAmtL").textContent=k==="settle"?"How much could you pay in one go? (R)":"How much can you really pay a month? (R)";
+$("dealAmt").hidden=$("dealAmtL").hidden=k==="interest"||k==="date"||k==="cancel";$("dealAmtL").textContent=k==="settle"?"How much could you pay in one go? (R)":"How much can you really pay a month? (R)";
 const ask={lower:"I want to keep paying, but I need a payment I can manage. Please consider lowering my monthly instalment"+(amt?" to "+R(amt):"")+".",
 settle:"I would like to settle this account. Please tell me whether you will accept "+(amt?R(amt):"a reduced amount")+" as full and final settlement.",
 interest:"Please tell me what interest and fees I am being charged, and whether you can reduce or waive any of them.",
-date:"Please move my payment date to "+day+", so that the money is there when you collect it."}[k];
+cancel:"Please cancel my subscription and stop any further debits from my account.",date:"Please move my payment date to "+day+", so that the money is there when you collect it."}[k];
 $("dealBody").value="Good day "+x.name+" team,\n\n"+(ref?"Account number: "+ref+"\n\n":"")+ask+"\n\nPlease reply in writing with:\n1. My current balance\n2. What you can offer, and any cost or effect on my credit record\n3. The date it would start\n\nThank you,\n"+(d.name||"");mail()}
 function mail(){$("dealSend").href="mailto:"+encodeURIComponent($("dealTo").value.trim()).replace("%40","@")+"?subject="+encodeURIComponent("Request for a payment arrangement")+"&body="+encodeURIComponent($("dealBody").value.replace(/\n/g,"\r\n"))}
 function openDeal(x){dealDebt=x;const sel=$("dealAsk");sel.textContent="";for(const [v,t] of ASKS)sel.append(new Option(t,v));
@@ -919,7 +937,7 @@ async function handle(text){text=text.trim();if(!text||busy)return;busy=true;$("
 if(d.q&&/^\s*(never ?mind|cancel|stop)\b/i.test(text)){if(Q.some(q=>q[0]===d.q))d.asked[d.q]=1;d.q=null;say("bot","Okay, cancelled.");chips();store();busy=false;$("send").disabled=false;return}
 const before=JSON.stringify(d);let acts,reply="",ask="";
 if(sample){$("live").textContent="Thinking…";try{const r=await within(sample.json(RULES+"\nToday: "+iso(today())+"\nPending question: "+(Q.find(q=>q[0]===d.q)?.[1]||"none")+"\nRecords: "+JSON.stringify({income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events})+"\nRecent chat: "+JSON.stringify(d.chat.slice(-6))+"\nMessage: "+JSON.stringify(text.slice(0,2000))),20000);acts=r.actions;reply=String(r.reply||"").slice(0,300);ask=String(r.ask||"").slice(0,200)}catch(e){}$("live").textContent=""}
-if(!sample&&aiReady){$("live").textContent="Thinking…";try{const res=await within(fetch(AI_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({vibe:d.vibe,text:text.slice(0,6000),today:iso(today()),pending:Q.find(q=>q[0]===d.q)?.[1]||"none",records:{statement:d.shareStmt?d.stmt:undefined,name:d.name,income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events},chat:d.chat.slice(-15,-1).map(c=>({who:c.who,text:c.text.slice(0,800)}))})}),30000);if(res.ok){const r=await res.json();acts=Array.isArray(r.actions)?r.actions:[];reply=String(r.reply||"").slice(0,600);ask=String(r.ask||"").slice(0,200)}}catch(e){}$("live").textContent=""}
+if(!sample&&aiReady){$("live").textContent="Thinking…";try{const res=await within(fetch(AI_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({vibe:d.vibe,text:text.slice(0,6000),today:iso(today()),pending:Q.find(q=>q[0]===d.q)?.[1]||"none",records:{statement:d.shareStmt&&d.stmt?{...d.stmt,items:undefined}:undefined,name:d.name,income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events},chat:d.chat.filter(c=>d.shareStmt||!c.p).slice(-15,-1).map(c=>({who:c.who,text:c.text.slice(0,800)}))})}),30000);if(res.ok){const r=await res.json();acts=Array.isArray(r.actions)?r.actions:[];reply=String(r.reply||"").slice(0,600);ask=String(r.ask||"").slice(0,200)}}catch(e){}$("live").textContent=""}
 if(!acts)acts=simple(text);
 const had=d.income!=null,was=had?perDay():0;const done=apply(acts);if(had&&done.length){const e=effect(was);if(e)done.push(e)}if(done.length||reply){const changed=(acts||[]).some(a=>a.type!=="show"&&a.type!=="skip");let u=null;
 if(changed&&done.length){undo=before;$("chat").querySelectorAll(".undo").forEach(b=>b.remove());u=btn("Undo",()=>{if(!undo)return;d=JSON.parse(undo);undo=null;store();$("chat").textContent="";d.chat.forEach(c=>bubble(c.who,c.text));say("bot","Undone.");render()})}
