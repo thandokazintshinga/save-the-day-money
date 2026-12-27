@@ -331,6 +331,9 @@ body.landing main{max-width:none!important;padding:0!important}
 #bootApp{pointer-events:auto;display:block;margin:22px auto 0;background:none;border:0;color:#c5cbdb;font-weight:400;text-decoration:underline}#bootApp[hidden]{display:none}
 .help a{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.help a b{font:300 1.6rem var(--disp);color:#ffd27a;font-variant-numeric:tabular-nums}.help a span{font-size:.82rem;color:var(--mute)}
 .pic.p-spend{background:linear-gradient(0deg,rgba(3,8,18,.82),rgba(3,8,18,0) 45%),url(img/spend-art.jpg) center/cover!important}
+#app{touch-action:pan-y}
+@media (prefers-reduced-motion:no-preference){.view.from-right{animation:fromR .28s ease-out}.view.from-left{animation:fromL .28s ease-out}}
+@keyframes fromR{from{opacity:.2;transform:translateX(46px)}}@keyframes fromL{from{opacity:.2;transform:translateX(-46px)}}
 </style>
 </head>
 <body>
@@ -499,6 +502,13 @@ function waves(c,w,h,t,base,dir,alpha){const R=20,C=34,P=[];for(let r=0;r<R;r++)
 c.lineWidth=1;const line=(pts,f)=>{c.strokeStyle="hsla("+(20+f*28)+",92%,66%,"+(alpha*(.1+f*.55))+")";c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
 P.forEach((row,r)=>line(row,r/(R-1)));for(let i=0;i<=C;i+=1)line(P.map(row=>row[i]),.35);
 for(let r=0;r<R;r+=2)for(let i=0;i<=C;i+=2){const p=P[r][i];c.fillStyle="rgba(255,226,170,"+(alpha*(.25+r/R*.7))+")";c.fillRect(p[0]-1.2,p[1]-1.2,2.4,2.4)}}
+// swipe (or arrow keys) between the five tabs; tapping still works
+function swipe(){const order=["home","chat","spend","debt","plan"];let x0=null,y0=0,t0=0;
+const busyNow=()=>!$("intro").hidden||!$("wiz").hidden||$("dock").hidden||["boot","deal","lock","listen"].some(i=>$(i)&&!$(i).hidden);
+const move=step=>{if(busyNow())return;const now=order.findIndex(v=>!$("v-"+v).hidden),next=now+step;if(now<0||next<0||next>=order.length)return;const v=order[next];show(v);if(v!=="chat")scrollTo(0,0);const el=$("v-"+v);el.classList.remove("from-left","from-right");void el.offsetWidth;el.classList.add(step>0?"from-right":"from-left")};
+document.addEventListener("touchstart",e=>{x0=null;if(e.touches.length!==1||e.target.closest("input,textarea,select,#chips"))return;const t=e.touches[0];if(t.clientX<20||t.clientX>innerWidth-20)return;x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+document.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<800)move(dx<0?1:-1)},{passive:true});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)})}
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
@@ -756,7 +766,7 @@ if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can'
 const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
 if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures and recent chat are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
 space();if(DEMO){$("demoBar").hidden=false;for(const id of ["redo","save1","load1","wipe","lockOn","logout","lockMsg","demoBtn"])if($(id))$(id).style.display="none";document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;$("wiz").hidden=true;show("home")}
-boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};render();voice();talker();
+boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};swipe();render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
