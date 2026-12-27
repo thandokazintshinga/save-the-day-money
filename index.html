@@ -454,6 +454,8 @@ body.landing main{max-width:none!important;padding:0!important}
 .bphone{--h:min(580px,calc(100vh - 225px))!important}@supports (height:100svh){.bphone{--h:min(580px,calc(100svh - 225px))!important}}
 .bline{margin:4px 0 16px}.bphone{--h:min(580px,calc(100vh - 245px))!important}@supports (height:100svh){.bphone{--h:min(580px,calc(100svh - 245px))!important}}
 #boot .bt .bline{margin:2px 0 18px}
+#composer #chips{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding:2px 0 6px}#chips::-webkit-scrollbar{display:none}#chips button{flex:none;font-size:.8rem;padding:7px 12px;min-height:36px}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qa button{font-size:.82rem;padding:8px 12px;min-height:36px;border:1px solid rgba(217,189,133,.55)}
 </style>
 </head>
 <body>
@@ -480,7 +482,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div class="shot breathe rv"><div><span class="tag">Before the numbers</span><h3>Breathe.</h3></div></div>
 
 <div class="shot grow rv"><div><span class="tag">While you sleep</span><h3>Grow.</h3><p>See what small monthly amounts could become, and which choices are riskier.</p></div></div>
-<div class="trust rv"><span class="tag">Private by design</span><h3>Your money is your business.</h3><div class="tgrid"><div><h4>No bank login</h4><p>We never ask for your banking password or PIN.</p></div><div><h4>Statements stay on your phone</h4><p>Your statement file is read there and is not uploaded.</p></div><div><h4>Chats use AI</h4><p>What you tell Dawn is sent to Anthropic’s Claude to answer you. We say so plainly.</p></div><div><h4>Only you get in</h4><p>Lock the app with Face ID, your fingerprint or your passcode.</p></div></div></div>
+<div class="trust rv"><span class="tag">Private by design</span><h3>Your money is your business.</h3><div class="tgrid"><div><h4>No bank login</h4><p>We never ask for your banking password or PIN.</p></div><div><h4>Statements stay on your phone</h4><p>Your statement file is read there and is not uploaded. Only if you say yes, Dawn can use the totals to answer you.</p></div><div><h4>Chats use AI</h4><p>What you tell Dawn is sent to Anthropic’s Claude to answer you. We say so plainly.</p></div><div><h4>Only you get in</h4><p>Lock the app with Face ID, your fingerprint or your passcode.</p></div></div></div>
 <div class="story rv"><h3>No judging.<br>No lending.</h3></div>
 <div class="shot steps rv"><div><span class="tag">One step at a time</span><h3>Rise.</h3><button id="go2" type="button">Start now</button></div></div>
 
@@ -562,9 +564,9 @@ body.landing main{max-width:none!important;padding:0!important}
 (()=>{
 const $=i=>document.getElementById(i), KEY="hero-v2";
 const R=n=>"R"+(Math.round(n*100)/100).toLocaleString("en-ZA");
-const fresh=()=>({income:null,payday:null,bills:[],debts:[],goal:null,events:[],spends:[],asked:{},q:null,chat:[],saved:[],treat:""});
+const fresh=()=>({income:null,payday:null,bills:[],debts:[],goal:null,events:[],spends:[],asked:{},q:null,chat:[],saved:[],treat:"",stmt:null,vibe:"gentle",greeted:false,shareStmt:false});
 const tidy=x=>{const o=x&&typeof x==="object"?x:{},s=v=>typeof v==="string",n=v=>typeof v==="number"&&isFinite(v),arr=(a,ok)=>Array.isArray(a)?a.filter(i=>i&&typeof i==="object"&&ok(i)):[];
-return{...fresh(),...o,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
+return{...fresh(),...o,stmt:o.stmt&&s(o.stmt.to)&&n(o.stmt.outM)&&o.stmt.cats&&typeof o.stmt.cats==="object"?o.stmt:null,vibe:["gentle","bestie","straight"].includes(o.vibe)?o.vibe:"gentle",shareStmt:o.shareStmt===true,income:n(o.income)?o.income:null,payday:n(o.payday)?o.payday:null,bills:arr(o.bills,i=>s(i.name)&&n(i.amt)),debts:arr(o.debts,i=>s(i.name)),goal:o.goal&&s(o.goal.name)?o.goal:null,saved:arr(o.saved,i=>n(i.amt)&&s(i.date)),treat:s(o.treat)?o.treat:"",events:arr(o.events,i=>s(i.name)&&s(i.date)&&n(i.cost)),spends:arr(o.spends,i=>s(i.name)&&s(i.date)&&n(i.amt)),asked:o.asked&&typeof o.asked==="object"?o.asked:{},chat:arr(o.chat,i=>s(i.text)&&s(i.who))}};
 const AI_URL="https://gzckkgrmfhlxfubthorj.supabase.co/functions/v1/dawn",AI_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Y2trZ3JtZmhseGZ1YnRob3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTM1MzksImV4cCI6MjExMzkyOTUzOX0.AuKxCqaripU0dMwX6hvgX6xlmLkDAzpOelXd3Wk1Sko",aiHead={apikey:AI_KEY,Authorization:"Bearer "+AI_KEY};let aiReady=!window.claude;
 let d=fresh(),undo=null,sample=null,busy=false;
 const DEMO=new URLSearchParams(location.search).has("demo");
@@ -703,7 +705,8 @@ const h=document.createElement("p");h.className="m";h.textContent="Where most of
 const n=toAdd().length;$("stmtAdd").hidden=!n||d.income==null;$("stmtAdd").textContent="Add "+n+" since payday to my spending";$("stmtOut").hidden=false};
 $("stmtBtn").onclick=()=>$("stmtFile").click();
 $("stmtFile").onchange=async()=>{const f=$("stmtFile").files[0];$("stmtFile").value="";if(!f)return;$("stmtOut").hidden=true;const msg=$("stmtMsg");if(/\.xlsx?$/i.test(f.name)){msg.textContent="That's an Excel file. Choose the PDF or CSV instead.";return}if(f.size>8e6){msg.textContent="That file is too big. Try fewer months.";return}msg.textContent="Reading on this phone…";
-try{const pdf=/\.pdf$/i.test(f.name)||f.type==="application/pdf";const all=readStatement(pdf?await pdfRows(f):await f.text())||[];const s=settle(all);tx=s.tx;bounced=s.bounced}catch(e){tx=[]}if(!tx.length){msg.textContent="I couldn't read this layout. Nothing was saved. Tell me the column names in the first row.";return}msg.textContent="Read "+tx.length+" lines on this phone.";report()};
+try{const pdf=/\.pdf$/i.test(f.name)||f.type==="application/pdf";const all=readStatement(pdf?await pdfRows(f):await f.text())||[];const s=settle(all);tx=s.tx;bounced=s.bounced}catch(e){tx=[]}if(!tx.length){msg.textContent="I couldn't read this layout. Nothing was saved. Tell me the column names in the first row.";guide.failed();return}msg.textContent="Read "+tx.length+" lines on this phone.";report();d.stmt=totals();store();guide.done()};
+const totals=()=>{const dates=tx.map(x=>x.date).sort(),from=dates[0],to=dates[dates.length-1],months=Math.max(1,((new Date(to)-new Date(from))/864e5+1)/30.4),m=v=>Math.round(v/months),cats={};for(const x of tx)if(x.v<0){const k=catFor(x.name);cats[k]=(cats[k]||0)-x.v}for(const k in cats)cats[k]=m(cats[k]);return{from,to,inM:m(sum(tx.filter(x=>x.v>0),x=>x.v)),outM:m(sum(tx.filter(x=>x.v<0),x=>-x.v)),bounced,cats}};
 $("stmtFlip").onclick=()=>{tx=tx.map(x=>({...x,v:-x.v}));report()};
 $("stmtAdd").onclick=()=>{const add=toAdd();for(const x of add)d.spends.push({name:x.name,amt:Math.round(-x.v*100)/100,cat:catFor(x.name),date:x.date});store();render();report();$("stmtMsg").textContent="Added "+add.length+". Bills, debts and transfers I recognised were left out, so they aren't counted twice."}}
 // the welcome phone: one message, one short answer, then the next (written in advance, nothing is sent)
@@ -716,6 +719,36 @@ box.onclick=()=>skip&&skip();
 (async()=>{while($("boot").hidden)await wait(400);await wait(900);
 for(;;){const [me,a1,a2]=talks[n++%talks.length];box.textContent="";box.classList.remove("gone");add("hme",me);if(!quick){await wait(700);const t=add("typing","");t.innerHTML="<i></i><i></i><i></i>";await wait(900);t.remove()}add("hbot2",a1);if(!quick)await wait(900);add("hbot2",a2);
 await pause(4200);if(quick)return;box.classList.add("gone");await wait(400);while($("boot").hidden)await wait(1000)}})()}
+// Dawn leads the chat so nobody gets stuck: next steps, statement totals, and a voice you choose
+const guide=(()=>{let fromChat=false;
+const VOICES={gentle:["Gentle","I'm with you. One step at a time."],bestie:["Bestie","Okay bestie, let's clock it. 👀"],straight:["Straight talk","Here it is, no sugar."]};
+const tone=()=>VOICES[d.vibe][1],first=()=>d.name?", "+d.name:"";
+const bot=(t,...b)=>{let box=null;if(b.length){box=document.createElement("span");box.className="qa";box.append(...b)}say("bot",t,box)};
+const me=t=>say("me",t),pick=(label,fn)=>btn(label,e=>{const q=$("chat").querySelectorAll(".qa");q.forEach(x=>x.remove());fn()});
+const tap=(label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{$("chat").querySelectorAll(".qa").forEach(x=>x.remove());fn()};return b};
+function upload(){fromChat=true;$("stmtFile").click()}
+function failed(){if(!fromChat)return;fromChat=false;$("live").textContent="";bot("I couldn't read that file. Try the PDF or CSV from your banking app, or just tell me what you spent.",tap("Try another file",upload))}
+function done(){if(!fromChat){chips();return}fromChat=false;$("live").textContent="";const t=d.stmt,age=Math.round((today()-new Date(t.to+"T00:00"))/864e5);
+bot(tone()+"\nPer month, about "+R(t.inM)+" comes in and "+R(t.outM)+" goes out."+(age>35?"\nThis file ends on "+t.to+". A newer one will be more useful.":""));where()}
+function top(){return Object.entries(d.stmt.cats).sort((a,b)=>b[1]-a[1])}
+function where(){if(!d.stmt){bot("Upload your bank statement and I'll show you. It's read on this phone.",tap("Upload statement",upload));return}
+bot("Most of your money goes here, per month:\n"+top().slice(0,4).map(([k,v],i)=>(i+1)+". "+k+": "+R(v)).join("\n"),tap("Help me keep more",save),tap("See it all",()=>{show("spend");scrollTo(0,0)}));
+if(!d.shareStmt)bot("May I use these totals when we chat? They'd go to the AI. Your file and names stay on this phone.",tap("Yes, use my totals",()=>{d.shareStmt=true;store();bot("Done. Ask me anything about them.")}),tap("No thanks",()=>bot("No problem. They stay here.")))}
+function save(){if(!d.stmt){where();return}const c=d.stmt.cats,tips=[];const cut=(k,f,text)=>{if(c[k]>100)tips.push([c[k]*f,text(R(Math.round(c[k]*f/10)*10),R(c[k]))])};
+if(d.stmt.bounced)tips.push([1e9,"Debit orders bounced "+d.stmt.bounced+(d.stmt.bounced===1?" time.":" times.")+" Ask each company to collect on payday."]);
+cut("Eating out",1/3,(x,v)=>"Eating out is about "+v+" a month. One third less keeps "+x+".");
+cut("Subscriptions",1/2,(x,v)=>"Subscriptions are about "+v+". Cancel what you don't use and keep up to "+x+".");
+cut("Clothes and shopping",1/4,(x,v)=>"Shopping is about "+v+". Wait 48 hours before buying and aim to keep "+x+".");
+cut("Bank fees",1/2,(x,v)=>"Bank fees are about "+v+". Fewer small payments could keep "+x+".");
+cut("Groceries",1/10,(x,v)=>"Groceries are about "+v+". Shop with a list and aim to keep "+x+".");
+if(c["Sent to people"]>500)tips.push([1,"You send about "+R(c["Sent to people"])+" to people. Set one family amount, and protect the rest."]);
+tips.sort((a,b)=>b[0]-a[0]);bot(tips.length?tips.slice(0,3).map((x,i)=>(i+1)+". "+x[1]).join("\n")+"\nWhich one will you try this week?":"I don't see an easy cut. Let's plan your payday instead.",tap("Make my plan",()=>{show("plan");scrollTo(0,0)}))}
+function voiceMenu(){bot("How should I talk to you?",...Object.entries(VOICES).map(([k,[label]])=>tap(label,()=>{d.vibe=k;store();me(label);bot(VOICES[k][1]+" What shall we look at?")})),...(d.shareStmt?[tap("Stop using my statement totals",()=>{d.shareStmt=false;store();bot("Done. Your totals stay on this phone.")})]:[]))}
+function greet(){if(d.greeted||!d.onb)return;d.greeted=true;store();bot("Welcome"+first()+". Let's start with how your money moves.\nUpload your bank statement, or just tell me what you spent.",tap("Upload statement",upload),tap("I'll tell you",()=>{bot("Go ahead. For example: spent 80 on takeaways.");$("box").focus()}),tap("How I talk",voiceMenu))}
+const steps=[["Upload statement",upload],["Where does it go?",()=>{me("Where does my money go?");where()}],["Help me save",()=>{me("Help me save");save()}],["How Dawn talks",voiceMenu]];
+function bar(box){for(const [l,fn] of steps)box.append(tap(l,fn))}
+function init(){const old=$("stmtFile").onchange;$("stmtFile").onchange=e=>{if(fromChat)$("live").textContent="Reading your statement on this phone…";old(e)};for(const b of $("tabs").children)if(b.dataset.v==="chat")b.addEventListener("click",greet);$("talkHome").addEventListener("click",greet)}
+return{init,done,failed,upload,greet,bar}})();
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
@@ -847,7 +880,7 @@ async function handle(text){text=text.trim();if(!text||busy)return;busy=true;$("
 if(d.q&&/^\s*(never ?mind|cancel|stop)\b/i.test(text)){if(Q.some(q=>q[0]===d.q))d.asked[d.q]=1;d.q=null;say("bot","Okay, cancelled.");chips();store();busy=false;$("send").disabled=false;return}
 const before=JSON.stringify(d);let acts,reply="",ask="";
 if(sample){$("live").textContent="Thinking…";try{const r=await within(sample.json(RULES+"\nToday: "+iso(today())+"\nPending question: "+(Q.find(q=>q[0]===d.q)?.[1]||"none")+"\nRecords: "+JSON.stringify({income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events})+"\nRecent chat: "+JSON.stringify(d.chat.slice(-6))+"\nMessage: "+JSON.stringify(text.slice(0,2000))),20000);acts=r.actions;reply=String(r.reply||"").slice(0,300);ask=String(r.ask||"").slice(0,200)}catch(e){}$("live").textContent=""}
-if(!sample&&aiReady){$("live").textContent="Thinking…";try{const res=await within(fetch(AI_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({text:text.slice(0,6000),today:iso(today()),pending:Q.find(q=>q[0]===d.q)?.[1]||"none",records:{name:d.name,income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events},chat:d.chat.slice(-7,-1).map(c=>({who:c.who,text:c.text.slice(0,500)}))})}),20000);if(res.ok){const r=await res.json();acts=Array.isArray(r.actions)?r.actions:[];reply=String(r.reply||"").slice(0,600);ask=String(r.ask||"").slice(0,200)}}catch(e){}$("live").textContent=""}
+if(!sample&&aiReady){$("live").textContent="Thinking…";try{const res=await within(fetch(AI_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({vibe:d.vibe,text:text.slice(0,6000),today:iso(today()),pending:Q.find(q=>q[0]===d.q)?.[1]||"none",records:{statement:d.shareStmt?d.stmt:undefined,name:d.name,income:d.income,payday:d.payday,bills:d.bills,debts:d.debts,goal:d.goal,events:d.events},chat:d.chat.slice(-7,-1).map(c=>({who:c.who,text:c.text.slice(0,500)}))})}),20000);if(res.ok){const r=await res.json();acts=Array.isArray(r.actions)?r.actions:[];reply=String(r.reply||"").slice(0,600);ask=String(r.ask||"").slice(0,200)}}catch(e){}$("live").textContent=""}
 if(!acts)acts=simple(text);
 const had=d.income!=null,was=had?perDay():0;const done=apply(acts);if(had&&done.length){const e=effect(was);if(e)done.push(e)}if(done.length||reply){const changed=(acts||[]).some(a=>a.type!=="show"&&a.type!=="skip");let u=null;
 if(changed&&done.length){undo=before;$("chat").querySelectorAll(".undo").forEach(b=>b.remove());u=btn("Undo",()=>{if(!undo)return;d=JSON.parse(undo);undo=null;store();$("chat").textContent="";d.chat.forEach(c=>bubble(c.who,c.text));say("bot","Undone.");render()})}
@@ -856,7 +889,7 @@ render();if(ask)say("bot",ask);else if(d.q==="date"){if(done.length)d.q=null}els
 $("f").onsubmit=e=>e.preventDefault();$("send").onclick=()=>handle($("box").value);$("box").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();handle($("box").value)}};
 const prompt=(q,ph,key)=>()=>{show("chat");d.q=key;say("bot",q);chips();$("box").placeholder=ph;$("box").focus()};
 function chips(){const c=$("chips");c.textContent="";const i=Q.findIndex(q=>q[0]===d.q);$("step").textContent=i>=0?"Step "+(i+1)+" of "+Q.length:"";
-if(i>=0)c.append(btn("Skip this",()=>{d.asked[d.q]=1;nextQ();render()}));else if(d.q==="date")c.append(btn("Cancel",()=>{d.q=null;chips();store()}))}
+if(i>=0)c.append(btn("Skip this",()=>{d.asked[d.q]=1;nextQ();render()}));else if(d.q==="date")c.append(btn("Cancel",()=>{d.q=null;chips();store()}));else guide.bar(c)}
 $("addDate").onclick=prompt("What's the date, what's it for, and what will it cost?","e.g. Mom's birthday 14 March, 600","date");
 $("addDebt").onclick=prompt("Name, what you owe, and what you pay a month.","e.g. store account 3000, 300","debts");
 function show(v){if(v==="home"&&d.income!=null){$("safeCard").classList.remove("open");$("peek").textContent="Show my money"}for(const k of ["home","chat","spend","debt","plan","grow","me"])$("v-"+k).hidden=k!==v;$("composer").hidden=v!=="chat";
@@ -956,7 +989,7 @@ async function talker(){speaker=window.claude?await window.claude.use("tts"):nul
 const spoken=t=>t.replace(/\bR\s?(\d+(?:[ \u00a0\u202f,]\d{3})*)([.,]\d{1,2}\b)?/g,(m,n,c)=>n.replace(/\D/g,"")+" rand"+(c&&+c.slice(1)?" "+c.slice(1).padEnd(2,"0")+" cents":"")).replace(/→/g,"to").replace(/−\s?/g,"minus ");
 const readOut=t=>{if(speaker&&(aloud||spoke))speaker.speak(spoken(t).slice(0,1500)).catch(()=>{});spoke=false};
 d.chat.forEach(c=>bubble(c.who,c.text));if(!d.onb)hello();
-$("attach").onclick=()=>{show("spend");scrollTo(0,0);$("stmtFile").click()};$("save1").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="money-sorted-copy.json";a.click();$("copyMsg").textContent="Saved. Keep it private: it has your money details."};
+$("attach").onclick=()=>guide.upload();guide.init();$("save1").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="money-sorted-copy.json";a.click();$("copyMsg").textContent="Saved. Keep it private: it has your money details."};
 $("load1").onclick=()=>$("copy").click();$("copy").onchange=async()=>{const f=$("copy").files[0];$("copy").value="";if(!f)return;try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.spends)||!Array.isArray(x.debts)||!Array.isArray(x.bills))throw 0;if(!confirm("Replace what's on this device with the saved copy?"))return;localStorage.setItem(KEY,JSON.stringify(tidy(x)));location.reload()}catch(e){$("copyMsg").textContent="That file isn't a saved copy of this app."}};
 if($("dealCard"))$("v-debt").insertBefore($("dealCard"),$("focus"));$("v-plan").insertBefore($("orderCard"),$("v-plan").children[1]);
 $("peek").onclick=()=>{const o=$("safeCard").classList.toggle("open");$("peek").textContent=o?"Hide":"Show my money"};$("budgetBtn").onclick=()=>show("plan");
@@ -971,7 +1004,7 @@ $("unlock").onclick=async()=>{try{await verify();setLk({...lk(),locked:false});l
 $("lockWipe").onclick=()=>{const b=$("lockWipe");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete everything on this device";return}localStorage.removeItem(KEY);setLk(null);location.reload()};
 if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can't lock the app."}lockUI();
 const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z","grow":"M5 18 10 12l3 3 6-8M14 7h5v5"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
-if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures and recent chat are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
+if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures, recent chat and, only if you say yes, your statement totals are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
 space();if(DEMO){$("demoBar").hidden=false;for(const id of ["redo","save1","load1","wipe","lockOn","logout","lockMsg","demoBtn"])if($(id))$(id).style.display="none";document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;$("wiz").hidden=true;show("home")}
 boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};swipe();statement();grow();$("growBtn").onclick=()=>{show("grow");scrollTo(0,0)};const PICS=["hero","flowers","joy","speak","breathe","steps","hands","spend-data","grow"].map(n=>{const i=new Image();i.decoding="async";i.src="img/"+n+".jpg";if(i.decode)i.decode().catch(()=>{});return i});new Image().src="img/grain.png";
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
