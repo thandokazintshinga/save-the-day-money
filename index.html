@@ -419,6 +419,21 @@ body.landing main{max-width:none!important;padding:0!important}
 @media (prefers-reduced-motion:no-preference){.bphone .hphone{animation:arrive 2.2s cubic-bezier(.2,.8,.2,1) both,sway 10s ease-in-out 2.2s infinite}}
 @keyframes arrive{from{transform:rotateY(-360deg) translateY(60px);opacity:0}30%{opacity:1}to{transform:rotateY(-17deg) rotateX(5deg) rotateZ(2deg)}}
 @keyframes sway{0%,100%{transform:rotateY(-17deg) rotateX(5deg) rotateZ(2deg)}50%{transform:rotateY(15deg) rotateX(3deg) rotateZ(-1deg) translateY(-8px)}}
+/* quiet luxury: champagne, hairlines, space */
+#go,#go2,#wiz .primary,#lBtn,#mic,#send,#boot #bootGo,#stmtBtn,.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#f3e3bd,#d9bd85)!important;color:#141a2b!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;font-weight:500!important;letter-spacing:.01em}
+#bootGo::before{display:none}#boot #bootGo{padding:18px 56px;animation:fade .9s ease 1s both}
+.wordmark{position:absolute;z-index:2;top:22px;left:22px;margin:0;color:#f4efe6;font:600 1.05rem var(--disp);letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+#bootSkip{background:transparent!important;border:1px solid rgba(255,255,255,.28)!important;font-weight:400}
+.proof{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:0 14px;margin:14px 0 0;font:400 .68rem MonoLabel,monospace;letter-spacing:.06em;text-transform:uppercase;color:#e8e2d6;text-shadow:0 1px 8px #000}.proof li{white-space:nowrap}@media (min-width:600px){.proof li+li::before{content:"·";margin-right:14px;color:#d9bd85}}
+#intro .lead h2 em{background:linear-gradient(95deg,#f5e7c6,#d9bd85);-webkit-background-clip:text;background-clip:text}
+#intro .tag,.pic .tag,.shot .tag{color:#dcc391!important}
+.trust{max-width:1000px;margin:0 auto;padding:12vh 20px 4vh;text-align:center}.trust h3{font:300 clamp(2.2rem,8vw,4rem)/1.05 var(--disp);letter-spacing:-.035em;margin:14px 0 30px}
+.tgrid{display:grid;gap:0;text-align:left}.tgrid div{border-top:1px solid rgba(217,189,133,.35);padding:18px 0}.tgrid h4{margin:0 0 6px;font:500 1rem var(--disp);color:#f4efe6}.tgrid p{margin:0;font-size:.88rem;color:var(--mute);line-height:1.55}
+@media (min-width:900px){.tgrid{grid-template-columns:repeat(4,1fr);gap:24px}}
+@media (prefers-reduced-motion:no-preference){.bphone .hphone{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both,drift 14s ease-in-out 1.6s infinite}.hphone{animation:drift 14s ease-in-out infinite}}
+@keyframes settle{from{opacity:0;transform:translateY(40px) rotateY(-30deg) rotateX(6deg)}to{opacity:1;transform:rotateY(-13deg) rotateX(4deg)}}@keyframes drift{0%,100%{transform:rotateY(-13deg) rotateX(4deg)}50%{transform:rotateY(9deg) rotateX(3deg) translateY(-6px)}}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.bphone{--h:min(600px,calc(100vh - 250px))!important;margin-bottom:2.2vh!important}@supports (height:100svh){.bphone{--h:min(600px,calc(100svh - 250px))!important}}
+#boot .bt{padding-top:56px}#boot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,rgba(6,10,22,.82));pointer-events:none}#boot .bt,#bootSkip,.wordmark{z-index:2}
 </style>
 </head>
 <body>
@@ -426,8 +441,9 @@ body.landing main{max-width:none!important;padding:0!important}
 <div id="demoBar" hidden><span>Demo · made-up figures</span><a href="./">Exit demo</a></div>
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
 <div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><canvas id="warp" aria-hidden="true"></canvas>
+<p class="wordmark">Money Sorted</p>
 <div class="bt"><div class="stage3d bphone"><div class="hphone"><i class="edge" style="transform:translateZ(-9.0px)"></i><i class="edge" style="transform:translateZ(-8.0px)"></i><i class="edge" style="transform:translateZ(-7.0px)"></i><i class="edge" style="transform:translateZ(-6.0px)"></i><i class="edge" style="transform:translateZ(-5.0px)"></i><i class="edge" style="transform:translateZ(-4.0px)"></i><i class="edge" style="transform:translateZ(-3.0px)"></i><i class="edge" style="transform:translateZ(-2.0px)"></i><i class="edge" style="transform:translateZ(-1.0px)"></i><i class="edge" style="transform:translateZ(0.0px)"></i><i class="edge" style="transform:translateZ(1.0px)"></i><i class="edge" style="transform:translateZ(2.0px)"></i><i class="edge" style="transform:translateZ(3.0px)"></i><i class="edge" style="transform:translateZ(4.0px)"></i><i class="edge" style="transform:translateZ(5.0px)"></i><i class="edge" style="transform:translateZ(6.0px)"></i><i class="edge" style="transform:translateZ(7.0px)"></i><div class="face front"><div class="hscreen"><div class="hisle"></div><div class="hstat" aria-hidden="true"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3.5H9zm4 0h2V1h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 10.4 8.7a3.6 3.6 0 0 0-4.8 0zM3.7 6.6a6.4 6.4 0 0 1 8.6 0l1.5-1.8a8.8 8.8 0 0 0-11.6 0z"/></svg><i class="batt"></i></span></div><h1 class="bhey">Welcome.</h1><p class="hme">I want to breathe at month end.</p><p class="bwel">Then welcome to your <em>financial freedom.</em></p><p class="bsub">Your AI money assistant, made in South Africa.</p><div class="hsheet"><div class="hinput"><span>Ask Dawn anything…</span><i><b></b><b></b><b></b><b></b></i></div><div class="htabs"><span class="ht"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>Spend</span><span class="ht on"><svg viewBox="0 0 24 24"><path d="M5 6h14v10H11l-4 3v-3H5Z"/></svg>Ask Dawn</span><span class="ht"><svg viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg>Save</span><span class="ht"><svg viewBox="0 0 24 24"><path d="M5 18 10 12l3 3 6-8M14 7h5v5"/></svg>Grow</span></div></div></div></div><i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i><div class="face back"><span class="bump"><i></i><i></i><i></i></span><b>MS<em>.</em></b></div></div></div>
-<button type="button" id="bootGo">Let's get started</button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
+<button type="button" id="bootGo">Let's get started</button><ul class="proof"><li>No bank login</li><li>Statements read on your phone</li><li>Delete anytime</li></ul><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
 <button type="button" id="bootSkip">See more</button></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
@@ -444,6 +460,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div class="shot breathe rv"><div><span class="tag">Before the numbers</span><h3>Breathe.</h3></div></div>
 
 <div class="shot grow rv"><div><span class="tag">While you sleep</span><h3>Grow.</h3><p>See what small monthly amounts could become, and which choices are riskier.</p></div></div>
+<div class="trust rv"><span class="tag">Private by design</span><h3>Your money is your business.</h3><div class="tgrid"><div><h4>No bank login</h4><p>We never ask for your banking password or PIN.</p></div><div><h4>Statements stay on your phone</h4><p>Your statement file is read there and is not uploaded.</p></div><div><h4>Chats use AI</h4><p>What you tell Dawn is sent to Anthropic’s Claude to answer you. We say so plainly.</p></div><div><h4>You can leave</h4><p>Lock the app with Face ID, or delete your records whenever you like.</p></div></div></div>
 <div class="story rv"><h3>No judging.<br>No lending.</h3></div>
 <div class="shot steps rv"><div><span class="tag">One step at a time</span><h3>Rise.</h3><button id="go2" type="button">Start now</button></div></div>
 
@@ -611,7 +628,7 @@ vec3 c;if(d.y>=0.){c=clouds(skyCol(d,asp),d);float sd=length((d-vec2(sunX(asp),.
  c=mix(deep,refl,clamp(fr*.95,0.,.92));
  vec3 sun=normalize(vec3(sunX(asp),.05,1.));float sp=max(dot(reflect(ray,nor),sun),0.);c+=vec3(1.,.72,.42)*(pow(sp,220.)*1.5+pow(sp,36.)*.22);
  c=mix(c,vec3(.93,.72,.62),smoothstep(12.,160.,dist)*.6);}
-c=pow(c,vec3(1.03));c*=1.-.22*dot(uv-.5,uv-.5)*2.;c+=(h(uv*R+fract(T))-.5)*.018;gl_FragColor=vec4(c,1.);}`;
+c=pow(c,vec3(1.03));c*=1.-.22*dot(uv-.5,uv-.5)*2.;c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,.80)*.90;c+=(h(uv*R+fract(T))-.5)*.014;gl_FragColor=vec4(c,1.);}`;
 const make=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s},pr=gl.createProgram();
 gl.attachShader(pr,make(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,make(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
