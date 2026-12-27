@@ -872,7 +872,7 @@ const EAR_URL=AI_URL.replace(/dawn$/,"listen"),apple=/iPhone|iPad|iPod/i.test(na
 const hush=()=>{player.pause();if(synth)synth.cancel();if(quietDown)quietDown()};
 const own=()=>natural&&(!d.voice||d.voice==="dawn");
 // Dawn's natural voice: only words the server signed (or her hellos); the phone voice is the backup
-async function sound(text,signed){if(own()&&signed){const mine=turn;set("speak","Getting my voice ready, about 15 seconds. Tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),35000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
+async function sound(text,signed){if(own()&&signed){const mine=turn;set("speak","One moment… tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),35000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
 await new Promise((done,fail)=>{quietDown=done;set("speak","Dawn is talking. Tap to interrupt.");player.onended=done;player.onerror=fail;player.src=url;player.play().catch(fail)});quietDown=null;player.removeAttribute("src");player.load();URL.revokeObjectURL(url);await new Promise(r=>setTimeout(r,350));return}catch(e){quietDown=null;if(!on||mine!==turn)return}}await speak(text)}
 if(aiReady)fetch(VOICE_URL,{headers:aiHead}).then(r=>r.json()).then(j=>{natural=!!j.ready;if(on)choices()}).catch(()=>{});
 if(aiReady)fetch(EAR_URL,{headers:aiHead}).then(r=>r.json()).then(j=>{ears=!!j.ready;if(ears)document.querySelector("#call .cnote").textContent="Your recording goes to Groq to be written down and is not saved by this app. In her own voice, replies go to Fish Audio. Words are saved in Chat."}).catch(()=>{});
@@ -890,12 +890,16 @@ $("callHer").textContent=reply;set("speak","Dawn is talking. Tap to interrupt.")
 // an ongoing conversation: listen, send after a pause, talk, listen again
 // her own ears: the mic stays open from one tap, and a pause ends your turn
 function stopEar(sendIt){clearInterval(meter);const r=rec;if(!r)return;rec=null;r.send=sendIt;if(r.state!=="inactive")r.stop()}
-function ear(){stopEar(false);set("hear","I'm listening…");$("callYou").textContent="";const r=new MediaRecorder(stream),parts=[],data=new Uint8Array(an.fftSize);rec=r;let floor=.01,talked=0,quiet=0,t=0;
+function ear(){stopEar(false);ac.resume();$("callYou").textContent="";const r=new MediaRecorder(stream),parts=[],data=new Uint8Array(an.fftSize),orb=$("orbBtn");rec=r;let floor=.008,talked=0,quiet=0,t=0,peak=0;
+set("hear","I'm listening… pause, or tap the circle to send.");
 r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-r.onstop=async()=>{if(!r.send||!on||state!=="hear")return;const mine=turn;set("think","Thinking…");try{const res=await within(fetch(EAR_URL,{method:"POST",headers:{...aiHead,"content-type":(r.mimeType||"audio/webm").split(";")[0]},body:new Blob(parts)}),20000);if(!res.ok)throw 0;const text=String((await res.json()).text||"").trim();if(!on||mine!==turn)return;if(text)answer(text);else listen_()}catch(e){if(on&&mine===turn)set("idle","I couldn't catch that. Tap the circle and try again.")}};
-r.start(250);meter=setInterval(()=>{an.getByteTimeDomainData(data);let q=0;for(const v of data)q+=(v-128)*(v-128);const level=Math.sqrt(q/data.length)/128;t+=100;
-if(level>Math.max(.02,floor*3)){talked+=100;quiet=0}else{quiet+=100;floor=floor*.95+level*.05}
-if(talked>=300&&quiet>=1500||t>=60000)stopEar(true);else if(!talked&&t>=30000){stopEar(false);set("idle","I'll wait. Tap the circle when you're ready.")}else if(talked&&talked<300&&quiet>=1500)talked=0},100)}
+r.onstop=async()=>{orb.style.transform="";if(!r.send||!on||state!=="hear")return;const mine=turn;set("think","Got it. Thinking…");try{const res=await within(fetch(EAR_URL,{method:"POST",headers:{...aiHead,"content-type":(r.mimeType||"audio/webm").split(";")[0]},body:new Blob(parts)}),20000);if(!res.ok)throw 0;const text=String((await res.json()).text||"").trim();if(!on||mine!==turn)return;if(text)answer(text);else set("idle","I didn't catch any words. Tap the circle and try again.")}catch(e){if(on&&mine===turn)set("idle","I couldn't catch that. Tap the circle and try again.")}};
+r.start(250);meter=setInterval(()=>{an.getByteTimeDomainData(data);let q=0;for(const v of data)q+=(v-128)*(v-128);const level=Math.sqrt(q/data.length)/128;t+=100;peak=Math.max(peak,level);
+orb.style.transform="scale("+(1+Math.min(.18,level*2.5)).toFixed(3)+")";
+if(level>Math.max(.012,floor*2.5)){talked+=100;quiet=0}else{quiet+=100;floor=floor*.95+level*.05}
+if(t===3000&&peak<.004)$("callState").textContent="Talk, then tap the circle to send.";
+if(talked>=300&&quiet>=1600||t>=45000)stopEar(true);
+else if(!talked&&t>=15000){if(peak<.004)$("callState").textContent="Tap the circle when you've finished.";else stopEar(true)}},100)}
 const yourTurn=()=>{if(apple&&!stream)set("idle","Your turn. Tap the circle to reply.");else listen_()};
 function listen_(again){if(!on)return;if(stream){ear();return}if(!mic){set("idle","This browser can't hear you. Open the link in Chrome or Safari.");return}if(!again)blank=0;heard="";set("hear","I'm listening… your words will show below.");if(!again){$("callYou").textContent=""}
 clearTimeout(watch);watch=setTimeout(()=>{if(on&&state==="hear")mic.stop()},6000);mic.start().catch(()=>{clearTimeout(watch);idle()})}
