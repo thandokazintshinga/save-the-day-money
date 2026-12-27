@@ -866,8 +866,8 @@ const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0,natu
 const hush=()=>{player.pause();if(synth)synth.cancel();if(quietDown)quietDown()};
 const own=()=>natural&&(!d.voice||d.voice==="dawn");
 // Dawn's natural voice: only words the server signed (or her hellos); the phone voice is the backup
-async function sound(text,signed){if(own()&&signed){const mine=turn;try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),15000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
-await new Promise((done,fail)=>{quietDown=done;player.onended=done;player.onerror=fail;player.src=url;player.play().catch(fail)});quietDown=null;player.removeAttribute("src");player.load();URL.revokeObjectURL(url);await new Promise(r=>setTimeout(r,350));return}catch(e){quietDown=null;if(!on||mine!==turn)return}}await speak(text)}
+async function sound(text,signed){if(own()&&signed){const mine=turn;set("speak","Getting my voice ready, about 15 seconds. Tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),35000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
+await new Promise((done,fail)=>{quietDown=done;set("speak","Dawn is talking. Tap to interrupt.");player.onended=done;player.onerror=fail;player.src=url;player.play().catch(fail)});quietDown=null;player.removeAttribute("src");player.load();URL.revokeObjectURL(url);await new Promise(r=>setTimeout(r,350));return}catch(e){quietDown=null;if(!on||mine!==turn)return}}await speak(text)}
 if(aiReady)fetch(VOICE_URL,{headers:aiHead}).then(r=>r.json()).then(j=>{natural=!!j.ready;if(on)choices()}).catch(()=>{});
 const set=(st,text)=>{state=st;$("call").dataset.state=st;$("callState").textContent=text};
 const idle=()=>set("idle","Tap the circle to record");

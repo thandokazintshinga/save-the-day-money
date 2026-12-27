@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.fish.audio/v1/tts", {
     method: "POST",
     headers: { Authorization: `Bearer ${fish}`, "Content-Type": "application/json", model: "s3-pro-free" },
-    body: JSON.stringify({ text: forSpeech(say), reference_id: id, format: "mp3" }),
+    body: JSON.stringify({ text: forSpeech(say), reference_id: id, format: "mp3", latency: "balanced", mp3_bitrate: 64 }),
   });
   if (!r.ok) {
     console.error("voice", r.status, (await r.text()).slice(0, 300));
