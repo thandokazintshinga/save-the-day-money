@@ -212,6 +212,26 @@ h1,h2,h3,#intro h2,.view>h2,#welcome,#wiz h2{font-family:var(--disp);letter-spac
 .scene.steps{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(10,6,2,.88)),url(img/steps.jpg) center 30%/cover;min-height:640px}
 #intro .fine{margin-top:18px}
 .scene.hands h3,.scene.steps h3{font-size:1.8rem;line-height:1.15;margin:12px 0 0}.scene.steps #go2{margin-top:18px}
+/* sunrise over your month */
+.sunbox{position:relative;width:100%;max-width:340px;margin:6px auto 0}.sunbox svg{display:block;width:100%}.sunbox path{fill:none;stroke-width:22;stroke-linecap:butt}.sunbox .bed{stroke:rgba(127,148,139,.22)}
+.sunbox>div{position:absolute;left:0;right:0;bottom:2px;text-align:center;display:flex;flex-direction:column}.sunbox>div b{font-weight:300;font-size:3.2rem;line-height:1;font-variant-numeric:tabular-nums}.sunbox>div span{font:400 .68rem MonoLabel,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.legend{list-style:none;padding:0;margin:16px 0 0;width:100%}.legend li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(127,148,139,.25);font-size:.9rem}.legend i{width:10px;height:10px;border-radius:50%}.legend span{flex:1;text-align:left}.legend b{font-weight:400;font-variant-numeric:tabular-nums}
+#safeCard:not(.open) #mySun,#safeCard:not(.open) #myLegend{display:none}
+.scene.sun{background:linear-gradient(180deg,#0c241c,#173d30);color:#f6f2e9;padding:36px 24px;text-align:left}.scene.sun h3{font-size:2.2rem;line-height:1.08;margin:12px 0 18px;color:#f6f2e9}.scene.sun .tag{color:#f0b44c}.scene.sun .cap{color:#b9ccc1;font-size:.75rem;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:14px auto 0}.nums>div{background:#fffdf8;border:1px solid var(--line);border-radius:24px;padding:20px 8px;text-align:center}.nums b{display:block;font-weight:300;font-size:2.5rem;line-height:1;color:var(--ink)}.nums span{font:400 .62rem MonoLabel,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#intro .scene.two{background-size:100% auto,cover;background-position:center top;background-image:url(img/flowers.jpg);background-repeat:no-repeat;background-color:#5e8c92;padding:300px 0 28px}.screen{min-height:0!important;padding-bottom:22px}.ask{margin-top:26px}
+.scene.hands{display:none}.scene.hands2{aspect-ratio:2/3;background:url(img/hands.jpg) center/cover;max-width:520px;margin:56px auto 24px}
+.scene.breathe{background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(20,16,36,.8)),url(img/breathe.jpg) center 35%/cover}.scene.breathe h3{font-size:1.9rem;line-height:1.12;margin:12px 0 0}
+#intro .scene.one{position:relative;isolation:isolate;min-height:88vh;min-height:88svh;background:none}
+#intro .scene.one::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,20,16,0) 42%,rgba(8,20,16,.88)),url(img/hero.jpg) 55% 40%/cover}
+@media (min-width:900px){#intro,body.landing main{max-width:1180px}#intro .scene,.nums{max-width:1100px}
+#intro .scene.one{min-height:680px;background:#fffdf8;align-items:center;justify-content:flex-end}#intro .scene.one::before{right:50%;background:url(img/hero.jpg) 50% 30%/cover}
+#intro .scene.one .copy{width:50%;padding:0 48px;box-sizing:border-box}#intro .scene.one .copy h2,#intro .scene.one .copy p,#intro .scene.one .copy b,#intro .scene.one small,#intro .scene.one .tag{color:#12362b;text-shadow:none}#intro .scene.one h2{font-size:7.5rem}
+.scene.joy,.scene.breathe,.scene.dark.speak,.scene.photo.steps{min-height:720px}}
+@media (prefers-reduced-motion:no-preference){.sunbox path:not(.bed){animation:draw .9s ease both}#intro .scene.one::before{animation:zoom 2.6s ease-out both}
+@supports (animation-timeline:view()){#intro .scene:not(.one),.nums{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}
+@keyframes draw{from{stroke-dasharray:0 100}}@keyframes zoom{from{transform:scale(1.07)}}@keyframes rise{from{opacity:.25;transform:translateY(28px)}}
+#intro .scene.one{overflow:hidden}
 </style>
 </head>
 <body>
@@ -222,12 +242,14 @@ h1,h2,h3,#intro h2,.view>h2,#welcome,#wiz h2{font-family:var(--disp);letter-spac
 <div class="scene one hero"><div class="copy"><span class="tag">Your money friend</span><h2>Money<br>Sorted.</h2><p><b>Meet Dawn, your best friend for money.</b> Make it to month end and still breathe.</p><button id="go" type="button">Start now</button><small>No bank login. Talk or type.</small></div></div>
 <div class="scene two"><div class="stage" aria-label="Example of the app"><div class="phone"><div class="screen">
 <div class="isle"></div><h3 class="hey">Hey you</h3><div class="say me">It's month end and I'm scared to look.</div><div class="reply">Then we look together. No judging.<br>You have R185 for today.</div><div class="ask">Ask Dawn anything…</div></div></div><p class="cap">Example figures</p></div></div>
+<div class="scene sun"><span class="tag">See your whole month</span><h3>Finally, you can see where it goes.</h3><div id="demoSun"></div><ul class="legend"><li><i style="background:#8fb3a5"></i><span>Bills</span><b>R5 600</b></li><li><i style="background:#d98c5f"></i><span>Debts</span><b>R1 800</b></li><li><i style="background:#c9bd78"></i><span>Put aside</span><b>R600</b></li><li><i style="background:#7f948b"></i><span>Spent</span><b>R2 150</b></li><li><i style="background:#f0b44c"></i><span>Left</span><b>R1 850</b></li></ul><p class="cap">Example figures: R12 000 a month, 10 days to payday</p></div>
+<div class="nums"><div><b>24/7</b><span>in your pocket</span></div><div><b>0</b><span>bank logins</span></div><div><b>R0</b><span>to start</span></div></div>
 <div class="scene photo joy"><div><span class="tag">The small joys</span><h3>Budget the slice, not just the bills.</h3></div></div>
-<div class="scene photo hands"><div><span class="tag">Breathe first</span><h3>Before the numbers, we breathe.</h3></div></div>
+<div class="scene photo breathe"><div><span class="tag">Breathe first</span><h3>Before the numbers, we breathe.</h3></div></div>
 <div class="story"><h3>Stop doing maths at the till.</h3><p>In debt, and paying an expert isn't an option? Dawn sits in your pocket, day or night.</p><p>Tell Dawn what happened. See what's safe today. Know what to pay first.</p><p><b>We don't lend money.</b> We help you make yours last.</p></div>
 <div class="scene dark photo speak"><div><span class="tag">Speak for Me</span><h3>Too nervous to ask for a payment plan?</h3><p>Dawn writes it. You check it and send it.</p></div></div>
-<div class="scene photo breathe"></div>
 <div class="scene photo steps"><div><span class="tag">Your first step</span><h3>One step at a time. Start with one number.</h3><button id="go2" type="button">Start now</button></div></div>
+<div class="scene hands2" role="img" aria-label="An elder's hands holding traditional medicine"></div>
 <p class="fine">Saved on your phone. The mic uses your phone's voice recognition. A tool in testing, not financial or debt advice.</p>
 <details class="privacy fine"><summary>Privacy, in plain words</summary><p>Your records are saved in this browser on this device. We have no accounts, adverts or tracking, and we don't sell your information.</p><p>The mic uses your phone's or browser's voice recognition, which may send your voice to Apple or Google.</p><p>"Speak for Me" opens your own email app. Nothing is sent until you press send. "Add to calendar" sends that date's name and day to Google.</p><p>This website is hosted by GitHub, which may log visitors' internet addresses.</p><p>Delete everything any time with "Delete my data". This is an early test version, and this notice has not yet had a legal review.</p></details>
 </section>
@@ -236,7 +258,7 @@ h1,h2,h3,#intro h2,.view>h2,#welcome,#wiz h2{font-family:var(--disp);letter-spac
 <div class="view" id="v-home">
 <h2 id="welcome"></h2>
 <p class="m" id="welcomeSub"></p>
-<section class="card" id="safeCard"><p class="m">Safe to spend today</p><button type="button" id="peek">Show my money</button><div class="big" id="daily"></div><p class="m" id="why"></p>
+<section class="card" id="safeCard"><p class="m">Safe to spend today</p><button type="button" id="peek">Show my money</button><div class="big" id="daily"></div><p class="m" id="why"></p><div id="mySun"></div><ul class="legend" id="myLegend"></ul>
 <details id="calc"><summary>How is this worked out?</summary><div id="math"></div></details></section>
 <section class="card" id="dealCard" hidden><p id="dealText"></p><button type="button" id="dealBtn">Write it for me</button></section>
 <section class="card" id="orderCard" hidden><h2>Your budget</h2><div id="order"></div><p class="m" id="orderNote"></p></section>
@@ -309,7 +331,7 @@ const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
 const recent=()=>{const from=iso(cycle().last);return d.spends.filter(s=>s.date>=from)};
 const upcoming=()=>d.events.filter(e=>e.date>=iso(today())).sort((a,b)=>a.date.localeCompare(b.date));
 function money(){const c=cycle(),out=sum(d.bills,b=>b.amt)+sum(d.debts,x=>x.pay),aside=sum(upcoming(),perPay),save=d.goal?.save||0,spent=sum(recent(),s=>s.amt),jarred=sum((d.saved||[]).filter(x=>x.jar&&x.date>=iso(c.last)),x=>x.amt);
-return{c,out,aside,save,spent,left:(d.income||0)-out-aside-save-spent-jarred}}
+return{c,out,aside,save,spent,jarred,left:(d.income||0)-out-aside-save-spent-jarred}}
 function row(box,text,...btns){const r=document.createElement("div");r.className="line";const s=document.createElement("span");s.textContent=text;r.append(s,...btns);box.append(r)}
 function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.type="button";b.onclick=label==="Remove"?()=>{if(b.dataset.sure){fn();return}b.dataset.sure=1;b.textContent="Sure?";setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3000)}:fn;return b}
 function payOrder(){const c=$("orderCard"),m=money();c.hidden=d.income==null;if(c.hidden)return;const o=$("order");o.textContent="";
@@ -331,7 +353,13 @@ const total=p*n;if(total<a){o.textContent="Those payments don't cover what you b
 let lo=0,hi=5;for(let i=0;i<80;i++){const r=(lo+hi)/2,pv=r?p*(1-Math.pow(1+r,-n))/r:total;pv>a?lo=r:hi=r}const m=lo*100;
 o.textContent="You pay back "+R(Math.round(total))+". That's "+R(Math.round(total-a))+" on top, or about "+m.toFixed(1)+"% a month with fees included."+(m>5?" That is high. Ask for a written breakdown before you sign, and check the lender is registered.":"")}
 $("lAmt").oninput=$("lPay").oninput=$("lN").oninput=loan;loan();
-function render(){const m=money();extras();jar();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"");$("welcomeSub").textContent="Welcome to Money Sorted, your money friend.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
+const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
+function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
+box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
+function mySun(m){const box=$("mySun"),ul=$("myLegend");ul.textContent="";if(!d.income){box.textContent="";box.className="";return}
+const vals=[sum(d.bills,b=>b.amt),sum(d.debts,x=>x.pay),Math.round(m.aside+m.save),Math.round(m.spent+(m.jarred||0)),Math.max(0,Math.round(m.left))];sunDial(box,vals,String(m.c.days),m.c.days===1?"day to payday":"days to payday");
+["Bills","Debts","Put aside","Spent","Left"].forEach((n,i)=>{const li=document.createElement("li"),c=document.createElement("i"),t=document.createElement("span"),v=document.createElement("b");c.style.background=SUN[i];t.textContent=n;v.textContent=i===4&&m.left<0?"over by "+R(Math.ceil(-m.left)):R(vals[i]);li.append(c,t,v);ul.append(li)})}
+function render(){const m=money();mySun(m);extras();jar();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"");$("welcomeSub").textContent="Welcome to Money Sorted, your money friend.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
 if(d.income==null){$("daily").textContent="Let's get started";$("daily").classList.add("wait");$("why").textContent="Answer Dawn below and your number appears."}else{$("daily").classList.remove("wait");$("daily").textContent=R(Math.max(0,Math.floor(m.left/m.c.days)));
 $("why").textContent=m.left<0?"You're "+R(-m.left)+" over before payday. Food, home and safe transport come first.":"A day until payday, "+m.c.next.toLocaleDateString("en-ZA",{day:"numeric",month:"long"})+". Based on what you've told me."}
 $("calc").hidden=d.income==null;const mt=$("math");mt.textContent="";
@@ -578,7 +606,7 @@ $("lockWipe").onclick=()=>{const b=$("lockWipe");if(!b.dataset.sure){b.dataset.s
 if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can't lock the app."}lockUI();
 const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
 if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures and recent chat are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
-render();voice();talker();
+sunDial($("demoSun"),[5600,1800,600,2150,1850],"R185","a day for 10 days");render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
