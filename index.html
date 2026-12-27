@@ -338,7 +338,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div id="demoBar" hidden><span>Demo · made-up figures</span><a href="./">Exit demo</a></div>
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
 <div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><canvas id="warp" aria-hidden="true"></canvas>
-<div class="bt"><p class="w1">You're most welcome</p><p class="w2">Welcome to your <em>financial freedom.</em></p><p class="w3">Your AI money assistant · Made in South Africa</p><button type="button" id="bootGo"><span>Let's get started</span></button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
+<div class="bt"><p class="w1">Money Sorted</p><p class="w2">Welcome to your <em>financial freedom.</em></p><p class="w3">Your AI money assistant · Made in South Africa</p><button type="button" id="bootGo"><span>Let's get started</span></button><button type="button" id="bootApp" hidden>I've done this. Open my app</button></div>
 <button type="button" id="bootSkip">Skip</button></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
@@ -505,7 +505,7 @@ box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="tr
 function mySun(m){const box=$("mySun"),ul=$("myLegend");ul.textContent="";if(!d.income){box.textContent="";box.className="";return}
 const vals=[sum(d.bills,b=>b.amt),sum(d.debts,x=>x.pay),Math.round(m.aside+m.save),Math.round(m.spent+(m.jarred||0)),Math.max(0,Math.round(m.left))];sunDial(box,vals,String(m.c.days),m.c.days===1?"day to payday":"days to payday");
 ["Bills","Debts","Put aside","Spent","Left"].forEach((n,i)=>{const li=document.createElement("li"),c=document.createElement("i"),t=document.createElement("span"),v=document.createElement("b");c.style.background=SUN[i];t.textContent=n;v.textContent=i===4&&m.left<0?"over by "+R(Math.ceil(-m.left)):R(vals[i]);li.append(c,t,v);ul.append(li)})}
-function render(){const m=money();mySun(m);extras();jar();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"");$("welcomeSub").textContent="Welcome to Money Sorted, your money friend.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
+function render(){const m=money();mySun(m);extras();jar();payOrder();$("welcome").textContent="Hello"+(d.name?", "+d.name:"");$("welcomeSub").textContent="Your money friend is here.";$("safeCard").classList.toggle("open",d.income==null);$("peek").hidden=d.income==null;$("peek").textContent="Show my money";
 if(d.income==null){$("daily").textContent="Let's get started";$("daily").classList.add("wait");$("why").textContent="Answer Dawn below and your number appears."}else{$("daily").classList.remove("wait");$("daily").textContent=R(Math.max(0,Math.floor(m.left/m.c.days)));
 $("why").textContent=m.left<0?"You're "+R(-m.left)+" over before payday. Food, home and safe transport come first.":"A day until payday, "+m.c.next.toLocaleDateString("en-ZA",{day:"numeric",month:"long"})+". Based on what you've told me."}
 $("calc").hidden=d.income==null;const mt=$("math");mt.textContent="";
@@ -678,9 +678,9 @@ function mic(box,input,set){const b=btn("Talk",()=>{input.focus();if(!vox){liste
 function draw(){const w=$("wiz");w.textContent="";
 const head=el("div",null,"wtop");if(step>0&&step<8){head.append(btn("Back",()=>go2step(step-1)),el("span",step+" of 7","m"))}w.append(head);
 const h=t=>w.append(el("h2",t)),p=(t,c)=>w.append(el("p",t,c)),next=(label,fn)=>{const b=btn(label,fn||(()=>go2step(step+1)));b.className="primary";w.append(b)};
-if(step===0){h("Welcome. Before we start.");p("I'm Dawn, a helper for tracking your money.");p("I am not a financial advisor or debt counsellor, and I am not regulated. What I show is not advice. You make the decisions.");p("I can get things wrong, so check your numbers. What you save stays in this browser. The mic uses your phone's voice recognition, which may send your voice to Apple or Google.","m");next("OK, I understand")}
+if(step===0){h("Before we start.");p("I'm Dawn, a helper for tracking your money.");p("I am not a financial advisor or debt counsellor, and I am not regulated. What I show is not advice. You make the decisions.");p("I can get things wrong, so check your numbers. What you save stays in this browser. The mic uses your phone's voice recognition, which may send your voice to Apple or Google.","m");next("OK, I understand")}
 else if(step===1){h("What should I call you?");w.append(field("Your first name",draft.name,"text","First name",v=>draft.name=v));next("Next")}
-else if(step===2){h("Hello"+(draft.name.trim()?", "+draft.name.trim():"")+". Welcome to your freedom.");p("What are your goals? Tap all that fit, then Next.");
+else if(step===2){h("Hello"+(draft.name.trim()?", "+draft.name.trim():"")+".");p("What are your goals? Tap all that fit, then Next.");
 const g=el("div",null,"choices");for(const n of GOALS.concat("Something else")){const on=n==="Something else"?draft.other:draft.goals.includes(n);
 const btnG=btn((on?"✓ ":"")+n,()=>{if(n==="Something else")draft.other=!draft.other;else draft.goals=on?draft.goals.filter(x=>x!==n):[...draft.goals,n];draw()});btnG.setAttribute("aria-pressed",String(on));g.append(btnG)}w.append(g);
 if(draft.other){const f=field("Tell me your other goal",draft.custom,"text","Type it, or tap Talk",v=>draft.custom=v);w.append(f);mic(w,f.querySelector("input"),v=>draft.custom=v)}
