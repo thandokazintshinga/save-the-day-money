@@ -373,6 +373,10 @@ body.landing main{max-width:none!important;padding:0!important}
 @media (prefers-reduced-motion:no-preference){.hphone{animation:turn 9s cubic-bezier(.45,.05,.35,1) infinite}}
 @keyframes turn{0%{transform:rotateY(-20deg) rotateX(4deg)}30%{transform:rotateY(14deg) rotateX(3deg)}55%{transform:rotateY(-14deg) rotateX(4deg)}100%{transform:rotateY(340deg) rotateX(4deg)}}
 @media (min-width:900px){.stage3d{width:290px;margin:0}}
+.stage3d{width:min(190px,50vw);margin:14px 0 4vh}.stage3d::after{display:none}
+.hscreen{min-height:0!important;height:min(330px,40vh);gap:7px;padding:10px 12px 12px;border-radius:30px}.face{border-radius:36px}.edge{border-radius:36px}.face.front{padding:6px}
+.molo{font-size:1.45rem!important}.hme,.hask{font-size:.68rem!important}.hbot{font-size:.74rem!important}.hsafe{padding:8px 12px}.hsafe b{font-size:1.7rem!important}.hisle{width:56px;height:16px;margin-bottom:2px}.face.back b{font-size:2.4rem}.lens{width:30px;height:30px;top:16px;left:16px}.lens.l2{top:52px}
+@media (min-width:900px){.stage3d{width:230px;margin:0}.hscreen{height:min(440px,58vh)}}
 </style>
 </head>
 <body>
@@ -606,29 +610,31 @@ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1
 float seg(float x,vec2 a,vec2 b){return mix(a.y,b.y,clamp((x-a.x)/(b.x-a.x),0.,1.));}
 float mount(float x){float y=0.;if(x<-.62)y=0.;else if(x<-.34)y=seg(x,vec2(-.62,0.),vec2(-.34,.075));else if(x<-.17)y=seg(x,vec2(-.34,.075),vec2(-.17,.09));else if(x<-.075)y=seg(x,vec2(-.17,.09),vec2(-.075,.205));else if(x<-.03)y=seg(x,vec2(-.075,.205),vec2(-.03,.285));else if(x<.025)y=seg(x,vec2(-.03,.285),vec2(.025,.292));else if(x<.065)y=seg(x,vec2(.025,.292),vec2(.065,.2));else if(x<.19)y=seg(x,vec2(.065,.2),vec2(.19,.085));else if(x<.4)y=seg(x,vec2(.19,.085),vec2(.4,.062));else y=seg(x,vec2(.4,.062),vec2(.72,0.));return y;}
 vec3 skyCol(vec2 d,float asp){float y=max(d.y,0.);vec3 c=mix(vec3(1.,.80,.56),vec3(.86,.66,.68),smoothstep(0.,.1,y));c=mix(c,vec3(.42,.55,.76),smoothstep(.07,.26,y));c=mix(c,vec3(.10,.19,.36),smoothstep(.22,.6,y));
-float s=length((d-vec2(-asp*.26,.045))*vec2(1.,1.25));c+=vec3(1.,.66,.36)*exp(-s*7.)*.55;c=mix(c,vec3(1.,.95,.82),smoothstep(.028,.022,s));return c;}
+float s=length((d-vec2(asp<1.?-asp*.30:asp*.06,.045))*vec2(1.,1.25));c+=vec3(1.,.66,.36)*exp(-s*7.)*.55;c=mix(c,vec3(1.,.95,.82),smoothstep(.028,.022,s));return c;}
 vec3 clouds(vec3 c,vec2 d){if(d.y<=.012)return c;vec2 q=vec2(d.x/(d.y+.22),1./(d.y+.22))*vec2(1.25,1.9);float t=T*.045;
 float w=fbm(q*1.3+vec2(t*1.6,0.));float m=fbm(q+vec2(t*2.4,t*.3)+w*.9);float a=smoothstep(.46,.82,m)*smoothstep(.012,.09,d.y);
 float lit=fbm(q+vec2(t*2.4-.12,t*.3+.16)+w*.9);vec3 col=mix(vec3(.47,.45,.62),vec3(1.,.84,.71),clamp(.55+(m-lit)*3.2,0.,1.));col=mix(col,vec3(1.,.72,.52),smoothstep(.24,.03,d.y)*.6);return mix(c,col,a*.92);}
-void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y,hz=.40;vec2 d=vec2((uv.x-.5)*asp,uv.y-hz);
-float mx=asp<1.?asp*.31:asp*.27,k=asp<1.?.62:1.;float m=mount((d.x-mx)/k)*k*1.02;m+=m>0.?(fbm(vec2(d.x*38.,3.))-.5)*.022*smoothstep(0.,.08,m):0.;
-vec3 c;if(d.y>=0.){c=clouds(skyCol(d,asp),d);
+float sunX(float asp){return asp<1.?-asp*.30:asp*.06;}
+float sea(vec2 p,float far){float v=0.,a=1.,f=1.;mat2 m=mat2(.80,.60,-.60,.80);for(int i=0;i<5;i++){float keep=1./(1.+far*far*f*f*.0016);vec2 q=p*f+vec2(T*(.35+.09*float(i)),T*.22);float w=1.-abs(2.*n(q*vec2(.7,1.25))-1.);v+=a*w*w*keep;a*=.52;f*=1.9;p=m*p;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y,hz=.42;vec2 d=vec2((uv.x-.5)*asp,uv.y-hz);
+float mx=asp<1.?asp*.31:asp*.28,k=asp<1.?.58:.92;float m=mount((d.x-mx)/k)*k;m+=m>0.?(fbm(vec2(d.x*38.,3.))-.5)*.022*smoothstep(0.,.08,m):0.;
+vec3 c;if(d.y>=0.){c=clouds(skyCol(d,asp),d);float sd=length((d-vec2(sunX(asp),.045))*vec2(1.,1.15));c=mix(c,vec3(1.,.90,.66),smoothstep(.028,.021,sd));c+=vec3(1.,.70,.38)*exp(-sd*24.)*.35;
  if(d.y<m){float r=fbm(d*vec2(26.,48.)),face=fbm(d*vec2(70.,22.)+r*3.);vec3 rock=mix(vec3(.17,.17,.29),vec3(.33,.27,.36),r);rock=mix(rock,vec3(.62,.44,.42),smoothstep(.55,.8,face)*smoothstep(.1,.26,d.y/k)*.6);rock=mix(rock,vec3(.10,.17,.17),smoothstep(.11,.02,d.y/k));c=mix(rock,vec3(.82,.64,.66),.24+.35*smoothstep(.07,0.,d.y));}
-}else{float depth=-d.y;float z=1./(depth+.025);float rip=fbm(vec2(d.x*z*2.2+T*.12,z*3.-T*.55))-.5;vec2 rd=vec2(d.x+rip*.035,depth*.75+rip*.05*smoothstep(0.,.2,depth));
- c=clouds(skyCol(rd,asp),rd)*vec3(.66,.74,.82);if(mount((rd.x-mx)/k)*k>rd.y+.004&&depth<.11)c=mix(c,vec3(.2,.2,.31),.55);
- float g=exp(-pow((d.x+asp*.26)/(.03+depth*.55),2.));c+=vec3(1.,.74,.45)*g*smoothstep(.55,.95,fbm(vec2(d.x*z*9.,z*14.-T*2.)))*.95;
- c=mix(c,vec3(.05,.16,.22),smoothstep(.04,.3,depth)*.55);
- float shore=uv.y-(.13+.022*sin(d.x*4.+T*.5)+.035*d.x/asp+(fbm(vec2(d.x*6.,T*.15))-.5)*.03);float run=.022*sin(T*.7+d.x*2.);
- if(shore<run){vec3 sand=mix(vec3(.17,.12,.11),vec3(.43,.31,.24),fbm(uv*R*.09)*.35+smoothstep(0.,.13,uv.y)*.65);sand=mix(sand,c*.8,smoothstep(-.05,run,shore)*.55);c=sand;}
- float foam=smoothstep(.016,0.,abs(shore-run))*(.45+.55*fbm(vec2(d.x*40.,T)));c=mix(c,vec3(.97,.93,.9),foam*.85);
- c=mix(c,vec3(1.,.8,.6),smoothstep(.02,0.,depth)*.45);}
-c*=1.-.18*dot(uv-.5,uv-.5)*2.;c+=(h(uv*R+fract(T))-.5)*.022;gl_FragColor=vec4(c,1.);}`;
+}else{vec3 ray=normalize(vec3(d.x,d.y-.0015,1.));float dist=1.6/max(-ray.y,.001);dist=min(dist,400.);vec2 p=vec2(ray.x*dist,ray.z*dist)*vec2(.55,.8);
+ float e=.06+dist*.004,far=dist*.11;float h0=sea(p,far),hx=sea(p+vec2(e,0.),far),hz2=sea(p+vec2(0.,e),far);float amp=.125;
+ vec3 nor=normalize(vec3(-(hx-h0)*amp/e,1.,-(hz2-h0)*amp/e));vec3 rf=reflect(ray,nor);rf.y=abs(rf.y)+.008;vec2 rd=vec2(rf.x,rf.y)/max(rf.z,.25);
+ vec3 refl=clouds(skyCol(rd,asp),rd);if(mount((rd.x-mx)/k)*k>rd.y)refl=mix(refl,vec3(.22,.20,.31),.75);
+ float fr=.04+.96*pow(1.-max(dot(nor,-ray),0.),4.);vec3 deep=mix(vec3(.015,.09,.13),vec3(.05,.19,.22),clamp(h0*.55,0.,1.));
+ c=mix(deep,refl,clamp(fr*.95,0.,.92));
+ vec3 sun=normalize(vec3(sunX(asp),.05,1.));float sp=max(dot(reflect(ray,nor),sun),0.);c+=vec3(1.,.72,.42)*(pow(sp,220.)*1.5+pow(sp,36.)*.22);
+ c=mix(c,vec3(.93,.72,.62),smoothstep(12.,160.,dist)*.6);}
+c=pow(c,vec3(1.03));c*=1.-.22*dot(uv-.5,uv-.5)*2.;c+=(h(uv*R+fract(T))-.5)*.018;gl_FragColor=vec4(c,1.);}`;
 const make=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s},pr=gl.createProgram();
 gl.attachShader(pr,make(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,make(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
 const uR=gl.getUniformLocation(pr,"R"),uT=gl.getUniformLocation(pr,"T");let last=0;
 const draw=ms=>{if($("intro").hidden){setTimeout(()=>requestAnimationFrame(draw),300);return}if(!still&&ms-last<32){requestAnimationFrame(draw);return}last=ms;
-const k=Math.min(devicePixelRatio||1,1.25),w=Math.round(cv.clientWidth*k),hh=Math.round(cv.clientHeight*k);if(w&&(cv.width!==w||Math.abs(cv.height-hh)>120)){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}
+const k=Math.min(devicePixelRatio||1,1.3),w=Math.round(cv.clientWidth*k),hh=Math.round(cv.clientHeight*k);if(w&&(cv.width!==w||Math.abs(cv.height-hh)>120)){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}
 gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,still?20:ms/1000+20);gl.drawArrays(gl.TRIANGLES,0,3);if(!still)requestAnimationFrame(draw)};requestAnimationFrame(draw);if(still)setTimeout(()=>requestAnimationFrame(draw),400)}
 // turn the phone with a finger or mouse; it carries on by itself
 function spinPhone(){const stage=document.querySelector(".stage3d"),ph=document.querySelector(".hphone");let x0=null;
