@@ -464,6 +464,13 @@ body.landing main{max-width:none!important;padding:0!important}
 #fcBody{display:flex;flex-direction:column;gap:12px}#fcBody p{margin:0}.bal{display:flex;gap:8px;flex-wrap:wrap}.bal input{flex:1;min-width:180px}
 .danger{display:flex;flex-direction:column;gap:8px;border:1px solid #e08a6d!important;background:rgba(224,138,109,.12)!important;border-radius:18px}div.danger{padding:14px}.danger b{font-size:1.05rem}.danger button{max-width:100%}.bal button{width:100%}#fcBody .ok{color:#9fd3b0}
 .fcline{display:flex;flex-direction:column}.tl{display:flex;gap:12px;width:100%;margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.tl b{flex:none;width:92px;font-weight:600}.tl span{white-space:pre-line;color:var(--mute);overflow-wrap:anywhere}.tl.red b{color:#f0a58a}
+#call{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 20%,#1c2442,#070b16 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}#call[hidden]{display:none}
+#call .cname{font:italic 400 2rem var(--serif,Georgia,serif);color:#f4efe6;margin:0}
+#orbBtn{width:160px;height:160px;min-height:160px;flex:none;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#fff3d2,#e2b873 45%,#7a5630 100%);box-shadow:0 0 60px rgba(226,184,115,.35)}
+#call[data-state=hear] #orbBtn{animation:breathe 1.8s ease-in-out infinite}#call[data-state=speak] #orbBtn{animation:breathe .7s ease-in-out infinite}#call[data-state=think] #orbBtn{opacity:.6;animation:breathe 1s linear infinite}
+@keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 100px rgba(226,184,115,.6)}}@media (prefers-reduced-motion:reduce){#orbBtn{animation:none!important}}
+#callState{margin:6px 0 0;color:#dcc391;font-size:.95rem}#callYou{margin:0;color:#9aa3ba;font-size:.95rem;max-width:520px}#callHer{margin:0;color:#f4efe6;font-size:1.15rem;line-height:1.45;max-width:520px;white-space:pre-line;max-height:26vh;overflow-y:auto}
+#callEnd{min-width:140px}#call .cnote{margin:0;font-size:.72rem;color:#6f7892;max-width:320px}#callHome{width:100%}
 </style>
 </head>
 <body>
@@ -510,6 +517,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <section class="card" id="limits" hidden><h2>Your limits</h2><div id="limitRows"></div></section>
 <section class="card" id="challenge" hidden><h2>This week</h2><p id="chText"></p><progress id="chBar" max="3" value="0" aria-label="Challenge progress"></progress></section>
 <button type="button" id="talkHome" aria-label="Talk to Dawn"><span>Ask Dawn anything…</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+<button type="button" id="callHome">🎙 Talk with Dawn</button>
 <button type="button" id="budgetBtn">Your budget</button>
 <button type="button" id="growBtn">Your money, while you sleep</button>
 <button type="button" id="storyBtn">Our story in pictures</button>
@@ -558,6 +566,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <p class="m">Nothing is sent until you press send in your email app. They can say no. Get any deal in writing before you pay differently, and keep paying what you can.</p>
 <button type="button" id="dealClose">Close</button></div></div>
 <div id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><h2 id="lockTitle">Money Sorted is locked</h2><p class="m" id="lockWhy">Prove it's you to open it.</p><button type="button" id="unlock">Unlock</button><button type="button" id="lockWipe">I can't unlock it</button></div></div>
+<div id="call" hidden role="dialog" aria-modal="true" aria-label="Talking with Dawn"><p class="cname">Dawn</p><button type="button" id="orbBtn" aria-label="Talk"><i></i></button><p id="callState" role="status"></p><p id="callYou"></p><p id="callHer"></p><button type="button" id="callEnd">End</button><p class="cnote">Your phone's voice service turns speech into text. Dawn's words are also saved in Chat.</p></div>
 <div id="listen" hidden role="status"><div class="sheet">
 <div id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p id="lTitle"></p><p id="lText" class="m"></p><button type="button" id="lBtn"></button></div>
@@ -840,10 +849,33 @@ if(c["Sent to people"]>500)tips.push([1,"You send about "+R(c["Sent to people"])
 tips.sort((a,b)=>b[0]-a[0]);bot(tips.length?tips.slice(0,3).map((x,i)=>(i+1)+". "+x[1]).join("\n")+"\nWhich one will you try this week?":"I don't see an easy cut. Let's plan your payday instead.",tap("Make my plan",()=>{show("plan");scrollTo(0,0)}))}
 function voiceMenu(){bot("How should I talk to you?",...Object.entries(VOICES).map(([k,[label]])=>tap(label,()=>{d.vibe=k;store();me(label);bot(VOICES[k][1]+" What shall we look at?")})),...(d.shareStmt?[tap("Stop using my statement totals",()=>{d.shareStmt=false;store();bot("Done. Your totals stay on this phone.")})]:[]))}
 function greet(){if(d.greeted||!d.onb)return;d.greeted=true;store();bot("Welcome"+first()+". Let's start with how your money moves.\nUpload your bank statement, or just tell me what you spent.",tap("Upload statement",upload),tap("I'll tell you",()=>{bot("Go ahead. For example: spent 80 on takeaways.");$("box").focus()}),tap("How I talk",voiceMenu))}
-const steps=[["Upload statement",upload],["Where does it go?",()=>{me("Where does my money go?");where()}],["Help me save",()=>{me("Help me save");save()}],["How Dawn talks",voiceMenu]];
+const steps=[["🎙 Talk with Dawn",()=>call.start()],["Upload statement",upload],["Where does it go?",()=>{me("Where does my money go?");where()}],["Help me save",()=>{me("Help me save");save()}],["How Dawn talks",voiceMenu]];
 function bar(box){for(const [l,fn] of steps)box.append(tap(l,fn))}
 function init(){$("stmtFile").addEventListener("change",()=>{const f=$("stmtFile").files[0];if(f&&fromChat){$("chat").querySelectorAll(".qa").forEach(x=>x.remove());me("📎 "+f.name.replace(/\d{5,}/g,"").slice(0,40));bot("Thank you for uploading your document"+first()+". "+tone()+"\nI'm reading it on your phone now…");$("live").textContent="Reading your statement on this phone…"}});$("stmtBtn").addEventListener("click",()=>{fromChat=false});for(const b of $("tabs").children)if(b.dataset.v==="chat")b.addEventListener("click",greet);$("talkHome").addEventListener("click",greet)}
 return{init,done,failed,upload,greet,bar}})();
+// talking with Dawn: you speak, she answers out loud, then listens again
+const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0;const synth=window.speechSynthesis;
+const set=(st,text)=>{state=st;$("call").dataset.state=st;$("callState").textContent=text};
+const idle=()=>set("idle","Tap the circle to talk");
+function voiceFor(){const v=synth.getVoices();return v.find(x=>x.lang==="en-ZA")||v.find(x=>/en-GB/i.test(x.lang)&&/female|serena|kate|martha|libby|sonia/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+function speak(text){return new Promise(done=>{if(!synth){done();return}const clean=spoken(text).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,""),parts=(clean.match(/[^.!?\n]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean);if(!parts.length){done();return}
+synth.cancel();const v=voiceFor();let left=parts.length,over=false;const end=()=>{if(!over){over=true;clearTimeout(guard);done()}},guard=setTimeout(end,clean.length*110+4000);
+for(const part of parts){const u=new SpeechSynthesisUtterance(part);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-ZA";u.rate=1.02;u.onend=u.onerror=()=>{if(--left<=0)end()};synth.speak(u)}})}
+async function answer(text){const mine=turn;set("think","Thinking…");$("callYou").textContent=text;$("callHer").textContent="";
+await handle(text);if(!on||mine!==turn)return;const i=d.chat.map(c=>c.who).lastIndexOf("me"),reply=d.chat.slice(i+1).filter(c=>c.who==="bot").map(c=>c.text).join("\n");
+$("callHer").textContent=reply;set("speak","Dawn is talking. Tap to interrupt.");await speak(reply);if(on&&mine===turn)listen_()}
+function listen_(){if(!on)return;if(!mic){set("idle","This browser can't hear you. Try Chrome or Safari.");return}heard="";set("hear","I'm listening…");mic.start().catch(idle)}
+function setup(){mic=browserMic();if(!mic)return;
+mic.onPartial(({text})=>{if(state!=="hear")return;$("callYou").textContent=text;$("callHer").textContent="";clearTimeout(timer);timer=setTimeout(()=>mic.stop(),2800)});
+mic.onFinal(({text})=>{heard=text});
+mic.onState(({state:x})=>{if(x!=="idle")return;clearTimeout(timer);const t=heard.trim();heard="";if(!on||state!=="hear")return;if(t)answer(t);else idle()});
+mic.onError(err=>{if(!on)return;if(err==="not-allowed"||err==="service-not-allowed")setTimeout(()=>set("idle","Allow the microphone for this website, then tap the circle."),0)})}
+function start(){if(vox&&vox.on)vox.api.stop();listen(null);on=true;turn++;$("call").hidden=false;$("callYou").textContent="";$("callHer").textContent="";
+if(synth){synth.cancel();synth.speak(new SpeechSynthesisUtterance(" "));synth.getVoices()}if(!mic)setup();listen_()}
+function end(){on=false;turn++;clearTimeout(timer);state="idle";if(synth)synth.cancel();if(mic)mic.stop();$("call").hidden=true}
+function tap(){if(state==="hear")mic.stop();else if(state==="speak"){turn++;synth.cancel();listen_()}else if(state==="idle")listen_()}
+return{start,end,tap}})();
+document.addEventListener("click",e=>{const t=e.target.closest("#orbBtn,#callEnd,#callHome");if(!t)return;if(t.id==="orbBtn")call.tap();else if(t.id==="callEnd")call.end();else{$("tabs").querySelector("[data-v=chat]").click();call.start()}});
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
