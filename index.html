@@ -313,12 +313,29 @@ body.landing main{max-width:none!important;padding:0!important}
 .demo-link{color:var(--ink);font-size:.9rem;opacity:.85}#demoBtn{text-align:center}
 #demoBar{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed #f0b44c;border-radius:999px;padding:9px 16px;margin-bottom:10px;font:400 .72rem MonoLabel,monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a}#demoBar[hidden]{display:none}#demoBar a{color:var(--ink)}
 .bar-row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:.85rem}.bar-row span{width:74px;color:var(--mute)}.bar-row i{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.bar-row b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ffd27a,#e86c52)}.bar-row em{font-style:normal;width:64px;text-align:right;font-variant-numeric:tabular-nums}
+/* opening sequence */
+#boot{position:fixed;inset:0;z-index:80;background:#050810;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .4s,transform .4s}#boot[hidden]{display:none}#boot.out{opacity:0;transform:scale(1.15);pointer-events:none}body.booting{overflow:hidden}
+#warp{position:absolute;inset:0;width:100%;height:100%}.bt{position:relative;z-index:1;padding:0 22px;width:100%;max-width:900px;pointer-events:none}.bt p{margin:0;font-family:var(--disp);color:#f4efe6;text-shadow:0 0 30px rgba(5,8,16,.9),0 0 12px rgba(5,8,16,.9)}
+.bt .w1{font:400 .8rem MonoLabel,monospace;letter-spacing:.3em;text-transform:uppercase;color:#ffd27a}.bt .w2{font-weight:300;font-size:clamp(3rem,13vw,7.4rem);line-height:.98;letter-spacing:-.05em;margin:14px 0}
+.bt .w2 em{font-style:normal;background:linear-gradient(95deg,#ffe2a8,#f6a15c 55%,#e86c52);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}.bt .w3{font:400 .75rem MonoLabel,monospace;letter-spacing:.22em;text-transform:uppercase;color:#98a2b8}
+#bootGo{pointer-events:auto;position:relative;margin-top:44px;background:linear-gradient(100deg,#ffd27a,#f28c5c);color:#1a0f08;border:0;font-weight:700;font-size:1.15rem;padding:18px 44px;box-shadow:0 0 50px rgba(246,160,90,.55)}
+#bootGo::before{content:"";position:absolute;right:100%;top:50%;width:60vw;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,#ffd27a);opacity:0}
+#bootSkip{position:absolute;z-index:2;right:16px;top:16px;font-size:.8rem}
+.w1,.w2,.w3{animation:hit .5s cubic-bezier(.1,.9,.2,1) both}.w1{animation-delay:.9s}.w2{animation-delay:1.1s}.w3{animation-delay:1.45s}
+#bootGo{animation:train .55s cubic-bezier(.05,.9,.1,1) 2.1s both}#bootGo::before{animation:trail .7s ease-out 2.1s both}
+#boot.done .w1,#boot.done .w2,#boot.done .w3,#boot.done #bootGo{animation:none}
+@keyframes hit{from{opacity:0;transform:scale(1.5);filter:blur(14px)}}
+@keyframes train{0%{opacity:0;transform:translateX(120vw) skewX(-28deg);filter:blur(8px)}70%{opacity:1;transform:translateX(-14px) skewX(8deg);filter:blur(0)}100%{opacity:1;transform:none}}
+@keyframes trail{0%,30%{opacity:.9}100%{opacity:0;width:0}}
 </style>
 </head>
 <body>
 <main>
 <div id="demoBar" hidden><span>Demo · made-up figures</span><a href="./">Exit demo</a></div>
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
+<div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><canvas id="warp" aria-hidden="true"></canvas>
+<div class="bt"><p class="w1">Welcome to</p><p class="w2">your most innovative <em>AI.</em></p><p class="w3">Made in South Africa</p><button type="button" id="bootGo"><span>Let's get started</span></button></div>
+<button type="button" id="bootSkip">Skip</button></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
 <header class="space"><canvas id="orb" aria-hidden="true"></canvas>
@@ -459,6 +476,19 @@ addEventListener("pointermove",e=>{tilt=(e.clientY/innerHeight-.5)*.5},{passive:
 const ring=$("ring"),T=72,on=+ring.dataset.on;let ticks="";for(let i=0;i<T;i++){const a2=i/T*360,lit=i<T*on;ticks+='<line x1="100" y1="6" x2="100" y2="'+(lit?26:20)+'" transform="rotate('+a2+' 100 100)" style="stroke:'+(lit?"hsl("+(18+i/T*34)+" 92% 64%)":"rgba(255,255,255,.14)")+';animation-delay:'+(i*14)+'ms"/>'}ring.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 200 200" aria-hidden="true">'+ticks+'</svg>');
 const show=el=>{el.classList.add("in");for(const n of el.querySelectorAll(".count")){const to=+n.dataset.to,pre=n.dataset.pre||"";if(still)continue;let st;const step=ms=>{st=st||ms;const q=Math.min(1,(ms-st)/1300);n.textContent=pre+Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 if(still||!("IntersectionObserver" in window))document.querySelectorAll("#intro .rv").forEach(show);else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll("#intro .rv").forEach(x=>io.observe(x))}}
+// opening sequence: warp of dots, the welcome, then the button arrives at speed
+function boot(){const q=new URLSearchParams(location.search),el=$("boot");let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
+if(!q.has("intro")&&(seen||d.onb||DEMO))return;try{sessionStorage.setItem("ms-boot","1")}catch(e){}
+el.hidden=false;document.body.classList.add("booting");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;if(still)el.classList.add("done");
+const done=()=>{el.classList.add("out");document.body.classList.remove("booting");setTimeout(()=>{el.hidden=true},450)};
+$("bootSkip").onclick=done;$("bootGo").onclick=()=>{done();if(!DEMO&&!$("intro").hidden)$("go").click()};
+el.onclick=e=>{if(e.target===el||e.target.id==="warp")el.classList.add("done")};
+if(still)return;const cv=$("warp"),c=cv.getContext("2d"),P=Array.from({length:520},()=>({a:Math.random()*6.283,r:Math.random(),v:.4+Math.random(),h:18+Math.random()*34}));let t0,last;
+const step=ms=>{if(el.hidden)return;t0=t0||ms;const t=(ms-t0)/1000,dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}c.setTransform(k,0,0,k,0,0);
+c.fillStyle="rgba(5,8,16,.32)";c.fillRect(0,0,w,h);const speed=t<1.2?1.5:Math.max(.12,1.5-(t-1.2)*1.6),M=Math.hypot(w,h)/2;
+for(const p of P){const before=p.r;p.r+=dt*speed*p.v*(.15+p.r);if(p.r>1){p.r=.02+Math.random()*.1;p.a=Math.random()*6.283;continue}const x=w/2+Math.cos(p.a)*p.r*M,y=h/2+Math.sin(p.a)*p.r*M,x0=w/2+Math.cos(p.a)*before*M*(speed>.6?.86:1),y0=h/2+Math.sin(p.a)*before*M*(speed>.6?.86:1);
+c.strokeStyle="hsla("+p.h+",95%,68%,"+Math.min(1,.25+p.r)+")";c.lineWidth=.6+p.r*2.2;c.lineCap="round";c.beginPath();c.moveTo(x0,y0);c.lineTo(x+.5,y);c.stroke()}
+requestAnimationFrame(step)};requestAnimationFrame(step)}
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
@@ -716,7 +746,7 @@ if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can'
 const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
 if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures and recent chat are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
 space();if(DEMO){$("demoBar").hidden=false;for(const id of ["redo","save1","load1","wipe","lockOn","logout","lockMsg","demoBtn"])if($(id))$(id).style.display="none";document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;$("wiz").hidden=true;show("home")}
-render();voice();talker();
+boot();render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
