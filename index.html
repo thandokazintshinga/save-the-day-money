@@ -335,6 +335,16 @@ body.landing main{max-width:none!important;padding:0!important}
 #app{touch-action:pan-y}
 @media (prefers-reduced-motion:no-preference){.view.from-right{animation:fromR .28s ease-out}.view.from-left{animation:fromL .28s ease-out}}
 @keyframes fromR{from{opacity:.2;transform:translateX(46px)}}@keyframes fromL{from{opacity:.2;transform:translateX(-46px)}}
+.p-grow{background:url(img/grow.jpg) center/cover!important}.pic.p-grow{height:340px;min-height:340px;max-width:440px;margin:0 auto;width:100%}
+.shot.grow{background:linear-gradient(0deg,rgba(7,11,20,.9),rgba(7,11,20,0) 50%),url(img/grow.jpg) center 30%/cover}.shot.grow p{color:#dfe4f0;max-width:420px}
+.steps{margin:0;padding-left:20px}.steps li{padding:6px 0;font-size:.92rem}
+#growCalc label{font-size:.85rem;color:var(--mute);margin-top:6px}#growCalc input{width:100%;box-sizing:border-box}#gYrs{accent-color:#f0b44c}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px 4px;font-size:.8rem}.seg button[aria-pressed="true"]{background:#f0b44c;color:#1a0f08;border-color:#f0b44c}
+#gChart svg{width:100%;display:block}.key{display:flex;gap:16px;font-size:.75rem;color:var(--mute);margin-top:6px}.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#ladder details{border-top:1px solid var(--line);padding:11px 0}#ladder summary{cursor:pointer;display:flex;align-items:center;gap:10px}#ladder p{color:var(--mute);font-size:.9rem;margin-top:8px}
+.lv{font:400 .65rem MonoLabel,monospace;text-transform:uppercase;font-style:normal;border-radius:999px;padding:4px 8px;width:66px;text-align:center;flex:none}.l1{background:rgba(143,179,165,.22);color:#a9d3c2}.l2{background:rgba(240,180,76,.2);color:#ffd27a}.l3{background:rgba(242,140,92,.22);color:#ffae86}.l4{background:rgba(232,108,82,.34);color:#ffb3a3}
+#scam a{color:#ffd27a}#tabs button{font-size:.72rem;padding:6px 0}
+#tabs{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px}#tabs button{min-width:0;overflow:hidden}
 </style>
 </head>
 <body>
@@ -357,6 +367,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div class="shot speak rv"><div><span class="tag">Dawn writes, you send</span><h3>Speak up.</h3></div></div>
 <div class="shot breathe rv"><div><span class="tag">Before the numbers</span><h3>Breathe.</h3></div></div>
 
+<div class="shot grow rv"><div><span class="tag">While you sleep</span><h3>Grow.</h3><p>See what small monthly amounts could become, and which choices are riskier.</p></div></div>
 <div class="story rv"><h3>No judging.<br>No lending.</h3></div>
 <div class="shot steps rv"><div><span class="tag">One step at a time</span><h3>Rise.</h3><button id="go2" type="button">Start now</button></div></div>
 
@@ -375,6 +386,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <section class="card" id="challenge" hidden><h2>This week</h2><p id="chText"></p><progress id="chBar" max="3" value="0" aria-label="Challenge progress"></progress></section>
 <button type="button" id="talkHome" aria-label="Talk to Dawn"><span>Ask Dawn anything…</span><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
 <button type="button" id="budgetBtn">Your budget</button>
+<button type="button" id="growBtn">Your money, while you sleep</button>
 <button type="button" id="storyBtn">Our story in pictures</button>
 </div>
 <div class="view" id="v-chat" hidden><div class="pic p-chat"><div><span class="tag">Dawn is listening</span><h2>Chat</h2></div></div><button type="button" id="aloud" aria-pressed="false" hidden>Read replies aloud: off</button><p class="m" id="step"></p><div id="chat" aria-live="polite"></div></div>
@@ -398,6 +410,14 @@ body.landing main{max-width:none!important;padding:0!important}
 <details id="tc"><summary>What will this loan really cost?</summary><label for="lAmt">You borrow (R)</label><input id="lAmt" inputmode="decimal"><label for="lPay">You pay each month (R)</label><input id="lPay" inputmode="decimal"><label for="lN">For how many months</label><input id="lN" inputmode="numeric"><p id="lOut" aria-live="polite"></p></details>
 <details><summary>Stuck with a loan shark (mashonisa)?</summary><p><b>Stay safe first.</b> Don't confront them. If you're threatened, call 10111.</p><p>A legal lender is registered with the National Credit Regulator and has an NCRCP number. Ask for it and check it.</p><p>Keeping your ID, bank card, SASSA card or PIN is illegal. Keep proof of what you borrowed and paid.</p><p>Report it: National Credit Regulator 0860 627 627, and the police for threats or a kept card or ID. A court decides what happens to the debt, so don't assume it's cancelled. A registered debt counsellor can help if you have several debts.</p></details>
 <details><summary>Where should my savings sit?</summary><p>We don't pick a bank for you. Compare these yourself:</p><ul><li>The rate on <b>your</b> amount, not the "up to" number.</li><li>Can you get it in an emergency, or is there a notice period?</li><li>Fees and minimums.</li><li>Bank deposits are insured up to R100 000 per person per bank (<a href="https://www.resbank.co.za/en/home/what-we-do/Deposit-insurance" target="_blank" rel="noopener">SARB</a>).</li></ul><p>Government also sells <a href="https://secure.rsaretailbonds.gov.za/" target="_blank" rel="noopener">RSA Retail Savings Bonds</a>. Money is tied up, so keep your emergency cash elsewhere.</p></details></section></div>
+<div class="view" id="v-grow" hidden><div class="pic p-grow"><div><span class="tag">While you sleep</span><h2>Grow</h2></div></div>
+<section class="card"><h2>First, before you invest</h2><ol class="steps"><li>Clear expensive debt. Its interest usually grows faster than investments do.</li><li>Keep a small cushion you can reach today.</li><li>Only invest money you won't need soon.</li></ol></section>
+<section class="card" id="growCalc"><h2>What could it become?</h2><label for="gAmt">Every month (R)</label><input id="gAmt" inputmode="numeric" value="500"><label for="gYrs">For <b id="gYrsOut">10</b> years</label><input id="gYrs" type="range" min="1" max="30" value="10">
+<div class="seg" role="group" aria-label="Pretend yearly growth"><button type="button" data-r="6">Calmer 6%</button><button type="button" data-r="9" aria-pressed="true">Middle 9%</button><button type="button" data-r="11">Bolder 11%</button></div>
+<div class="big" id="gTotal"></div><p class="m" id="gSplit"></p><div id="gChart"></div><p class="m">Pretend growth rates to show how time works. Not a promise, and before fees, tax and rising prices. Real investments can fall.</p></section>
+<section class="card" id="ladder"><h2>Lower risk to higher risk</h2><details><summary><i class="lv l1">Low</i>Savings or notice account</summary><p>Your money doesn't drop. Bank deposits are insured up to R100 000 per person per bank. The catch: rising prices can eat what it earns.</p></details><details><summary><i class="lv l1">Low</i>Government retail savings bonds</summary><p>You lend to the government for a set time. The catch: your money is tied up.</p></details><details><summary><i class="lv l1">Low</i>Money market fund</summary><p>Easy to reach and usually steady. Growth is modest, and it isn't covered like a bank deposit.</p></details><details><summary><i class="lv l2">Med</i>Balanced unit trust</summary><p>A mix of many things, run by a manager. It goes up and down, and has fees. Think in years.</p></details><details><summary><i class="lv l2">Med</i>Retirement annuity</summary><p>Long-term saving with tax benefits. Most of it is locked until you retire.</p></details><details><summary><i class="lv l3">High</i>Shares and ETFs</summary><p>You own slices of companies. They can fall a lot. Only for money you can leave for 5 years or more.</p></details><details><summary><i class="lv l4">Very high</i>Crypto and forex trading</summary><p>Prices swing hard and you can lose everything. Never use debt, rent or food money.</p></details></section>
+<section class="card"><h2>Tax-free savings account</h2><p>The growth isn't taxed. You can put in up to <b>R46 000</b> a year and <b>R500 000</b> in your life, across all your tax-free accounts. Go over and SARS taxes the extra at 40%.</p></section>
+<section class="card" id="scam"><h2>Smells like a scam?</h2><p>"Guaranteed" high returns. Pressure to join today. A WhatsApp or Telegram group. Paying into a person's account.</p><p>Check the company has an FSP number on <a href="https://www.fsca.co.za" target="_blank" rel="noopener">fsca.co.za</a> or call the FSCA on <a href="tel:0800110443">0800 110 443</a>.</p><p class="m">This screen is education, not financial advice. Money Sorted doesn't sell or recommend any investment. A licensed adviser can help you choose.</p></section></div>
 <div class="view" id="v-me" hidden><div class="pic p-me"><div><span class="tag">Your space</span><h2>Settings</h2></div></div><section class="card"><p><b>Why this exists:</b> so you can see your habits, make your goal realistic and move towards financial independence.</p><p><b>No account needed.</b> Sign-in isn't available yet.</p><p class="m">Your records are saved in this browser only. Clearing it removes them. The mic uses your phone's voice recognition, which may send your voice to Apple or Google. What you type stays in this browser. Don't share ID, card or bank numbers.</p><p class="m">A tool in testing, not financial or debt advice.</p><details class="privacy"><summary>Privacy, in plain words</summary><p>Your records are saved in this browser on this device. We have no accounts, adverts or tracking, and we don't sell your information.</p><p>The mic uses your phone's or browser's voice recognition, which may send your voice to Apple or Google.</p><p>"Speak for Me" opens your own email app. Nothing is sent until you press send. "Add to calendar" sends that date's name and day to Google.</p><p>This website is hosted by GitHub, which may log visitors' internet addresses.</p><p>Delete everything any time with "Delete my data" in Settings. This is an early test version, and this notice has not yet had a legal review.</p></details></section><button type="button" id="lockOn">Lock with Face ID, fingerprint or passcode</button><button type="button" id="logout" hidden>Log out</button><p class="m" id="lockMsg" aria-live="polite">Optional. It stops someone who picks up your phone from opening the app. It does not encrypt your records.</p><a class="btn" id="demoBtn" href="?demo">See a demo</a><button type="button" id="redo">Redo my setup</button><button type="button" id="save1">Save a copy of my records</button><button type="button" id="load1">Load a saved copy</button><input type="file" id="copy" accept="application/json,.json" hidden><p class="m" id="copyMsg" aria-live="polite"></p><button type="button" id="wipe">Delete my data from this phone</button></div>
 </div>
 </main>
@@ -422,7 +442,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <input id="pic" type="file" accept="image/*" hidden>
 <form id="f"><button type="button" id="attach" aria-label="Add a photo of a slip or statement">+</button><input id="box" autocomplete="off" aria-label="Message" placeholder="Type here"><button type="button" id="send">Send</button><button type="button" id="mic">Talk</button></form>
 </div>
-<nav id="tabs" aria-label="Sections"><button type="button" data-v="home">Home</button><button type="button" data-v="chat">Chat</button><button type="button" data-v="spend">Spending</button><button type="button" data-v="debt">Debts</button><button type="button" data-v="plan">Plan</button></nav>
+<nav id="tabs" aria-label="Sections"><button type="button" data-v="home">Home</button><button type="button" data-v="chat">Chat</button><button type="button" data-v="spend">Spending</button><button type="button" data-v="debt">Debts</button><button type="button" data-v="plan">Plan</button><button type="button" data-v="grow">Grow</button></nav>
 </div></div>
 <script>
 (()=>{
@@ -504,12 +524,18 @@ c.lineWidth=1;const line=(pts,f)=>{c.strokeStyle="hsla("+(20+f*28)+",92%,66%,"+(
 P.forEach((row,r)=>line(row,r/(R-1)));for(let i=0;i<=C;i+=1)line(P.map(row=>row[i]),.35);
 for(let r=0;r<R;r+=2)for(let i=0;i<=C;i+=2){const p=P[r][i];c.fillStyle="rgba(255,226,170,"+(alpha*(.25+r/R*.7))+")";c.fillRect(p[0]-1.2,p[1]-1.2,2.4,2.4)}}
 // swipe (or arrow keys) between the five tabs; tapping still works
-function swipe(){const order=["home","chat","spend","debt","plan"];let x0=null,y0=0,t0=0;
+function swipe(){const order=["home","chat","spend","debt","plan","grow"];let x0=null,y0=0,t0=0;
 const busyNow=()=>!$("intro").hidden||!$("wiz").hidden||$("dock").hidden||["boot","deal","lock","listen"].some(i=>$(i)&&!$(i).hidden);
 const move=step=>{if(busyNow())return;const now=order.findIndex(v=>!$("v-"+v).hidden),next=now+step;if(now<0||next<0||next>=order.length)return;const v=order[next];show(v);if(v!=="chat")scrollTo(0,0);const el=$("v-"+v);el.classList.remove("from-left","from-right");void el.offsetWidth;el.classList.add(step>0?"from-right":"from-left")};
 document.addEventListener("touchstart",e=>{x0=null;if(e.touches.length!==1||e.target.closest("input,textarea,select,#chips"))return;const t=e.touches[0];if(t.clientX<20||t.clientX>innerWidth-20)return;x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
 document.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<800)move(dx<0?1:-1)},{passive:true});
 document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)})}
+// money while you sleep: an example of monthly saving plus growth, never a promise
+function grow(){let rate=9;const draw=()=>{const a=Math.min(1e6,num($("gAmt").value)||0),y=+$("gYrs").value,m=rate/1200;$("gYrsOut").textContent=y;const val=n=>a*(Math.pow(1+m,n)-1)/m,end=val(y*12);
+$("gTotal").textContent=R(Math.round(end));$("gSplit").textContent="You put in "+R(a*y*12)+". Growth adds "+R(Math.round(end-a*y*12))+".";
+const top=end||1,path=f=>Array.from({length:y+1},(_,i)=>(i/y*300).toFixed(1)+" "+(110-f(i*12)/top*104).toFixed(1)).join(" L");
+$("gChart").innerHTML='<svg viewBox="0 0 300 112" role="img" aria-label="Your savings growing over the years"><path d="M0 110 L'+path(val)+' L300 110Z" fill="rgba(240,180,76,.55)"/><path d="M0 110 L'+path(n=>a*n)+' L300 110Z" fill="rgba(143,179,165,.75)"/></svg><div class="key"><span><i style="background:#8fb3a5"></i>What you put in</span><span><i style="background:#f0b44c"></i>Growth</span></div>'};
+$("gAmt").oninput=$("gYrs").oninput=draw;for(const b of document.querySelectorAll(".seg button"))b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()};draw()}
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
@@ -653,7 +679,7 @@ function chips(){const c=$("chips");c.textContent="";const i=Q.findIndex(q=>q[0]
 if(i>=0)c.append(btn("Skip this",()=>{d.asked[d.q]=1;nextQ();render()}));else if(d.q==="date")c.append(btn("Cancel",()=>{d.q=null;chips();store()}))}
 $("addDate").onclick=prompt("What's the date, what's it for, and what will it cost?","e.g. Mom's birthday 14 March, 600","date");
 $("addDebt").onclick=prompt("Name, what you owe, and what you pay a month.","e.g. store account 3000, 300","debts");
-function show(v){if(v==="home"&&d.income!=null){$("safeCard").classList.remove("open");$("peek").textContent="Show my money"}for(const k of ["home","chat","spend","debt","plan","me"])$("v-"+k).hidden=k!==v;$("composer").hidden=v!=="chat";
+function show(v){if(v==="home"&&d.income!=null){$("safeCard").classList.remove("open");$("peek").textContent="Show my money"}for(const k of ["home","chat","spend","debt","plan","grow","me"])$("v-"+k).hidden=k!==v;$("composer").hidden=v!=="chat";
 for(const b of $("tabs").children)b.setAttribute("aria-current",b.dataset.v===v?"page":"false");scrollTo(0,v==="chat"?document.body.scrollHeight:0)}
 for(const b of $("tabs").children)b.onclick=()=>{show(b.dataset.v);if(b.dataset.v!=="chat")scrollTo({top:0,behavior:"smooth"})};
 const story=()=>{hello();scrollTo(0,0)};$("storyBtn").onclick=story;const logo=$("head").querySelector("h1");logo.onclick=story;logo.setAttribute("role","button");logo.tabIndex=0;logo.onkeydown=e=>{if(e.key==="Enter")story()};
@@ -764,10 +790,10 @@ $("logout").onclick=()=>{setLk({...lk(),locked:true});$("lockWhy").textContent="
 $("unlock").onclick=async()=>{try{await verify();setLk({...lk(),locked:false});lockUI();show("home")}catch(e){$("lockWhy").textContent="That didn't match. Try again."}};
 $("lockWipe").onclick=()=>{const b=$("lockWipe");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete everything on this device";return}localStorage.removeItem(KEY);setLk(null);location.reload()};
 if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can't lock the app."}lockUI();
-const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
+const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z","grow":"M5 18 10 12l3 3 6-8M14 7h5v5"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
 if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures and recent chat are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
 space();if(DEMO){$("demoBar").hidden=false;for(const id of ["redo","save1","load1","wipe","lockOn","logout","lockMsg","demoBtn"])if($(id))$(id).style.display="none";document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;$("wiz").hidden=true;show("home")}
-boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};swipe();render();voice();talker();
+boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};swipe();grow();$("growBtn").onclick=()=>{show("grow");scrollTo(0,0)};render();voice();talker();
 if(window.claude)window.claude.use("sample").then(s=>{sample=s;if(s)photo()});
 })();
 </script>
