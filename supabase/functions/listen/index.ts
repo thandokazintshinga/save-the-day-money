@@ -18,6 +18,9 @@ Deno.serve(async (req) => {
   if (req.method === "GET") return send({ ready: !!groq });
   if (req.method !== "POST" || req.headers.get("origin") !== SITE) return send({ error: "no" }, 403);
   if (!groq) return send({ error: "not set up" }, 503);
+  // only people who have signed up and logged in can talk to Dawn
+  const me = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, { headers: { apikey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, Authorization: req.headers.get("authorization") ?? "" } });
+  if (!me.ok) return send({ error: "sign in first" }, 401);
   const type = req.headers.get("content-type") ?? "";
   if (!type.startsWith("audio/")) return send({ error: "bad request" }, 400);
   const audio = await req.arrayBuffer();

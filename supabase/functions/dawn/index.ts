@@ -75,6 +75,9 @@ Deno.serve(async (req) => {
   if (req.method === "GET") return send({ ready: !!apiKey });
   if (req.method !== "POST" || req.headers.get("origin") !== SITE) return send({ error: "no" }, 403);
   if (!apiKey) return send({ error: "not set up" }, 503);
+  // only people who have signed up and logged in can talk to Dawn
+  const me = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, { headers: { apikey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, Authorization: req.headers.get("authorization") ?? "" } });
+  if (!me.ok) return send({ error: "sign in first" }, 401);
   const raw = await req.text();
   if (raw.length > 60000) return send({ error: "too long" }, 413);
   let body: any;
