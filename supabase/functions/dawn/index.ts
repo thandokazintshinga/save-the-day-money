@@ -83,7 +83,9 @@ Deno.serve(async (req) => {
   if (!text) return send({ error: "empty" }, 400);
   if (!(await allowed(req))) return send({ reply: "I've talked a lot today. I'll be back tomorrow; you can still log what you spend.", ask: "", actions: [] });
   try {
-    const msg = await new Anthropic({ apiKey }).messages.create({
+    const t0 = Date.now();
+    let firstSentence = 0, soFar = "";
+    const stream = new Anthropic({ apiKey }).messages.stream({
       model: "claude-haiku-5-5",
       max_tokens: 1500,
       thinking: { type: "disabled" },
@@ -91,6 +93,10 @@ Deno.serve(async (req) => {
       output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
       messages: [{ role: "user", content: `Today: ${String(body.today ?? "")}\nTheir local time: ${String(body.time ?? "unknown").slice(0, 5)} (only for greetings: 00:00-04:59 is late night, not morning)\nPending question: ${String(body.pending ?? "none")}\nRecords: ${JSON.stringify(body.records ?? {}).slice(0, 5000)}\nRecent chat: ${JSON.stringify(body.chat ?? []).slice(-14000)}\nMessage: ${JSON.stringify(text)}` }],
     } as any);
+    // stopwatch only: when the first spoken sentence was ready, and how long the whole answer took
+    stream.on("text", (d: string) => { soFar += d; if (!firstSentence && /"reply"\s*:\s*"(?:[^"\\]|\\.)*?[.!?]/.test(soFar)) firstSentence = Date.now() - t0; });
+    const msg = await stream.finalMessage();
+    console.log(`time brain first_sentence=${firstSentence} total=${Date.now() - t0} in=${msg.usage.input_tokens} out=${msg.usage.output_tokens}`);
     if (msg.stop_reason !== "end_turn") return send({ error: "no answer" }, 502);
     const out = msg.content.find((b: any) => b.type === "text") as any;
     const answer = JSON.parse(out.text);

@@ -26,10 +26,13 @@ Deno.serve(async (req) => {
   const form = new FormData();
   form.append("file", new Blob([audio], { type }), type.includes("mp4") ? "speech.mp4" : type.includes("ogg") ? "speech.ogg" : "speech.webm");
   form.append("model", "whisper-large-v3-turbo");
+  const t0 = Date.now();
   const r = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${groq}` }, body: form });
   if (!r.ok) {
     console.error("listen", r.status, (await r.text()).slice(0, 300));
     return send({ error: "listen" }, 502);
   }
-  return send({ text: String((await r.json()).text ?? "").trim() });
+  const text = String((await r.json()).text ?? "").trim();
+  console.log(`time ears total=${Date.now() - t0} bytes=${audio.byteLength}`);
+  return send({ text });
 });

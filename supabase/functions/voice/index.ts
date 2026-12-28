@@ -38,6 +38,7 @@ Deno.serve(async (req) => {
   const id = await voiceId();
   if (!fish || !id) return send({ error: "not set up" }, 503);
   if (!(await allowed(req))) return send({ error: "limit" }, 429);
+  const t0 = Date.now();
   const r = await fetch("https://api.fish.audio/v1/tts", {
     method: "POST",
     headers: { Authorization: `Bearer ${fish}`, "Content-Type": "application/json", model: "s3-pro-free" },
@@ -47,5 +48,6 @@ Deno.serve(async (req) => {
     console.error("voice", r.status, (await r.text()).slice(0, 300));
     return send({ error: "voice", status: r.status }, 502);
   }
+  console.log(`time voice first_sound=${Date.now() - t0} letters=${say.length}`);
   return new Response(r.body, { headers: { ...cors, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
 });
