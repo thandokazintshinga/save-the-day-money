@@ -721,7 +721,7 @@ const ring=$("ring"),T=72,on=+ring.dataset.on;let ticks="";for(let i=0;i<T;i++){
 const show=el=>{el.classList.add("in");for(const n of el.querySelectorAll(".count")){const to=+n.dataset.to,pre=n.dataset.pre||"";if(still)continue;let st;const step=ms=>{st=st||ms;const q=Math.min(1,(ms-st)/1300);n.textContent=pre+Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
 if(still||!("IntersectionObserver" in window))document.querySelectorAll("#intro .rv").forEach(show);else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll("#intro .rv").forEach(x=>io.observe(x))}}
 // opening sequence: warp of dots, the welcome, then the button arrives at speed
-function boot(){const q=new URLSearchParams(location.search),el=$("boot");if(/(access_token|error_description)=/.test(location.hash))return;if(q.has("front")){setTimeout(()=>{hello();scrollTo(0,0)},0);return}let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
+function boot(){const q=new URLSearchParams(location.search),el=$("boot");if(auth.returning)return;if(q.has("front")){setTimeout(()=>{hello();scrollTo(0,0)},0);return}let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
 if(!q.has("intro")&&(seen||DEMO))return;if(auth.user()&&!q.has("intro")){auth.choose();return}el.hidden=false;document.body.classList.add("booting");
 const done=()=>{el.classList.add("out");document.body.classList.remove("booting");setTimeout(()=>{el.hidden=true},450)};
 $("startBtn").onclick=()=>{done();auth.gate("new")};$("bootLogin").onclick=()=>{done();auth.gate("login")};
@@ -998,7 +998,7 @@ function tap(){if(state==="hear"){if(stream)stopEar(true,true);else mic.stop()}e
 return{start,end,tap,mute,speaker:speaker_}})();
 document.addEventListener("click",e=>{const t=e.target.closest("#orbBtn,#callEnd,#callHome,#callChat,#callMute,#callSpk,#callSet");if(!t)return;if(t.id==="orbBtn")call.tap();else if(t.id==="callEnd")call.end();else if(t.id==="callMute")call.mute();else if(t.id==="callSpk")call.speaker();else if(t.id==="callSet")$("callPanel").hidden=!$("callPanel").hidden;else{$("tabs").querySelector("[data-v=chat]").click();call.start()}});
 // accounts: sign up or log in, then choose to call or chat. Only account details leave the phone.
-const auth=(()=>{const BASE=AI_URL.split("/functions/")[0],here=location.origin+location.pathname;let google=false,mode="new";
+const auth=(()=>{const BASE=AI_URL.split("/functions/")[0],here=location.origin+location.pathname;let google=false,mode="new";const returning=/[#?&](access_token|error|error_description)=/.test(location.hash+location.search);
 const get=()=>{try{return JSON.parse(localStorage.getItem("ms-user"))}catch(e){return null}},keep=u=>{try{u?localStorage.setItem("ms-user",JSON.stringify(u)):localStorage.removeItem("ms-user")}catch(e){}};
 const flag=v=>{try{if(v===undefined)return localStorage.getItem("ms-signin");v===null?localStorage.removeItem("ms-signin"):localStorage.setItem("ms-signin",v)}catch(e){return null}};
 const inApp=/LinkedInApp|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent);
@@ -1025,17 +1025,19 @@ if(u){b.textContent="Signed in as "+(u.email||"you")+". ";box.append(btn("Sign o
 else{b.textContent="You're not signed in. ";box.append(btn("Log in or sign up",()=>gate("login")))}}
 async function remove(){if(!confirm("Delete your account? Your sign-up details are removed. Records on this phone stay until you delete them."))return;const t=await token();if(!t)return;
 const r=await call_("/functions/v1/account",t,{method:"POST"}).catch(()=>null);if(r&&r.ok){keep(null);alert("Your account is deleted.");location.reload()}else alert("That didn't work. Please try again.")}
-async function finish(){const h=new URLSearchParams(location.hash.slice(1)),t=h.get("access_token"),bad=h.get("error_description");if(!t&&!bad)return;history.replaceState(null,"",location.pathname+location.search);const asked=flag();flag(null);
-if(bad){gate("login");$("gText").textContent="Google sign-in didn't finish. Please try again.";return}if(!asked)return;
-try{const r=await call_("/auth/v1/user",t);if(!r.ok)throw 0;const u=await r.json(),name=String(u.user_metadata?.full_name||u.user_metadata?.name||"").split(" ")[0].slice(0,30);
+async function finish(){if(!returning)return;const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),t=h.get("access_token"),bad=h.get("error_description")||q.get("error_description")||h.get("error")||q.get("error");
+history.replaceState(null,"",location.pathname);const asked=flag();flag(null);
+const failed=why=>{if(get()){choose();return}gate("login");$("gText").textContent=why};
+if(bad||!t){failed("Google sign-in didn't finish. Please try again, or use email and password.");return}if(!asked){failed("That sign-in link wasn't started here. Please log in again.");return}
+failed("Signing you in...");try{const r=await call_("/auth/v1/user",t);if(!r.ok)throw 0;const u=await r.json(),name=String(u.user_metadata?.full_name||u.user_metadata?.name||"").split(" ")[0].slice(0,30);
 saveSession({access_token:t,refresh_token:h.get("refresh_token"),expires_in:h.get("expires_in")},name,u.email);if(asked==="news")call_("/auth/v1/user",t,{method:"PUT",body:JSON.stringify({data:{updates:true,updates_on:iso(today())}})}).catch(()=>{});
-if(!d.name&&name){d.name=name;store()}account();choose()}catch(e){gate("login");$("gText").textContent="Google sign-in didn't finish. Please try again."}}
+if(!d.name&&name){d.name=name;store()}account();choose()}catch(e){failed("Google sign-in didn't finish. Please try again.")}}
 $("gForm").onsubmit=e=>{e.preventDefault();submit()};$("gSwap").onclick=()=>set(mode==="new"?"login":"new");
 $("gBack").onclick=()=>location.reload();
 $("gBtn").onclick=()=>{flag($("gNews").checked?"news":"yes");location.href=BASE+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(here)};
 $("chCall").onclick=()=>{$("choose").hidden=true;call.start(()=>enter("home"))};$("chChat").onclick=()=>enter("chat");
 if(!DEMO){call_("/auth/v1/settings",AI_KEY).then(r=>r.json()).then(j=>{google=!!(j.external&&j.external.google);$("gBtn").hidden=!google||inApp}).catch(()=>{})}
-setTimeout(account,0);finish();return{gate,choose,head,user:get}})();
+setTimeout(account,0);finish();return{gate,choose,head,user:get,returning}})();
 const SUN=["#8fb3a5","#d98c5f","#c9bd78","#7f948b","#f0b44c"];
 function sunDial(box,vals,big,small){const total=sum(vals,v=>v)||1;let at=0,arcs="";vals.forEach((v,i)=>{const len=v/total*100;if(len>.4){arcs+='<path d="M22 162A138 138 0 0 1 298 162" pathLength="100" style="stroke:'+SUN[i]+';stroke-dasharray:'+Math.max(.1,len-.6)+' 100;stroke-dashoffset:'+(-at)+';animation-delay:'+(i*.18)+'s"/>'}at+=len});
 box.className="sunbox";box.innerHTML='<svg viewBox="0 0 320 172" aria-hidden="true"><path class="bed" d="M22 162A138 138 0 0 1 298 162"/>'+arcs+'</svg><div><b></b><span></span></div>';box.querySelector("b").textContent=big;box.querySelector("span").textContent=small}
