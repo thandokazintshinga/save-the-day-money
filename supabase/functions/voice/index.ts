@@ -3,7 +3,7 @@ const SITE = "https://thandokazintshinga.github.io";
 const cors = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Headers": "content-type, authorization, apikey", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 const send = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 // the hellos the app plays when someone picks a personality
-const HELLOS = ["Hey you, well done for showing up. You've got this!", "I'm with you. One step at a time.", "Yay, you're here! Let's sort this money out.", "Ayt, let's make this money behave.", "Haibo, sis, come. Let's sort it out together.", "Okay bestie, let's clock it. 👀", "Here it is, no sugar."];
+const HELLOS = ["Hey you, well done for showing up. You've got this!", "I'm with you. One step at a time.", "Yay, you're here! Let's sort this money out.", "Ayt, let's make this money behave.", "Haibo, sis, come. Let's sort it out together.", "Okay bestie, let's clock it. 👀", "Here it is, no sugar.", "Mm, okay.", "Got you.", "Right, let me see."];
 
 const URL_ = Deno.env.get("SUPABASE_URL")!, KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const db = { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
@@ -20,7 +20,7 @@ async function voiceId() {
 async function allowed(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const who = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + new Date().toISOString().slice(0, 10)))).slice(0, 32);
-  const r = await fetch(`${URL_}/rest/v1/rpc/voice_take`, { method: "POST", headers: db, body: JSON.stringify({ p_who: who, p_max: 80, p_all: 300 }) });
+  const r = await fetch(`${URL_}/rest/v1/rpc/voice_take`, { method: "POST", headers: db, body: JSON.stringify({ p_who: who, p_max: 250, p_all: 900 }) });
   return r.ok && (await r.json()) === true;
 }
 const forSpeech = (t: string) => t.replace(/\bR\s?(\d[\d ,]*\d|\d)/g, (_, n) => `${n.replace(/[ ,]/g, "")} rand`).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "");

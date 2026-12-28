@@ -874,13 +874,14 @@ function init(){$("stmtFile").addEventListener("change",()=>{const f=$("stmtFile
 return{init,done,failed,upload,greet,bar,VOICES}})();
 // talking with Dawn: you speak, she answers out loud, then listens again
 let lastSaid=null;
-const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0,natural=false,quietDown=null,watch=0,blank=0,ears=false,stream=null,ac=null,an=null,rec=null,meter=0;
+const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0,natural=false,slowUntil=0,quietDown=null,watch=0,blank=0,ears=false,stream=null,ac=null,an=null,rec=null,meter=0;
 const EAR_URL=AI_URL.replace(/dawn$/,"listen"),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent);const synth=window.speechSynthesis,player=new Audio(),VOICE_URL=AI_URL.replace(/dawn$/,"voice");
 const hush=()=>{player.pause();if(synth)synth.cancel();if(quietDown)quietDown()};
 const own=()=>natural&&(!d.voice||d.voice==="dawn");
 // Dawn's natural voice: only words the server signed (or her hellos); the phone voice is the backup
-async function sound(text,signed){if(own()&&signed){const mine=turn;set("speak","One moment… tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),35000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
-await new Promise((done,fail)=>{quietDown=done;set("speak","Dawn is talking. Tap to interrupt.");player.onended=done;player.onerror=fail;player.src=url;player.play().catch(fail)});quietDown=null;player.removeAttribute("src");player.load();URL.revokeObjectURL(url);await new Promise(r=>setTimeout(r,350));return}catch(e){quietDown=null;if(!on||mine!==turn)return}}await speak(text)}
+async function sound(text,signed){if(own()&&signed&&Date.now()>slowUntil){const mine=turn;set("speak","One moment… tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),8000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
+await ackDone;if(!on||mine!==turn)return;
+await new Promise((done,fail)=>{quietDown=done;set("speak","Dawn is talking. Tap to interrupt.");player.onended=done;player.onerror=fail;player.src=url;player.play().catch(fail)});quietDown=null;player.removeAttribute("src");player.load();URL.revokeObjectURL(url);await new Promise(r=>setTimeout(r,350));return}catch(e){quietDown=null;slowUntil=Date.now()+300000;if(!on||mine!==turn)return;set("speak","My own voice is slow right now, so I'm using your phone's. Tap to interrupt.")}}await speak(text)}
 if(aiReady)fetch(VOICE_URL,{headers:aiHead}).then(r=>r.json()).then(j=>{natural=!!j.ready;if(on)choices()}).catch(()=>{});
 if(aiReady)fetch(EAR_URL,{headers:aiHead}).then(r=>r.json()).then(j=>{ears=!!j.ready;if(ears)document.querySelector("#call .cnote").textContent="Your recording goes to Groq to be written down and is not saved by this app. In her own voice, replies go to Fish Audio. Words are saved in Chat."}).catch(()=>{});
 const set=(st,text)=>{state=st;$("call").dataset.state=st;$("callState").textContent=text};
@@ -897,12 +898,16 @@ $("callHer").textContent=reply;set("speak","Dawn is talking. Tap to interrupt.")
 // an ongoing conversation: listen, send after a pause, talk, listen again
 // her own ears: the mic stays open from one tap, and a pause ends your turn
 function stopEar(sendIt,byTap){clearInterval(meter);const r=rec;if(!r)return;rec=null;r.send=sendIt;r.byTap=byTap;if(r.state!=="inactive")r.stop()}
+// a short "mm, okay" in her own voice, ready beforehand, so there is no dead air
+const ACKS=["Mm, okay.","Got you.","Right, let me see."],clips=[];let ackDone=Promise.resolve();
+function loadAcks(){if(!natural||clips.length)return;for(const say of ACKS)fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({say})}).then(r=>r.ok?r.blob():null).then(x=>{if(x)clips.push(URL.createObjectURL(x))}).catch(()=>{})}
+function ack(){if(!own()||!clips.length||Date.now()<slowUntil)return;ackDone=new Promise(done=>{const t=setTimeout(done,2500);player.onended=player.onerror=()=>{clearTimeout(t);done()};player.src=clips[Math.floor(Math.random()*clips.length)];player.play().catch(done)})}
 function ear(){stopEar(false);ac.resume();$("callYou").textContent="";const r=new MediaRecorder(stream),parts=[],data=new Uint8Array(an.fftSize),orb=$("orbBtn");rec=r;let floor=.008,talked=0,quiet=0,t=0,peak=0,guess=null;
 // start writing the words down as soon as you pause; thrown away if you carry on talking
 const write=()=>within(fetch(EAR_URL,{method:"POST",headers:{...aiHead,"content-type":(r.mimeType||"audio/webm").split(";")[0]},body:new Blob(parts)}),20000).then(async res=>{if(!res.ok)throw 0;return String((await res.json()).text||"").trim()});
 set("hear","I'm listening… pause, or tap the circle to send.");
 r.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-r.onstop=async()=>{orb.style.transform="";if(!r.send||!on||state!=="hear")return;const mine=turn;set("think","Got it. Thinking…");try{if(r.byTap)guess=null;let text=guess?await guess.catch(()=>""):"";if(!text)text=await write();if(!on||mine!==turn)return;if(text)answer(text);else set("idle","I didn't catch any words. Tap the circle and try again.")}catch(e){if(on&&mine===turn)set("idle","I couldn't catch that. Tap the circle and try again.")}};
+r.onstop=async()=>{orb.style.transform="";if(!r.send||!on||state!=="hear")return;const mine=turn;set("think","Got it. Thinking…");try{if(r.byTap)guess=null;let text=guess?await guess.catch(()=>""):"";if(!text)text=await write();if(!on||mine!==turn)return;const letters=text.replace(/[^\p{L}\p{N}]/gu,"").length,noise=letters<2||(talked<700&&/^(you|thank you|thanks for watching|bye)\W*$/i.test(text));if(!noise){ack();answer(text)}else if(++blank<3)listen_(true);else set("idle","I didn't catch any words. Tap the circle and try again.")}catch(e){if(on&&mine===turn)set("idle","I couldn't catch that. Tap the circle and try again.")}};
 r.start(250);meter=setInterval(()=>{an.getByteTimeDomainData(data);let q=0;for(const v of data)q+=(v-128)*(v-128);const level=Math.sqrt(q/data.length)/128;t+=100;peak=Math.max(peak,level);
 orb.style.transform="scale("+(1+Math.min(.18,level*2.5)).toFixed(3)+")";
 if(level>Math.max(.012,floor*2.5)){talked+=100;quiet=0;guess=null}else{quiet+=100;floor=floor*.95+level*.05}
@@ -922,7 +927,7 @@ mic.onFinal(({text})=>{heard=text});
 mic.onState(({state:x})=>{if(x!=="idle")return;clearTimeout(watch);clearTimeout(timer);const t=heard.trim();heard="";if(!on||state!=="hear")return;if(t)answer(t);else set("idle","I'm not hearing you. Tap the circle and talk.")});
 mic.onError(err=>{if(!on)return;if(err==="not-allowed"||err==="service-not-allowed")setTimeout(()=>set("idle","Allow the microphone for this website, then tap the circle."),0)})}
 function start(){if(vox&&vox.on)vox.api.stop();listen(null);on=true;turn++;$("call").hidden=false;$("callYou").textContent="";$("callHer").textContent="";
-player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";const ready=player.play().catch(()=>{});if(synth){synth.cancel();synth.speak(new SpeechSynthesisUtterance(" "));synth.getVoices()}if(!mic)setup();choices();if(synth)synth.onvoiceschanged=()=>{if(on)choices()};set("think","Connecting…");const mine=turn;let mike=Promise.resolve();
+player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";const ready=player.play().catch(()=>{});if(synth){synth.cancel();synth.speak(new SpeechSynthesisUtterance(" "));synth.getVoices()}if(!mic)setup();choices();loadAcks();if(synth)synth.onvoiceschanged=()=>{if(on)choices()};set("think","Connecting…");const mine=turn;let mike=Promise.resolve();
 if(ears&&navigator.mediaDevices&&window.MediaRecorder){const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ac.resume();mike=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(st=>{if(!on||mine!==turn){st.getTracks().forEach(x=>x.stop());return}stream=st;an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an)}).catch(()=>{})}
 Promise.all([mike,Promise.race([ready,new Promise(r=>setTimeout(r,500))])]).then(()=>setTimeout(()=>{if(on&&mine===turn)listen_()},300))}
 function end(){on=false;turn++;clearTimeout(timer);clearTimeout(watch);stopEar(false);if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}if(ac){ac.close().catch(()=>{});ac=null}state="idle";hush();if(mic)mic.stop();$("call").hidden=true}
