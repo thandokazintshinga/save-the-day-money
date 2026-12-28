@@ -487,6 +487,8 @@ body.landing main{max-width:none!important;padding:0!important}
 @keyframes glide{0%,100%{transform:rotateY(-17deg) rotateX(4deg) rotateZ(1deg)}50%{transform:translateY(-12px) rotateY(-7deg) rotateX(2deg) rotateZ(-.6deg)}}
 #boot::after{height:26%;background:linear-gradient(transparent,rgba(6,16,20,.62))}
 .wordmark,#bootSkip{background:rgba(8,18,26,.42)!important;border-radius:99px;padding:10px 16px}.wordmark{top:14px;left:14px}#boot #bootSkip{color:#fff}.bline{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)!important}
+/* long names wrap instead of pushing the screen sideways */
+.pic>*,#welcome{min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -513,7 +515,7 @@ body.landing main{max-width:none!important;padding:0!important}
 <div class="shot breathe rv"><div><span class="tag">Before the numbers</span><h3>Breathe.</h3></div></div>
 
 <div class="shot grow rv"><div><span class="tag">While you sleep</span><h3>Grow.</h3><p>See what small monthly amounts could become, and which choices are riskier.</p></div></div>
-<div class="trust rv"><span class="tag">Private by design</span><h3>Your money is your business.</h3><div class="tgrid"><div><h4>No bank login</h4><p>We never ask for your banking password or PIN.</p></div><div><h4>Statements stay on your phone</h4><p>Your statement file is read there and is not uploaded. Only if you say yes, Dawn can use the totals to answer you.</p></div><div><h4>Chats use AI</h4><p>What you tell Dawn is sent to Anthropic’s Claude to answer you. We say so plainly.</p></div><div><h4>Only you get in</h4><p>Lock the app with Face ID, your fingerprint or your passcode.</p></div></div></div>
+<div class="trust rv"><span class="tag">Private by design</span><h3>Your money is your business.</h3><div class="tgrid"><div><h4>No bank login</h4><p>We never ask for your banking password or PIN.</p></div><div><h4>Statements stay on your phone</h4><p>Your statement file is read there and is not uploaded. Only if you say yes, Dawn can use the totals to answer you.</p></div><div><h4>Chats and voice use AI</h4><p>Your words go to Anthropic’s Claude to answer you. If you talk, Groq or your phone writes it down, and Fish Audio turns her reply into sound.</p></div><div><h4>Only you get in</h4><p>Lock the app with Face ID, your fingerprint or your passcode.</p></div></div></div>
 <div class="story rv"><h3>No judging.<br>No lending.</h3></div>
 <div class="shot steps rv"><div><span class="tag">One step at a time</span><h3>Rise.</h3><button id="go2" type="button">Start now</button></div></div>
 
@@ -1184,7 +1186,7 @@ $("unlock").onclick=async()=>{try{await verify();setLk({...lk(),locked:false});l
 $("lockWipe").onclick=()=>{const b=$("lockWipe");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to delete everything on this device";return}localStorage.removeItem(KEY);setLk(null);location.reload()};
 if(!canLock){$("lockOn").hidden=true;$("lockMsg").textContent="This browser can't lock the app."}lockUI();
 const IC={"home": "M5 11.5 12 5l7 6.5V19H5Z", "chat": "M5 6h14v10H11l-4 3v-3H5Z", "spend": "M7 17 17 7M9 7h8v8", "debt": "M5 7h14v10H5ZM5 10.5h14", "plan": "M12 4l6 16-6-4-6 4Z","grow":"M5 18 10 12l3 3 6-8M14 7h5v5"};for(const b of $("tabs").children)b.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[b.dataset.v]+'"/></svg>');
-if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures, recent chat and, only if you say yes, your statement totals are sent through Supabase to Anthropic's AI, Claude, to answer you. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
+if(AI_URL&&!window.claude)fetch(AI_URL,{headers:aiHead}).then(r=>r.json()).then(r=>{if(!r.ready)return;aiReady=true;for(const x of document.querySelectorAll(".privacy"))x.insertAdjacentHTML("beforeend","<p><b>Dawn's AI is on.</b> What you type or say, your name, your money figures, recent chat and, only if you say yes, your statement totals are sent through Supabase to Anthropic's AI, Claude, to answer you. If you use voice, your recording goes to Groq (or your phone's voice service) to be written down, and Dawn's spoken replies go to Fish Audio. Don't share ID, card or bank numbers.</p>")}).catch(()=>{});
 space();if(DEMO){$("demoBar").hidden=false;for(const id of ["redo","save1","load1","wipe","lockOn","logout","lockMsg","demoBtn"])if($(id))$(id).style.display="none";document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;$("wiz").hidden=true;show("home")}
 boot();$("helpLink").onclick=()=>{show("debt");document.querySelector(".help").scrollIntoView({behavior:"smooth"})};swipe();statement();if(d.stmt)showFixes($("stmtFix"),d.stmt);grow();$("growBtn").onclick=()=>{show("grow");scrollTo(0,0)};const PICS=["hero","flowers","joy","speak","breathe","steps","hands","spend-data","grow"].map(n=>{const i=new Image();i.decoding="async";i.src="img/"+n+".jpg";if(i.decode)i.decode().catch(()=>{});return i});new Image().src="img/grain.png";
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

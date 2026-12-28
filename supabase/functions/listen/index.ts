@@ -8,7 +8,7 @@ async function allowed(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + new Date().toISOString().slice(0, 10)));
   const who = [...new Uint8Array(hash)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
-  const r = await fetch(`${URL_}/rest/v1/rpc/ear_take`, { method: "POST", headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ p_who: who, p_max: 150, p_all: 1500 }) });
+  const r = await fetch(`${URL_}/rest/v1/rpc/ear_take`, { method: "POST", headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ p_who: who, p_max: 350, p_all: 1800 }) });
   return r.ok && (await r.json()) === true;
 }
 
