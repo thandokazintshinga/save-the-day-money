@@ -464,22 +464,7 @@ body.landing main{max-width:none!important;padding:0!important}
 #fcBody{display:flex;flex-direction:column;gap:12px}#fcBody p{margin:0}.bal{display:flex;gap:8px;flex-wrap:wrap}.bal input{flex:1;min-width:180px}
 .danger{display:flex;flex-direction:column;gap:8px;border:1px solid #e08a6d!important;background:rgba(224,138,109,.12)!important;border-radius:18px}div.danger{padding:14px}.danger b{font-size:1.05rem}.danger button{max-width:100%}.bal button{width:100%}#fcBody .ok{color:#9fd3b0}
 .fcline{display:flex;flex-direction:column}.tl{display:flex;gap:12px;width:100%;margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.tl b{flex:none;width:92px;font-weight:600}.tl span{white-space:pre-line;color:var(--mute);overflow-wrap:anywhere}.tl.red b{color:#f0a58a}
-#call{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 20%,#1c2442,#070b16 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}#call[hidden]{display:none}
-#call .cname{font:italic 400 2rem var(--serif,Georgia,serif);color:#f4efe6;margin:0}
-#orbBtn{width:160px;height:160px;min-height:160px;flex:none;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 35% 30%,#fff3d2,#e2b873 45%,#7a5630 100%);box-shadow:0 0 60px rgba(226,184,115,.35)}
-#call[data-state=hear] #orbBtn{animation:breathe 1.8s ease-in-out infinite}#call[data-state=speak] #orbBtn{animation:breathe .7s ease-in-out infinite}#call[data-state=think] #orbBtn{opacity:.6;animation:breathe 1s linear infinite}
-@keyframes breathe{50%{box-shadow:0 0 110px rgba(226,184,115,.75)}}@media (prefers-reduced-motion:reduce){#orbBtn{animation:none!important}}
-#callState{margin:6px 0 0;color:#dcc391;font-size:.95rem}#callYou{margin:0;color:#9aa3ba;font-size:.95rem;max-width:520px}#callHer{margin:0;color:#f4efe6;font-size:1.15rem;line-height:1.45;max-width:520px;white-space:pre-line;max-height:26vh;overflow-y:auto}
-#callEnd{min-width:140px}#call .cnote{margin:0;font-size:.72rem;color:#6f7892;max-width:320px}#callHome{width:100%}
-#call{justify-content:safe center;gap:12px}#orbBtn{width:130px;height:130px;min-height:130px}#callVibes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:360px;flex:none}#callVibes button{font-size:.8rem;padding:7px 12px;min-height:36px}#callVibes button[aria-pressed=true]{background:linear-gradient(180deg,#f3e3bd,#d9bd85);color:#141a2b;border-color:transparent}
-.csound{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#9aa3ba}.csound[hidden]{display:none}.csound select{max-width:220px;font-size:.85rem;padding:6px 8px;min-height:36px}
-#orbBtn{display:flex;align-items:center;justify-content:center}#orbBtn>*{display:none}
-#call[data-state=idle] #orbBtn .i-mic,#call:not([data-state]) #orbBtn .i-mic{display:block;width:52px;height:52px;fill:none;stroke:#2a1d0c;stroke-width:1.6;stroke-linecap:round}
-#call[data-state=hear] #orbBtn{background:radial-gradient(circle at 35% 30%,#ff9d8a,#d94a3a 55%,#7a1f17);box-shadow:0 0 70px rgba(217,74,58,.5)}#call[data-state=hear] .i-send{display:block;width:38px;height:38px;border-radius:9px;background:#fff}
-#call[data-state=hear] #callState{color:#ff9d8a;font-weight:600}@keyframes rec{50%{box-shadow:0 0 110px rgba(217,74,58,.85)}}#call[data-state=hear] #orbBtn{animation:rec 1.4s ease-in-out infinite}
-#call[data-state=speak] .i-bars{display:flex;gap:7px;align-items:center;height:60px}.i-bars b{width:8px;height:18px;border-radius:8px;background:#2a1d0c;animation:talk .8s ease-in-out infinite}.i-bars b:nth-child(2){animation-delay:.12s}.i-bars b:nth-child(3){animation-delay:.24s}.i-bars b:nth-child(4){animation-delay:.36s}.i-bars b:nth-child(5){animation-delay:.48s}@keyframes talk{50%{height:56px}}
-#call[data-state=hear] #orbBtn{background:radial-gradient(circle at 35% 30%,#fff3d2,#e2b873 45%,#7a5630 100%);box-shadow:0 0 60px rgba(226,184,115,.35);animation:breathe 1.8s ease-in-out infinite}
-#call[data-state=hear] .i-send{display:none}#call[data-state=hear] #orbBtn .i-mic{display:block;width:52px;height:52px;fill:none;stroke:#2a1d0c;stroke-width:1.6;stroke-linecap:round}#call[data-state=hear] #callState{color:#dcc391;font-weight:400}
+@keyframes breathe{50%{box-shadow:0 0 110px rgba(226,184,115,.75)}}@media (prefers-reduced-motion:reduce){#orbBtn{animation:none!important}}#callHome{width:100%}@keyframes rec{50%{box-shadow:0 0 110px rgba(217,74,58,.85)}}@keyframes talk{50%{height:56px}}
 /* the phone floats and shows its side */
 .bphone .hphone{transform:rotateY(-17deg) rotateX(4deg) rotateZ(1deg)}
 @media (prefers-reduced-motion:no-preference){.bphone .hphone{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both,glide 9s ease-in-out 1.4s infinite}}
@@ -493,34 +478,64 @@ body.landing main{max-width:none!important;padding:0!important}
 #gate .gmark{margin:0;font:600 .95rem var(--disp);letter-spacing:.02em;color:#dcc391}#gate h2{margin:0;font:italic 400 2.4rem/1.1 Editorial,var(--serif,Georgia,serif)}#gate p{margin:0;color:#b9c0d4}
 #gBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff!important;color:#1f1f1f!important;border:0;border-radius:99px;font-weight:600;min-height:52px}#gBtn svg{width:20px;height:20px;flex:none}
 #gUpdates{display:flex;align-items:center;gap:10px;font-size:.85rem;color:#b9c0d4}#gUpdates[hidden]{display:none}#gUpdates input{width:20px;height:20px;flex:none;margin:0;accent-color:#d9bd85}#gate .gfine{font-size:.75rem;color:#7f89a3}#gate a{color:#dcc391}#gBack{background:transparent!important;border:0;color:#9aa3ba}#acct button{margin:8px 8px 0 0}
-/* welcome: Dawn's own look */
-#boot{background:#070b16!important;overflow-y:auto}#boot::after{display:none!important}
-#boot .wphoto{position:fixed;inset:0;background:url(img/canal-v3.jpg) 62% 28%/cover no-repeat}
-#boot .wphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.58) 0,rgba(7,11,22,.42) 24%,rgba(7,11,22,.9) 52%,#070b16 70%)}
-#boot .wordmark{position:absolute!important;top:18px;left:20px;background:none!important;padding:0!important;color:#f4efe6}
-#boot #bootSkip{position:absolute;top:10px;right:14px;z-index:3;background:rgba(7,11,22,.45)!important;border:1px solid rgba(255,255,255,.18)!important;color:#f4efe6;font-weight:400}
-#boot .bt{position:relative;z-index:2;width:100%;max-width:420px;margin:auto auto 0!important;padding:80px 22px 18px!important;display:flex;flex-direction:column;align-items:center;text-align:center;box-sizing:border-box}
-.wtitle{margin:0;font:italic 400 clamp(2.6rem,12vw,3.6rem)/1.05 Editorial,var(--serif,Georgia,serif);color:#f4efe6}
-.wsub{margin:10px 0 22px;font:300 1.02rem/1.5 var(--disp);color:#c9cfe0;max-width:300px}
-#wMic{width:86px;height:86px;min-height:86px;flex:none;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;margin:0 0 22px;background:radial-gradient(circle at 35% 30%,#fff3d2,#e2b873 45%,#7a5630 100%);box-shadow:0 0 44px rgba(226,184,115,.3)}
-#wMic svg{width:34px;height:34px;fill:none;stroke:#2a1d0c;stroke-width:1.6;stroke-linecap:round}
-#boot #bootGo{width:100%;max-width:300px;margin:0!important;animation:none!important}#boot #bootGo::before{display:none!important}#boot #bootApp{margin:12px 0 0!important;background:transparent!important;border:0!important;color:#c9cfe0!important;text-shadow:none;font-weight:400;text-decoration:underline}
-#bootNav{list-style:none;display:flex;justify-content:space-between;width:100%;margin:26px 0 0;padding:14px 0 0;border-top:1px solid rgba(217,189,133,.22)}
-#bootNav li{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.68rem;color:#8d96ad;flex:1}#bootNav li svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#bootNav li *{background:none!important;border:0!important;box-shadow:none!important}
-@media (min-width:900px){#boot .bt{margin:auto!important}#boot .wphoto::after{background:radial-gradient(60% 75% at 50% 55%,rgba(7,11,22,.93),rgba(7,11,22,.55))}}
-#boot .bt .wsub{margin:14px 0 26px!important;max-width:290px;text-wrap:balance;line-height:1.5!important}#boot .bt .wtitle{margin:0!important}
+
+/* Dawn: glass, glow, black, white, electric blue and a little violet */
+.wbg{position:fixed;inset:0;background:url(img/canal-v3.jpg) 64% 40%/cover no-repeat}
+#boot{background:#04060d!important;overflow-y:auto}#boot::after{display:none!important}
+#boot .wbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.88) 0,rgba(3,6,14,.66) 24%,rgba(3,6,14,.3) 55%,rgba(3,6,14,.92) 100%)}
+.w2{position:relative;z-index:2;margin:auto;width:100%;box-sizing:border-box;padding:max(46px,env(safe-area-inset-top)) 16px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.w2 .lab{margin:0 0 8px;font:600 .72rem var(--disp);letter-spacing:.42em;color:#8fd0ff;padding-left:.42em}
+.w2 h1{margin:0;font:700 clamp(1.6rem,8vw,2.7rem)/1.1 var(--disp)!important;letter-spacing:-.03em;color:#fff;white-space:nowrap}
+.w2 .sb{margin:10px 0 0;font:400 .92rem/1.5 var(--disp);color:#e8eefc}
+#bootOpen{position:absolute;top:8px;right:10px;z-index:3;background:transparent!important;border:0!important;box-shadow:none!important;color:#cfe3ff!important;font-size:.78rem;font-weight:400;min-height:36px;padding:6px 8px}
+.ip{--h:clamp(340px,calc(100vh - 305px),590px);position:relative;flex:none;height:var(--h);width:calc(var(--h)*.49);margin:18px 0;font-size:calc(var(--h)/37);border-radius:15% / 7.4%;padding:3px;box-sizing:border-box;background:linear-gradient(135deg,#d7d9dc,#6f7276 16%,#b9bcc0 36%,#55585c 62%,#c4c7cb 84%,#73767a);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 60px rgba(75,156,255,.18)}
+@supports (height:100svh){.ip{--h:clamp(340px,calc(100svh - 305px),590px)}}
+.ip .k{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#b7babf,#5c5f64)}.ip .k1,.ip .k2,.ip .k3{left:-3px}.ip .k1{top:17%;height:4.5%}.ip .k2{top:25%;height:8.5%}.ip .k3{top:35%;height:8.5%}.ip .k4{right:-3px;top:28%;height:13%}
+.ip .bz{height:100%;box-sizing:border-box;padding:2.6%;border-radius:14.4% / 7.1%;background:#000}
+.ip .scr{position:relative;height:100%;box-sizing:border-box;overflow:hidden;border-radius:12% / 5.9%;padding:3.3em .8em .9em;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,rgba(4,7,18,.74),rgba(6,8,24,.86)),url(img/canal-v3.jpg) 64% 40%/cover}
+.ip .st{position:absolute;top:.75em;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 9% 0 11%;font-size:.72em}.ip .st span{display:flex;gap:.4em;align-items:center}.ip .st svg{width:1.3em;height:.9em;fill:#fff}.ip .bat{width:1.7em;height:.85em;border-radius:.2em;background:#fff;display:inline-block}
+.ip .isl{position:absolute;top:.55em;left:34%;right:34%;height:1.65em;border-radius:99px;background:#000;display:flex;align-items:center;justify-content:center}
+.wv{display:flex;gap:2px;align-items:center;height:14px}.wv i{width:2px;height:4px;border-radius:2px;background:#8fd0ff;animation:wave 1s ease-in-out infinite}.wv i:nth-child(2){animation-delay:.15s}.wv i:nth-child(3){animation-delay:.3s}.wv i:nth-child(4){animation-delay:.45s}.wv i:nth-child(5){animation-delay:.6s}@keyframes wave{50%{height:13px}}
+.ip p{margin:0}.ip .dn{font:400 1.9em/1.1 var(--disp);letter-spacing:-.01em}.ip .dt{font-size:.66em;color:#bcd4f7;margin-top:.3em}
+.orb,#orbBtn{border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#bfe6ff 14%,#4f9dff 46%,#7a5cff 74%,rgba(84,56,180,.55) 100%);box-shadow:0 0 34px rgba(90,150,255,.75),0 0 80px rgba(122,92,255,.45),inset 0 0 18px rgba(255,255,255,.45)}
+.ip .orb{flex:none;width:6.2em;height:6.2em;margin:auto 0;animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.09);filter:brightness(1.15)}}
+.gc{width:100%;box-sizing:border-box;border-radius:18px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left}
+.ip .gc{padding:.7em .8em;font-size:.68em;line-height:1.35;border-radius:1.4em}.ip .gc p+p{margin-top:.6em}.gc b,#callYou::before,#callHer::before{display:block;font-weight:600;font-size:.78em;letter-spacing:.04em;color:#8fd0ff;margin-bottom:.1em}
+.cb{display:flex;justify-content:space-between;width:100%}.cb>*{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent!important;border:0!important;box-shadow:none!important;color:#dbe5f7!important;font-weight:400;padding:0}
+.cb i{display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.cb svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.cb .red i{background:#ff3b30;border-color:#ff3b30}
+.ip .cb{margin-top:.9em;padding:0 .7em;box-sizing:border-box;font-size:.6em}.ip .cb i{width:5em;height:5em}
+#tapTalk{flex:none;width:min(300px,100%);min-height:56px;border-radius:99px;font:600 1.02rem var(--disp);color:#fff!important;background:rgba(120,180,255,.16)!important;border:1px solid rgba(170,210,255,.5)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 30px rgba(80,160,255,.5),inset 0 0 14px rgba(160,200,255,.18)!important}
+#call{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;background:#04060d;color:#fff;text-align:center;overflow:hidden}#call[hidden]{display:none}
+#call .wbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,16,.8),rgba(5,7,22,.88) 55%,rgba(3,4,12,.95))}
+#call .cin{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;width:100%;max-width:430px;box-sizing:border-box;padding:max(26px,env(safe-area-inset-top)) 20px 10px;display:flex;flex-direction:column;align-items:center}
+#call .cin>*{flex:none}#call .dn{margin:10px 0 0;font:400 2.5rem/1.1 var(--disp)}#call .dt{margin:6px 0 0;font-size:.85rem;color:#bcd4f7}
+#call .wv{height:18px}#call:not([data-state=speak]):not([data-state=hear]) .wv i{animation-play-state:paused}
+#orbBtn{width:132px;height:132px;min-height:132px;border:0;padding:0;margin:26px 0 14px;animation:pulse 3s ease-in-out infinite}
+#call[data-state=speak] #orbBtn{animation:pulse .9s ease-in-out infinite}#call[data-state=think] #orbBtn{filter:saturate(.6) brightness(.8)}
+#callState{margin:0 0 14px;font-size:.88rem;color:#bcd4f7;min-height:1.3em}
+#call .gc{padding:12px 16px;font-size:.98rem;line-height:1.45}#call .gc:not(:has(p:not(:empty))){display:none}#callYou,#callHer{margin:0;white-space:pre-line}#callYou:empty,#callHer:empty{display:none}#callYou+#callHer:not(:empty){margin-top:12px}#callYou::before{content:"You"}#callHer::before{content:"Dawn"}
+#call>.cb{position:relative;z-index:1;flex:none;max-width:330px;padding:8px 20px calc(22px + env(safe-area-inset-bottom));box-sizing:content-box;font-size:.75rem}#call>.cb i{width:66px;height:66px}#callMute[aria-pressed=true] i,#callSpk[aria-pressed=true] i{background:#fff}#callMute[aria-pressed=true] svg,#callSpk[aria-pressed=true] svg{stroke:#0b1024}
+#callSet{position:absolute;z-index:3;top:10px;right:10px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18)!important}#callSet svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round}
+#callPanel{position:absolute;z-index:2;left:12px;right:12px;top:58px;max-width:400px;margin:0 auto;padding:16px;border-radius:20px;background:rgba(12,18,38,.96);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:12px;align-items:center}#callPanel[hidden]{display:none}#callPanel a{color:#8fd0ff;font-size:.8rem}
+#callVibes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#callVibes button{font-size:.8rem;padding:7px 12px;min-height:36px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important}#callVibes button[aria-pressed=true]{background:linear-gradient(135deg,#4f9dff,#7a5cff)!important;border-color:transparent!important}
+.csound{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#bcd4f7}.csound[hidden]{display:none}.csound select{max-width:200px}.cnote{margin:0;font-size:.74rem;color:#93a3c4}
+@media (prefers-reduced-motion:reduce){.orb,#orbBtn,.wv i{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <div id="demoBar" hidden><span>Demo · made-up figures</span><a href="./">Exit demo</a></div>
 <header id="head"><h1>Money Sorted</h1><button type="button" id="meBtn">Settings</button></header>
-<div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><div class="wphoto" aria-hidden="true"></div>
-<p class="wordmark">Money Sorted</p><button type="button" id="bootSkip">See more</button>
-<div class="bt"><h1 class="wtitle">I've got you.</h1><p class="wsub">Let's sort your money, one step at a time.</p>
-<button type="button" id="wMic" aria-label="Talk to Dawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm-6-4a6 6 0 0 0 12 0M12 17v4M8.5 21h7"/></svg></button>
-<button type="button" id="bootGo">Let's get started</button><button type="button" id="bootApp" hidden>I've done this. Open my app</button>
-<ul id="bootNav" aria-label="What's inside"></ul></div></div>
+<div id="boot" hidden role="dialog" aria-modal="true" aria-label="Welcome"><div class="wbg" aria-hidden="true"></div>
+<button type="button" id="bootOpen">Open app</button>
+<div class="w2"><p class="lab">DAWN AI</p><h1>Money doesn't sleep.<br>Neither does Dawn.</h1><p class="sb">South Africa's 24/7 AI money assistant.<br>Your door to financial freedom.</p>
+<div class="ip" aria-hidden="true"><span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span><div class="bz"><div class="scr">
+<div class="st"><b>9:41</b><span><svg viewBox="0 0 18 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3.5H9zm4 0h2V1h-2z"/></svg><i class="bat"></i></span></div>
+<div class="isl"><span class="wv"><i></i><i></i><i></i><i></i><i></i></span></div>
+<p class="dn">Dawn</p><p class="dt">AI money coach · <span id="mockTime">00:42</span></p><div class="orb"></div>
+<div class="gc"><p><b>You</b>I just got paid and I don't know where my money went.</p><p><b>Dawn</b>I got you. Let's see where it went and plan the rest.</p></div>
+<div class="cb"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm-6-4a6 6 0 0 0 12 0M12 17v4M4 4l16 16"/></svg></i>Mute</span><span class="red"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5c5-4.8 13-4.8 18 0l-2.2 2.6-3.6-1.5v-2.3a11 11 0 0 0-6.4 0v2.3l-3.6 1.5Z"/></svg></i>End</span><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Zm11.5-.5a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></i>Speaker</span></div></div></div></div>
+<button type="button" id="tapTalk">Tap and talk</button></div></div>
 <section id="intro" hidden>
 <nav><b>Money Sorted</b><span>Early access</span></nav>
 <header class="space"><canvas id="orb" aria-hidden="true"></canvas>
@@ -605,7 +620,13 @@ body.landing main{max-width:none!important;padding:0!important}
 <p class="m">Nothing is sent until you press send in your email app. They can say no. Get any deal in writing before you pay differently, and keep paying what you can.</p>
 <button type="button" id="dealClose">Close</button></div></div>
 <div id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div><h2 id="lockTitle">Money Sorted is locked</h2><p class="m" id="lockWhy">Prove it's you to open it.</p><button type="button" id="unlock">Unlock</button><button type="button" id="lockWipe">I can't unlock it</button></div></div>
-<div id="call" hidden role="dialog" aria-modal="true" aria-label="Talking with Dawn"><p class="cname">Dawn</p><button type="button" id="orbBtn" aria-label="Talk"><svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm-6-4a6 6 0 0 0 12 0M12 17v4M8.5 21h7"/></svg><span class="i-send" aria-hidden="true"></span><span class="i-bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></button><p id="callState" role="status"></p><div id="callVibes" role="group" aria-label="Personality"></div><label class="csound">Her sound <select id="callSound"></select></label><p id="callYou"></p><p id="callHer"></p><button type="button" id="callEnd">End</button><p class="cnote">Your phone's voice service turns speech into text. In her own voice, Dawn's replies are sent to Fish Audio to become sound. They're also saved in Chat.</p></div>
+<div id="call" hidden role="dialog" aria-modal="true" aria-label="Talking with Dawn"><div class="wbg" aria-hidden="true"></div>
+<button type="button" id="callSet" aria-label="Voice settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg></button>
+<div class="cin"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p class="dn">Dawn</p><p class="dt">AI money coach · <span id="callTime">00:00</span></p>
+<button type="button" id="orbBtn" aria-label="Talk"></button><p id="callState" role="status"></p>
+<div class="gc"><p id="callYou"></p><p id="callHer"></p></div></div>
+<div class="cb"><button type="button" id="callMute" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15Zm-6-4a6 6 0 0 0 12 0M12 17v4M4 4l16 16"/></svg></i>Mute</button><button type="button" id="callEnd" class="red"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5c5-4.8 13-4.8 18 0l-2.2 2.6-3.6-1.5v-2.3a11 11 0 0 0-6.4 0v2.3l-3.6 1.5Z"/></svg></i>End</button><button type="button" id="callSpk" aria-pressed="true"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Zm11.5-.5a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></i>Speaker</button></div>
+<div id="callPanel" hidden><div id="callVibes" role="group" aria-label="Personality"></div><label class="csound">Her sound <select id="callSound"></select></label><p class="cnote">Your phone's voice service turns speech into text. In her own voice, Dawn's replies are sent to Fish Audio to become sound. They're also saved in Chat.</p><a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></div></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-label="Sign up"><p class="gmark">Money Sorted</p><h2>Save your spot.</h2><p id="gateText">One tap. No password to remember.</p><button type="button" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M46 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4a10.6 10.6 0 0 1-4.6 7v5.8h7.5C43.6 37.3 46 31.4 46 24.5z"/><path fill="#34A853" d="M24 47c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.7 2.2-7.7 2.2-6 0-11-4-12.8-9.4H3.5v6C7.3 42 15 47 24 47z"/><path fill="#FBBC05" d="M11.2 28.5a14 14 0 0 1 0-9v-6H3.5a23 23 0 0 0 0 21z"/><path fill="#EA4335" d="M24 10.1c3.4 0 6.4 1.2 8.8 3.4l6.6-6.6C35.4 3.2 30.2 1 24 1 15 1 7.3 6 3.5 13.5l7.7 6C13 14.1 18 10.1 24 10.1z"/></svg>Continue with Google</button><label id="gUpdates"><input type="checkbox" id="gNews"> Send me updates about Money Sorted</label><p class="gfine">We keep your name, email and join date. Your money records stay on your phone. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p><a class="gdemo" href="?demo">See the demo first</a><button type="button" id="gBack">Back</button></div>
 <div id="listen" hidden role="status"><div class="sheet">
 <div id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -677,14 +698,14 @@ const show=el=>{el.classList.add("in");for(const n of el.querySelectorAll(".coun
 if(still||!("IntersectionObserver" in window))document.querySelectorAll("#intro .rv").forEach(show);else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll("#intro .rv").forEach(x=>io.observe(x))}}
 // opening sequence: warp of dots, the welcome, then the button arrives at speed
 function boot(){const q=new URLSearchParams(location.search),el=$("boot");if(/(access_token|error_description)=/.test(location.hash))return;if(q.has("front")){setTimeout(()=>{hello();scrollTo(0,0)},0);return}let seen=false;try{seen=!!sessionStorage.getItem("ms-boot")}catch(e){}
-if(!q.has("intro")&&(seen||DEMO))return;$("bootApp").hidden=!d.onb;$("bootApp").onclick=()=>{done();if(!$("intro").hidden)$("go").click()};
-el.hidden=false;document.body.classList.add("booting");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;if(still)el.classList.add("done");
+if(!q.has("intro")&&(seen||DEMO))return;el.hidden=false;document.body.classList.add("booting");
 const done=()=>{el.classList.add("out");document.body.classList.remove("booting");setTimeout(()=>{el.hidden=true},450)};
-$("bootSkip").onclick=()=>{done();if(!DEMO){hello();scrollTo(0,0)}};$("bootGo").onclick=()=>{done();if(DEMO||($("lock")&&!$("lock").hidden))return;document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;scrollTo(0,0);auth.begin()};
-el.onclick=e=>{if(e.target===el||e.target.id==="warp")el.classList.add("done")};
-for(const t of $("tabs").children){const li=document.createElement("li");li.innerHTML=t.innerHTML;$("bootNav").append(li)}
-$("wMic").onclick=()=>{if(d.onb){$("bootApp").click();call.start()}else $("bootGo").click()}}
-// the founder's own canal photo, brought to life: the water ripples and the clouds drift
+const locked=()=>$("lock")&&!$("lock").hidden;
+const enter=()=>{if(DEMO||locked())return;document.body.classList.remove("landing");$("intro").hidden=true;$("dock").hidden=false;scrollTo(0,0);if(d.onb)show("home");else auth.begin()};
+$("bootOpen").onclick=()=>{done();enter()};
+$("tapTalk").onclick=()=>{done();if(!locked())call.start(d.onb?null:enter)};
+let sec=42;const tick=setInterval(()=>{if(el.hidden){clearInterval(tick);return}sec++;$("mockTime").textContent=clock(sec)},1000)}
+const clock=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
 function landscape(cv,still,hidden=()=>$("intro").hidden){still=true;const gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power"});if(!gl){cv.style.background="url(img/canal-v3.jpg) 80% 40%/cover";return}
 const FS=`precision highp float;uniform vec2 R;uniform float T;uniform sampler2D P,M;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -892,12 +913,12 @@ function init(){$("stmtFile").addEventListener("change",()=>{const f=$("stmtFile
 return{init,done,failed,upload,greet,bar,VOICES}})();
 // talking with Dawn: you speak, she answers out loud, then listens again
 let lastSaid=null;
-const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0,natural=false,slowUntil=0,quietDown=null,watch=0,blank=0,ears=false,stream=null,ac=null,an=null,rec=null,meter=0;
+const call=(()=>{let mic=null,on=false,state="idle",heard="",timer=0,turn=0,natural=false,slowUntil=0,muted=false,spkOff=false,after=null,secs=0,ticker=0,quietDown=null,watch=0,blank=0,ears=false,stream=null,ac=null,an=null,rec=null,meter=0;
 const EAR_URL=AI_URL.replace(/dawn$/,"listen"),apple=/iPhone|iPad|iPod/i.test(navigator.userAgent);const synth=window.speechSynthesis,player=new Audio(),VOICE_URL=AI_URL.replace(/dawn$/,"voice");
 const hush=()=>{player.pause();if(synth)synth.cancel();if(quietDown)quietDown()};
 const own=()=>natural&&(!d.voice||d.voice==="dawn");
 // Dawn's natural voice: only words the server signed (or her hellos); the phone voice is the backup
-async function sound(text,signed){if(own()&&signed&&Date.now()>slowUntil){const mine=turn;set("speak","One moment… tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),8000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
+async function sound(text,signed){if(spkOff)return;if(own()&&signed&&Date.now()>slowUntil){const mine=turn;set("speak","One moment… tap to skip.");try{const r=await within(fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify(signed)}),8000);if(!r.ok)throw 0;const url=URL.createObjectURL(await r.blob());if(!on||mine!==turn)return;
 await ackDone;if(!on||mine!==turn)return;
 await new Promise((done,fail)=>{quietDown=done;set("speak","Dawn is talking. Tap to interrupt.");player.onended=done;player.onerror=fail;player.src=url;player.play().catch(fail)});quietDown=null;player.removeAttribute("src");player.load();URL.revokeObjectURL(url);await new Promise(r=>setTimeout(r,350));return}catch(e){quietDown=null;slowUntil=Date.now()+300000;if(!on||mine!==turn)return;set("speak","My own voice is slow right now, so I'm using your phone's. Tap to interrupt.")}}await speak(text)}
 if(aiReady)fetch(VOICE_URL,{headers:aiHead}).then(r=>r.json()).then(j=>{natural=!!j.ready;if(on)choices()}).catch(()=>{});
@@ -912,15 +933,15 @@ synth.cancel();const v=voiceFor();let left=parts.length,over=false;const end=()=
 for(const part of parts){const u=new SpeechSynthesisUtterance(part);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-ZA";[u.pitch,u.rate]=TONE[d.vibe]||[1,1];u.onend=u.onerror=()=>{if(--left<=0)end()};synth.speak(u)}})}
 async function answer(text){const mine=turn;set("think","Thinking…");$("callYou").textContent=text;$("callHer").textContent="";
 lastSaid=null;await handle(text);if(!on||mine!==turn)return;const i=d.chat.map(c=>c.who).lastIndexOf("me"),reply=d.chat.slice(i+1).filter(c=>c.who==="bot").map(c=>c.text).join("\n");
-$("callHer").textContent=reply;set("speak","Dawn is talking. Tap to interrupt.");await sound(reply,lastSaid);if(on&&mine===turn)yourTurn()}
+$("callHer").textContent=reply.replace(/\s*[\u2014\u2013]\s*/g,", ");set("speak","Dawn is talking. Tap to interrupt.");await sound(reply,lastSaid);if(on&&mine===turn)yourTurn()}
 // an ongoing conversation: listen, send after a pause, talk, listen again
 // her own ears: the mic stays open from one tap, and a pause ends your turn
 function stopEar(sendIt,byTap){clearInterval(meter);const r=rec;if(!r)return;rec=null;r.send=sendIt;r.byTap=byTap;if(r.state!=="inactive")r.stop()}
 // a short "mm, okay" in her own voice, ready beforehand, so there is no dead air
 const ACKS=["Mm, okay.","Got you.","Right, let me see."],clips=[];let ackDone=Promise.resolve();
 function loadAcks(){if(!natural||clips.length)return;for(const say of ACKS)fetch(VOICE_URL,{method:"POST",headers:{...aiHead,"content-type":"application/json"},body:JSON.stringify({say})}).then(r=>r.ok?r.blob():null).then(x=>{if(x)clips.push(URL.createObjectURL(x))}).catch(()=>{})}
-function ack(){if(!own()||!clips.length||Date.now()<slowUntil)return;ackDone=new Promise(done=>{const t=setTimeout(done,2500);player.onended=player.onerror=()=>{clearTimeout(t);done()};player.src=clips[Math.floor(Math.random()*clips.length)];player.play().catch(done)})}
-function ear(){stopEar(false);ac.resume();$("callYou").textContent="";const r=new MediaRecorder(stream),parts=[],data=new Uint8Array(an.fftSize),orb=$("orbBtn");rec=r;let floor=.008,talked=0,quiet=0,t=0,peak=0,guess=null;
+function ack(){if(spkOff||!own()||!clips.length||Date.now()<slowUntil)return;ackDone=new Promise(done=>{const t=setTimeout(done,2500);player.onended=player.onerror=()=>{clearTimeout(t);done()};player.src=clips[Math.floor(Math.random()*clips.length)];player.play().catch(done)})}
+function ear(){stopEar(false);ac.resume();const r=new MediaRecorder(stream),parts=[],data=new Uint8Array(an.fftSize),orb=$("orbBtn");rec=r;let floor=.008,talked=0,quiet=0,t=0,peak=0,guess=null;
 // start writing the words down as soon as you pause; thrown away if you carry on talking
 const write=()=>within(fetch(EAR_URL,{method:"POST",headers:{...aiHead,"content-type":(r.mimeType||"audio/webm").split(";")[0]},body:new Blob(parts)}),20000).then(async res=>{if(!res.ok)throw 0;return String((await res.json()).text||"").trim()});
 set("hear","I'm listening… pause, or tap the circle to send.");
@@ -934,7 +955,7 @@ if(t===3000&&peak<.004)$("callState").textContent="Talk, then tap the circle to 
 if(talked>=300&&quiet>=1200||t>=45000){if(t>=45000)guess=null;stopEar(true)}
 else if(!talked&&t>=15000){guess=null;if(peak<.004)$("callState").textContent="Tap the circle when you've finished.";else stopEar(true)}},100)}
 const yourTurn=()=>{if(apple&&!stream)set("idle","Your turn. Tap the circle to reply.");else listen_()};
-function listen_(again){if(!on)return;if(stream){ear();return}if(!mic){set("idle","This browser can't hear you. Open the link in Chrome or Safari.");return}if(!again)blank=0;heard="";set("hear","I'm listening… your words will show below.");if(!again){$("callYou").textContent=""}
+function listen_(again){if(!on)return;if(muted){set("idle","Muted. Tap Mute to talk.");return}if(stream){ear();return}if(!mic){set("idle","This browser can't hear you. Open the link in Chrome or Safari.");return}if(!again)blank=0;heard="";set("hear","I'm listening… your words will show below.");if(!again){$("callYou").textContent=""}
 clearTimeout(watch);watch=setTimeout(()=>{if(on&&state==="hear")mic.stop()},6000);mic.start().catch(()=>{clearTimeout(watch);idle()})}
 function choices(){const box=$("callVibes"),sel=$("callSound");box.textContent="";for(const [k,[label]] of Object.entries(guide.VOICES)){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(d.vibe===k));b.onclick=()=>{d.vibe=k;store();choices();sample(guide.VOICES[k][1])};box.append(b)}
 const list=english();sel.textContent="";if(natural){const o=document.createElement("option");o.value="dawn";o.textContent="Dawn's own voice";sel.append(o)}for(const v of list){const o=document.createElement("option");o.value=v.name;o.textContent=v.name.replace(/\s*\(.*\)$/,"")+" · "+v.lang;sel.append(o)}const now=list.length&&voiceFor();if(own())sel.value="dawn";else if(now)sel.value=now.name;sel.parentElement.hidden=sel.options.length<2;sel.onchange=()=>{d.voice=sel.value;store();sample(guide.VOICES[d.vibe][1])}}
@@ -944,14 +965,17 @@ mic.onPartial(({text})=>{if(state!=="hear")return;$("callYou").textContent=text;
 mic.onFinal(({text})=>{heard=text});
 mic.onState(({state:x})=>{if(x!=="idle")return;clearTimeout(watch);clearTimeout(timer);const t=heard.trim();heard="";if(!on||state!=="hear")return;if(t)answer(t);else set("idle","I'm not hearing you. Tap the circle and talk.")});
 mic.onError(err=>{if(!on)return;if(err==="not-allowed"||err==="service-not-allowed")setTimeout(()=>set("idle","Allow the microphone for this website, then tap the circle."),0)})}
-function start(){if(vox&&vox.on)vox.api.stop();listen(null);on=true;turn++;$("call").hidden=false;$("callYou").textContent="";$("callHer").textContent="";
+function mute(){muted=!muted;$("callMute").setAttribute("aria-pressed",String(muted));if(stream)for(const x of stream.getTracks())x.enabled=!muted;if(muted){clearTimeout(watch);stopEar(false);if(mic&&!stream){set("idle","");mic.stop()}if(state==="hear"||state==="idle")set("idle","Muted. Tap Mute to talk.")}else if(state==="idle")listen_()}
+function speaker_(){spkOff=!spkOff;$("callSpk").setAttribute("aria-pressed",String(!spkOff));if(spkOff)hush()}
+function start(then){if(vox&&vox.on)vox.api.stop();listen(null);after=typeof then==="function"?then:null;on=true;turn++;muted=false;spkOff=false;$("callMute").setAttribute("aria-pressed","false");$("callSpk").setAttribute("aria-pressed","true");$("callPanel").hidden=true;
+secs=0;$("callTime").textContent=clock(0);clearInterval(ticker);ticker=setInterval(()=>{$("callTime").textContent=clock(++secs)},1000);$("call").hidden=false;$("callYou").textContent="";$("callHer").textContent="";
 player.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";const ready=player.play().catch(()=>{});if(synth){synth.cancel();synth.speak(new SpeechSynthesisUtterance(" "));synth.getVoices()}if(!mic)setup();choices();loadAcks();if(synth)synth.onvoiceschanged=()=>{if(on)choices()};set("think","Connecting…");const mine=turn;let mike=Promise.resolve();
 if(ears&&navigator.mediaDevices&&window.MediaRecorder){const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ac.resume();mike=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(st=>{if(!on||mine!==turn){st.getTracks().forEach(x=>x.stop());return}stream=st;an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an)}).catch(()=>{})}
 Promise.all([mike,Promise.race([ready,new Promise(r=>setTimeout(r,500))])]).then(()=>setTimeout(()=>{if(on&&mine===turn)listen_()},300))}
-function end(){on=false;turn++;clearTimeout(timer);clearTimeout(watch);stopEar(false);if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}if(ac){ac.close().catch(()=>{});ac=null}state="idle";hush();if(mic)mic.stop();$("call").hidden=true}
+function end(){on=false;turn++;clearTimeout(timer);clearTimeout(watch);stopEar(false);if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}if(ac){ac.close().catch(()=>{});ac=null}state="idle";hush();if(mic)mic.stop();$("call").hidden=true;clearInterval(ticker);const next=after;after=null;if(next)next()}
 function tap(){if(state==="hear"){if(stream)stopEar(true,true);else mic.stop()}else if(state==="speak"){turn++;hush();listen_()}else if(state==="idle")listen_()}
-return{start,end,tap}})();
-document.addEventListener("click",e=>{const t=e.target.closest("#orbBtn,#callEnd,#callHome");if(!t)return;if(t.id==="orbBtn")call.tap();else if(t.id==="callEnd")call.end();else{$("tabs").querySelector("[data-v=chat]").click();call.start()}});
+return{start,end,tap,mute,speaker:speaker_}})();
+document.addEventListener("click",e=>{const t=e.target.closest("#orbBtn,#callEnd,#callHome,#callMute,#callSpk,#callSet");if(!t)return;if(t.id==="orbBtn")call.tap();else if(t.id==="callEnd")call.end();else if(t.id==="callMute")call.mute();else if(t.id==="callSpk")call.speaker();else if(t.id==="callSet")$("callPanel").hidden=!$("callPanel").hidden;else{$("tabs").querySelector("[data-v=chat]").click();call.start()}});
 // signing up with Google. Only name and email leave the phone; money records stay here.
 const auth=(()=>{const BASE=AI_URL.split("/functions/")[0],here=location.origin+location.pathname;let ready=false;
 const get=()=>{try{return JSON.parse(localStorage.getItem("ms-user"))}catch(e){return null}},keep=u=>{try{u?localStorage.setItem("ms-user",JSON.stringify(u)):localStorage.removeItem("ms-user")}catch(e){}};
@@ -1012,7 +1036,7 @@ const s=e.date.replace(/-/g,""),n=new Date(e.date+"T00:00");n.setDate(n.getDate(
 a.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name)+"&dates="+s+"/"+iso(n).replace(/-/g,"");
 row(dt,e.name+" · "+e.date+" · "+R(e.cost)+" · put away "+R(Math.ceil(perPay(e)))+" each payday",a,btn("Remove",()=>{d.events=d.events.filter(y=>y!==e);store();render()}))}}
 function bubble(who,text,extra){const p=document.createElement("div");p.className="msg "+who;if(who==="me"&&text.length>140){const c=document.createElement("span");c.className="clamp";c.textContent=text;c.title="Tap to see all of it";c.onclick=()=>c.classList.toggle("open");p.append(c)}else p.textContent=text;if(extra)p.append(document.createElement("br"),extra);$("chat").append(p);while($("chat").children.length>40)$("chat").firstChild.remove();requestAnimationFrame(()=>{if(!$("v-chat").hidden)scrollTo(0,document.body.scrollHeight)})}
-function say(who,text,extra,priv){d.chat=[...d.chat,priv?{who,text,p:1}:{who,text}].slice(-40);bubble(who,text,extra);store()}
+function say(who,text,extra,priv){if(who==="bot")text=text.replace(/\s*\u2014\s*/g,", ");d.chat=[...d.chat,priv?{who,text,p:1}:{who,text}].slice(-40);bubble(who,text,extra);store()}
 const Q=[["goal","What are you saving for, and how much each payday?"],["income","How much comes in each month?"],["payday","Which day of the month do you get paid?"],["bills","What do you pay every month? For example: rent 2000, wifi 300. Or say none."],["debts","Any debts? Say the name, what you owe and what you pay a month. Or say none."]];
 function nextQ(){const q=Q.find(([k])=>!d.asked[k]);d.q=q?q[0]:null;store();chips();if(q)say("bot",q[1])}
 function kind(x){const n=x.name.toLowerCase();if(/stud|school|educat|home|bond|house|business/.test(n))return"Can build something. Still worth checking the interest.";if(/card|store|cloth|account|loan|furni|phone|bed|shop/.test(n))return"Likely costly. It adds interest to things that lose value, so check the rate and try not to miss payments.";return"Tell me what it was for and what interest you pay."}
